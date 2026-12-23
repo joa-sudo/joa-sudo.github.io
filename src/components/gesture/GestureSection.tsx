@@ -92,32 +92,9 @@ export function GestureSection(): JSX.Element {
               </div>
             </div>
 
-            <div className="gesture__panel">
-              <div className="gesture__panel-title">动作产生的结果</div>
-              <div className="gesture__list">
-                {gesture.result.map((r) => (
-                  <div className="gesture__item" key={r.title}>
-                    <div className="gesture__item-title">{r.title}</div>
-                    <div className="gesture__item-detail">{r.detail}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </Reveal>
-
-      <div className="gesture__flow">
-        {gesture.flow.map((f, i) => (
-          <div className="gesture__flow-item" key={f.label}>
-            <div className="gesture__flow-label">{f.label}</div>
-            <div className="gesture__flow-detail">{f.detail}</div>
-            {i < gesture.flow.length - 1 && (
-              <span className="gesture__flow-arrow" aria-hidden="true" />
-            )}
-          </div>
-        ))}
-      </div>
 
       <SourceNote>{gesture.source}</SourceNote>
     </>

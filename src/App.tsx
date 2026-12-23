@@ -176,7 +176,7 @@ export default function App() {
         {/* ── 05 总结 ─────────────────────────────────────────── */}
         <section className="section" id="conclusion">
           <div className="section__inner">
-            <ConclusionSection onJump={(id) => navigate(id, 'conclusion')} />
+            <ConclusionSection />
           </div>
         </section>
 
@@ -189,10 +189,6 @@ export default function App() {
                 当每一次快门都需要亲手“上弦”　yesterday once more
               </div>
             </div>
-            <ul className="footer__list">
-              <li>各图的图注、署名与许可收在图角的“来源”热点里，点击展开</li>
-              <li>本页按章节分段阅读：章节之间请点击顶部目录切换，不做连续滚动</li>
-            </ul>
           </div>
         </footer>
       </div>

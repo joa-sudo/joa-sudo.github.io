@@ -159,7 +159,7 @@ export function ExperienceSection(): JSX.Element {
           操作顺序与取景器显示内容依据 Pentax MX 原厂使用说明书相关页面。
         </p>
         <p>
-          内部机构关系、上弦指示、回卷张力与反光镜缓冲泡棉依据 Sam Gustafson,
+          内部机构关系、上弦指示、回卷与反光镜缓冲泡棉依据 Sam Gustafson,
           How the Pentax MX Works, iFixit（CC BY-NC-SA），https://www.ifixit.com/Device/Pentax_MX。
           
         </p>
