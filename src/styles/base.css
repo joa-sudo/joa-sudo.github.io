@@ -1,0 +1,63 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 章节跳转由 useSectionGate 的自绘 rAF 动画完成。
+   这里不能开 scroll-behavior: smooth——浏览器的平滑滚动会插值并接管
+   逐帧写入的滚动位置，使落点偏移、还会与闸门夹紧逻辑互相拉扯。 */
+html { scroll-behavior: auto; scroll-padding-top: var(--topbar-h); }
+
+body {
+  margin: 0;
+  background: var(--charcoal);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,.20) 100%);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: .01em;
+}
+
+p { margin: 0 0 var(--space-4); }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--gold-soft); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+img { max-width: 100%; display: block; }
+
+ul, ol { margin: 0; padding-left: 1.15em; }
+li { margin-bottom: var(--space-2); }
+
+:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+::selection { background: rgba(169, 120, 57, .38); color: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

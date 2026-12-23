@@ -1,0 +1,12 @@
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+
+# 本地临时产物与参考素材（不进入仓库）
+screenshots/
+index .html/
+index.html.zip
+indexp.html
+.mavis/
+.demo-check/

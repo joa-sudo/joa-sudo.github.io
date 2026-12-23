@@ -1,0 +1,443 @@
+/* ═══════════════════════════════════════════════════════════════════
+   动效与交互层
+   参考“网页风格参考/”中的三份页面并改写为本研究的语汇：
+   · coffee-spiral-scroll.html —— 圆点式导航与滚动驱动的位移
+   · cherry-float-build.html —— 遮罩上滑（line mask）与分层淡入
+   · pendant-lamp.html —— 悬停时浮现的大字（ghost）与逐层点亮
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 来源热点：图注、署名与出处收进一个可点开的小圆点 ───────────── */
+.source-hotspot { position: relative; }
+.source-hotspot__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--silver);
+  border: 1px solid rgba(166, 167, 164, .28);
+  border-radius: 999px;
+  background: rgba(20, 22, 23, .4);
+  transition: color var(--dur-1) var(--ease),
+              border-color var(--dur-1) var(--ease),
+              background var(--dur-1) var(--ease);
+}
+.source-hotspot__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: source-pulse 2.8s var(--ease) infinite;
+}
+.source-hotspot__btn:hover {
+  color: var(--gold-soft);
+  border-color: rgba(169, 120, 57, .65);
+  background: rgba(169, 120, 57, .1);
+}
+.source-hotspot.is-open .source-hotspot__btn {
+  color: var(--gold-soft);
+  border-color: rgba(169, 120, 57, .65);
+  background: rgba(169, 120, 57, .14);
+}
+.source-hotspot__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-3) var(--ease),
+              opacity var(--dur-2) var(--ease);
+}
+.source-hotspot.is-open .source-hotspot__panel { grid-template-rows: 1fr; opacity: 1; }
+.source-hotspot__panel-inner { overflow: hidden; min-height: 0; }
+
+@keyframes source-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(169, 120, 57, .45); }
+  70% { box-shadow: 0 0 0 7px rgba(169, 120, 57, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(169, 120, 57, 0); }
+}
+
+.section--paper .source-hotspot__btn,
+.section--paper-2 .source-hotspot__btn {
+  color: var(--brown);
+  border-color: rgba(102, 91, 80, .3);
+  background: rgba(255, 255, 255, .28);
+}
+.section--paper .source-hotspot__btn:hover,
+.section--paper-2 .source-hotspot__btn:hover { color: var(--gold); border-color: var(--gold); }
+
+/* 章节末尾的资料来源条：收在热点里 */
+.source-note {
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(166, 167, 164, .2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.section--paper .source-note { border-top-color: rgba(102, 91, 80, .22); }
+.source-note .source-hotspot__panel-inner { padding-top: var(--space-3); }
+.source-note__body {
+  font-size: var(--text-sm);
+  line-height: 1.85;
+  color: var(--silver);
+}
+.section--paper .source-note__body { color: var(--brown); }
+.source-note__body p { margin-bottom: var(--space-2); }
+
+/* ── 显影式图框：默认是遮住照片的暗格，点文字才打开 ───────────── */
+.figure--reveal { position: relative; }
+.figure__shot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity .5s var(--ease) .1s, transform .8s var(--ease) .1s;
+}
+.figure--reveal.is-revealed .figure__shot { opacity: 1; transform: none; }
+
+/* 两片快门叶片：显影时向两侧收起 */
+.figure__blades {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.figure__blades span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(20, 22, 26, .96), rgba(20, 22, 26, .82));
+  transition: transform .5s var(--ease);
+}
+.figure__blades span:first-child { top: 0; transform-origin: top; }
+.figure__blades span:last-child { bottom: 0; transform-origin: bottom; }
+.figure--reveal.is-revealed .figure__blades span:first-child { transform: scaleY(0); }
+.figure--reveal.is-revealed .figure__blades span:last-child { transform: scaleY(0); transition-delay: .08s; }
+
+.figure__lock {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--silver);
+  border: 1px dashed rgba(166, 167, 164, .3);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .014) 0 12px, transparent 12px 24px);
+  transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.figure__lock:hover { color: var(--gold-soft); border-color: rgba(169, 120, 57, .6); }
+/* 已被单击隐藏的图片 */
+.figure__hidden {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 200px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--silver);
+  border: 1px dashed rgba(166, 167, 164, .3);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .014) 0 12px, transparent 12px 24px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+}
+.section--paper .figure__hidden { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.figure__lock-icon {
+  width: 30px;
+  height: 30px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  opacity: .8;
+}
+.figure__lock-icon::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .45;
+}
+.figure__lock-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+}
+.section--paper .figure__lock { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.section--paper .figure__lock:hover { color: var(--gold); border-color: var(--gold); }
+
+/* 悬停时浮现的大字（pendant-lamp 的 ghost 字样） */
+.figure__ghost {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 7vw, 92px);
+  line-height: .82;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(169, 120, 57, .32);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease);
+  pointer-events: none;
+}
+.figure--reveal:hover .figure__ghost { opacity: 1; transform: none; }
+
+/* 图角的来源热点 */
+.figure__source { margin-top: var(--space-3); }
+.figure__source .figure__caption { margin-top: 0; }
+
+/* ── 未显影时的章节提示块 ───────────────────────────────────────── */
+.anatomy__locked,
+.gesture__locked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--space-5);
+  text-align: left;
+  color: var(--silver);
+  border: 1px dashed rgba(166, 167, 164, .3);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .015) 0 14px, transparent 14px 28px);
+  transition: color var(--dur-2) var(--ease),
+              border-color var(--dur-2) var(--ease),
+              transform var(--dur-2) var(--ease);
+}
+/* 结构章节的待显影块：只把文字框住，不占满整块区域 */
+.anatomy__locked {
+  width: auto;
+  min-height: 0;
+  padding: var(--space-4) var(--space-5);
+}
+/* 动作章节的待显影按钮：一行文字 */
+.gesture__locked {
+  width: 100%;
+  min-height: 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+.anatomy__locked:hover,
+.gesture__locked:hover {
+  color: var(--paper);
+  border-color: rgba(169, 120, 57, .6);
+  transform: translateY(-3px);
+}
+.anatomy__locked-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--gold);
+}
+.anatomy__locked-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.2;
+}
+.anatomy__locked-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  opacity: .72;
+}
+.section--paper .anatomy__locked,
+.section--paper .gesture__locked { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.section--paper .anatomy__locked:hover,
+.section--paper .gesture__locked:hover { color: var(--ink); border-color: var(--gold); }
+
+/* ── 总结章节：层级文字可点开照片 ─────────────────────────────── */
+.conclusion__layer {
+  display: block;
+  padding: var(--space-5);
+  background: rgba(20, 22, 23, .5);
+  border: 1px solid rgba(166, 167, 164, .2);
+  width: 100%;
+  text-align: left;
+  transition: border-color var(--dur-2) var(--ease), background var(--dur-2) var(--ease);
+}
+.conclusion__layer:hover { border-color: rgba(169, 120, 57, .55); }
+.conclusion__layer.is-open { border-color: rgba(169, 120, 57, .5); background: rgba(20, 22, 23, .66); }
+.conclusion__layer-head {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+.conclusion__layer-n {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--gold);
+}
+.conclusion__layer-body { display: block; }
+.conclusion__layer-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--text-lg);
+  font-family: var(--font-serif);
+  color: var(--paper);
+  text-align: left;
+  transition: color var(--dur-1) var(--ease);
+}
+.conclusion__layer-label:hover { color: var(--gold-soft); }
+.conclusion__layer-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--brown);
+  white-space: nowrap;
+}
+.conclusion__layer-detail { display: block; font-size: 13px; color: var(--silver); margin-top: 5px; }
+.conclusion__layer-jump {
+  font-size: 15px;
+  color: var(--gold);
+  padding: 2px 6px;
+  border: 1px solid rgba(169, 120, 57, .35);
+  border-radius: 2px;
+  transition: background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.conclusion__layer-jump:hover { background: rgba(169, 120, 57, .16); transform: translate(2px, -2px); }
+.conclusion__layer .figure--reveal { margin-top: var(--space-4); max-width: 560px; }
+
+/* ── 章节标题：遮罩上滑 + 分层淡入（cherry-float 的 line mask） ── */
+.section-head__index,
+.section-head__title,
+.section-head__lead { will-change: transform, opacity; }
+.section-head__index {
+  opacity: 0;
+  transform: translateY(105%);
+  transition: opacity .7s var(--ease), transform .9s var(--ease);
+}
+.section-head__title {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .8s var(--ease) .08s, transform .9s var(--ease) .08s;
+}
+.section-head__lead {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .8s var(--ease) .16s, transform .9s var(--ease) .16s;
+}
+.section-head--in .section-head__index { opacity: 1; transform: none; }
+.section-head--in .section-head__title { opacity: 1; transform: none; }
+.section-head--in .section-head__lead { opacity: 1; transform: none; }
+
+/* ── 机身热点：点击的扩散反馈 ─────────────────────────────────── */
+.hotspot__pulse {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.hotspot__pulse--on { animation: hotspot-pulse-ring .7s var(--ease) forwards; }
+@keyframes hotspot-pulse-ring {
+  0% { opacity: .9; transform: scale(.5); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+/* ── 总结章：暗盒热点在空间中持续漂移 ─────────────────────────── */
+@keyframes conclusion-drift {
+  0%   { left: 2%;  top: 4%;  transform: rotate(-2deg); }
+  25%  { left: 20%; top: 40%; transform: rotate(2deg); }
+  50%  { left: 42%; top: 6%;  transform: rotate(-1.5deg); }
+  75%  { left: 64%; top: 44%; transform: rotate(1.5deg); }
+  100% { left: 84%; top: 12%; transform: rotate(-2deg); }
+}
+
+/* ── 部件名称标签：浮入 ─────────────────────────────────────── */
+@keyframes part-panel-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── 齿孔分隔带：胶片一格一格走过 ─────────────────────────────── */
+.sprocket {
+  animation: sprocket-drift 14s linear infinite;
+}
+@keyframes sprocket-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 38px 0, 0 0; }
+}
+
+/* ── 顶部导航：底部指示线随选中项点亮（coffee-spiral 的 pager） ── */
+.topbar__item { position: relative; }
+.topbar__item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+}
+.topbar__item--active::after { transform: scaleX(1); }
+
+/* ── 标签页：底部指示线随选中项滑动 ─────────────────────────── */
+.tabs__btn { position: relative; }
+.tabs__btn::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.tabs__btn--active::after { transform: scaleX(1); }
+
+/* ── 时间轴节点：悬停时的小幅位移 ───────────────────────────── */
+.timeline__node { transition: transform var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
+.timeline__node:hover { transform: translateY(-2px); }
+
+/* ── 体验章节：环形节点的闪光与文字展开 ─────────────────────── */
+@keyframes dial-flash {
+  0% { transform: scale(.86); opacity: 0; }
+  16% { transform: scale(1); opacity: .95; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+.dial__flash { animation: dial-flash .8s cubic-bezier(.16, .7, .3, 1) forwards; }
+@keyframes dial-detail-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 减少动效偏好：全部动效停用 */
+@media (prefers-reduced-motion: reduce) {
+  .section-head__index,
+  .section-head__title,
+  .section-head__lead { opacity: 1; transform: none; transition: none; }
+  .part-panel { animation: none; }
+  .conclusion__spot { animation: none; }
+  .figure__shot { opacity: 1; transform: none; transition: none; }
+  .source-hotspot__panel { transition: none; }
+  .dial__flash { animation: none; opacity: 0; }
+  .dial__detail { animation: none; }
+}

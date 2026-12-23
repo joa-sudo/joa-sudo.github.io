@@ -1,0 +1,235 @@
+/* ── Hero 3D 机身 ─────────────────────────────────────────────── */
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  width: min(var(--page-max), calc(100% - var(--space-7)));
+  margin: var(--space-4) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.hero-stage__body { min-width: 0; }
+/* 名称标签浮在机身右上方，不再为面板预留版面 */
+.hero-stage__panel {
+  position: absolute;
+  top: var(--space-4);
+  right: 0;
+  z-index: 8;
+  max-width: 300px;
+}
+
+.body-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.body-scene {
+  position: relative;
+  overflow: visible;
+  width: 100%;
+  /* 随视口高度伸缩：模型占据首屏视觉中心，规格表仍落在屏幕底部 */
+  height: clamp(300px, calc(100vh - 420px), 620px);
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+.body-scene:focus-visible {
+  outline: 1px dashed rgba(169, 120, 57, .6);
+  outline-offset: 12px;
+}
+.body-scene.is-dragging { cursor: grabbing; }
+.body-scene::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 58%;
+  height: 60px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .5), transparent 70%);
+  pointer-events: none;
+}
+
+/* WebGL 画布 */
+.body-canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.body-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.body-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+/* 热点 */
+.hotspot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(199, 154, 91, .85);
+  background: rgba(26, 28, 29, .55);
+  cursor: pointer;
+  z-index: 3;
+  backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-1) var(--ease), background var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+/* 触控热区：视觉保持小圆点，点击区域扩大 */
+.hotspot::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+}
+@media (max-width: 767px) {
+  .hotspot::before { inset: -13px; }
+}
+.hotspot__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  animation: hotspot-pulse 2.8s var(--ease) infinite;
+}
+.hotspot:hover,
+.hotspot:focus-visible {
+  scale: 1.22;
+  border-color: var(--gold-soft);
+  background: rgba(41, 44, 45, .9);
+  outline: none;
+  z-index: 200;
+}
+.hotspot--active {
+  background: var(--gold);
+  border-color: var(--paper);
+  z-index: 7;
+}
+.hotspot--active .hotspot__dot { background: var(--paper); animation: none; }
+.hotspot__label {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 3px 8px;
+  color: var(--paper);
+  background: rgba(20, 22, 23, .92);
+  border: 1px solid rgba(166, 167, 164, .3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1) var(--ease);
+}
+.hotspot:hover .hotspot__label,
+.hotspot:focus-visible .hotspot__label { opacity: 1; }
+
+@keyframes hotspot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(199, 154, 91, .55); }
+  70% { box-shadow: 0 0 0 9px rgba(199, 154, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(199, 154, 91, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot__dot { animation: none; }
+}
+
+/* 控制条 */
+.body-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--brown);
+}
+.body-btn {
+  font: inherit;
+  letter-spacing: .12em;
+  color: var(--silver);
+  background: rgba(166, 167, 164, .08);
+  border: 1px solid rgba(166, 167, 164, .3);
+  border-radius: 2px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.body-btn:hover { color: var(--paper); border-color: var(--gold); }
+.body-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.body-toggle input { accent-color: var(--gold); }
+
+/* 部件名称标签：点击热点后只显示名称 */
+.part-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: linear-gradient(180deg, rgba(33, 36, 38, .96), rgba(26, 28, 30, .96));
+  border: 1px solid rgba(166, 167, 164, .22);
+  box-shadow: var(--shadow-card);
+  animation: part-panel-in .32s var(--ease) both;
+}
+.part-panel__text { min-width: 0; }
+.part-panel__name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.part-panel__alias {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--brown);
+  white-space: nowrap;
+}
+.part-panel__close {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid rgba(166, 167, 164, .3);
+  cursor: pointer;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.part-panel__close:hover { color: var(--paper); border-color: var(--gold); }
+
+@media (max-width: 1279px) {
+  .hero-stage { grid-template-columns: minmax(0, 1fr); }
+  .hero-stage__panel { max-width: 240px; }
+}
+@media (max-width: 767px) {
+  .hero-stage { width: calc(100% - var(--space-5)); }
+  .body-scene { height: 330px; }
+  .hero-stage__panel { top: var(--space-3); max-width: 210px; }
+  .part-panel { padding: 6px 6px 6px 12px; }
+  .part-panel__name { font-size: 14px; }
+}

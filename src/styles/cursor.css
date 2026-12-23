@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════════════════════════════
+   专属鼠标：胶卷暗盒
+   指针贴图由 暗盒/andrea-zanenga-RbQbdbUyPkI-unsplash.jpg 抠出主体生成，
+   点击时在指针位置闪出一小片闪光（见 CameraCursor.tsx）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 指针贴图尺寸与热点：热点落在暗盒底座，点击即“压下快门” */
+:root {
+  --cursor-camera: url('/img/cursor/film-canister.png') 5 6, auto;
+}
+
+/* 仅在有精确指针的设备上替换；触摸设备保留系统手势光标 */
+@media (pointer: fine) and (hover: hover) {
+  body,
+  body * {
+    cursor: var(--cursor-camera) !important;
+  }
+  /* 文本输入类控件保留系统光标，便于选择文字 */
+  input,
+  textarea,
+  [contenteditable='true'] {
+    cursor: auto !important;
+  }
+  /* 拖拽中的三维场景同样使用暗盒指针 */
+  .body-scene,
+  .body-scene.is-dragging {
+    cursor: var(--cursor-camera) !important;
+  }
+}
+
+/* ── 快门闪光：按下鼠标时在指针位置亮起 ─────────────────────── */
+.shutter-flash {
+  position: fixed;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.shutter-flash::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 222, .95) 0%,
+    rgba(255, 216, 132, .5) 32%,
+    rgba(255, 186, 74, 0) 70%
+  );
+  animation: shutter-blink .42s ease-out forwards;
+}
+.shutter-flash::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 238, 196, .9);
+  animation: shutter-ring .55s cubic-bezier(.16, .8, .3, 1) forwards;
+}
+@keyframes shutter-blink {
+  0% { opacity: 0; transform: scale(.18); }
+  18% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes shutter-ring {
+  0% { opacity: .95; transform: scale(.25); }
+  100% { opacity: 0; transform: scale(3.4); }
+}
