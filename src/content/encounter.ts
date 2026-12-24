@@ -455,7 +455,7 @@ export function photoById(id: string): ArchivePhoto {
 export const encounterClosing = [
   'Vivian Maier 的故事让我们看到，相机的结构会影响人的观察姿态。',
   'Dorothea Lange 的故事让我们看到，相机如何成为人记录社会和他人的工具。',
-  '两位摄影师的经历说明，相机不是孤立的机械产品。它始终处于人与身体、人与他人、人与社会的关系之中。',
+  '两位摄影师的经历说明，相机不是孤立的机械产品，它始终处于人与身体、人与他人、人与社会的关系之中。',
 ]
 
 /** 本章资料来源 */
