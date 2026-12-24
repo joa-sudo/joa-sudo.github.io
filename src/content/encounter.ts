@@ -527,7 +527,7 @@ export const encounterSources: { label: string; url: string; note: string }[] = 
     note: 'Midweek pictorial 第 23 页印本复制件的著录信息与 Rights & Access 区块',
   },
   {
-    label: 'Library of Congress 展览记录收藏（Documentation of Exhibitions Collection）',
+    label: 'Library of Congress 展览记录收藏',
     url: 'https://www.loc.gov/item/2002698272/',
     note: '1966 年纽约现代艺术博物馆 Dorothea Lange 回顾展的现场记录照片及其权利声明',
   },
@@ -537,11 +537,9 @@ export const encounterSources: { label: string; url: string; note: string }[] = 
     note: '《移民母亲》的馆藏记录',
   },
   {
-    label: 'Wikimedia Commons（Vivian Maier 相关自由许可图片）',
+    label: 'Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/Category:Vivian_Maier',
     note: '肖像、展览现场与禄来双反相机实物图的许可与署名信息',
   },
 ]
 
-export const encounterImageNotice =
-  '本章照片分两类。Dorothea Lange 一侧以美国国会图书馆 Prints & Photographs Division 的 Farm Security Administration/Office of War Information 黑白底片藏品为主，该馆声明这些底片属于公有领域、可自由使用，每张都标了摄影者、年代与馆藏编号；这一侧另外收录一张 1936 年报刊印本复制件，以及五张由 Rolf R. Petersen 拍摄的 1966 年纽约现代艺术博物馆回顾展现场记录照片，它们的权利状态按各自 LOC 条目页的 Rights Advisory 原文标注，未作任何扩大解释。Vivian Maier 的摄影作品本身仍受版权保护，因此这一侧只使用自由许可的相关图片，包括她的肖像、展览现场陈列与禄来双反相机实物图，图注中逐张写明摄影者、年代与许可条款。页面不使用 AI 生成画面冒充历史照片。'

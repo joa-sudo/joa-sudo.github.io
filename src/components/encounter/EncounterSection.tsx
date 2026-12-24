@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import {
-  encounterImageNotice,
   encounterIndex,
   encounterIntro,
   encounterSources,
@@ -126,7 +125,6 @@ export function EncounterSection(): JSX.Element {
       </Reveal>
 
       <SourceNote label="本章资料来源">
-        <p>{encounterImageNotice}</p>
         <ul className="enc__sources">
           {encounterSources.map((s) => (
             <li key={s.url}>
