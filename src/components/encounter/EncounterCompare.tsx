@@ -31,12 +31,6 @@ export function EncounterCompare({ onOpen }: Props): JSX.Element {
           </dl>
         </div>
 
-        <div className="cmp__mid" aria-hidden="true">
-          <span className="cmp__mid-line" />
-          <span className="cmp__mid-text">观察世界 / 记录世界</span>
-          <span className="cmp__mid-line" />
-        </div>
-
         <div className="cmp__col cmp__col--right">
           <div className="cmp__plate">
             <PhotoPlate photo={right.photo} onOpen={onOpen} magnetic={false} />

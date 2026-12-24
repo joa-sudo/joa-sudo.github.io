@@ -426,27 +426,16 @@
 .enc__after { margin-top: var(--space-8); }
 .cmp__cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
 }
-.cmp__mid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding-top: 96px;
+/* 两张照片在各自栏内居中 */
+.cmp__plate {
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
 }
-.cmp__mid-line { width: 1px; height: 72px; background: rgba(139, 158, 165, .35); }
-.cmp__mid-text {
-  writing-mode: vertical-rl;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .22em;
-  color: var(--gold-soft);
-  white-space: nowrap;
-}
-.cmp__plate { max-width: 320px; }
 .cmp__name-cn {
   display: block;
   margin-top: 5px;
@@ -527,13 +516,6 @@
 @media (max-width: 1023px) {
   .enc__index, .story__cols, .vf__stage { grid-template-columns: minmax(0, 1fr); }
   .cmp__cols { grid-template-columns: minmax(0, 1fr); }
-  .cmp__mid {
-    flex-direction: row;
-    padding-top: 0;
-    gap: 14px;
-  }
-  .cmp__mid-line { width: auto; height: 1px; flex: 1; }
-  .cmp__mid-text { writing-mode: horizontal-tb; }
   .wall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 }
 @media (max-width: 767px) {

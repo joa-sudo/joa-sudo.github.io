@@ -118,7 +118,7 @@ export const maierStory: EncounterStory = {
   photos: [
     {
       id: 'maier-portrait',
-      title: 'Vivian Maier 肖像（手持禄来双反相机）',
+      title: 'Vivian Maier 肖像',
       photographer: 'MEDIODESCOCIDO',
       year: '2018年',
       source: COMMONS,
@@ -130,7 +130,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'maier-street-exhibit',
-      title: 'Maier 的街头摄影作品在展览中陈列（弗朗茨·迈耶博物馆）',
+      title: 'Maier 的街头摄影作品在展览中陈列',
       photographer: 'Erikamorartefoto',
       year: '2024年3月',
       source: COMMONS,
@@ -142,7 +142,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'maier-exhibit',
-      title: 'Maier 作品展览现场（纽约 Fotografiska 摄影博物馆）',
+      title: 'Maier 作品展览现场',
       photographer: 'Kenneth C. Zirkel',
       year: '2024年9月',
       source: COMMONS,
@@ -154,7 +154,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'maier-leica',
-      title: 'Maier 拥有的相机（莱卡 IIIc，展览现场）',
+      title: 'Maier 拥有的相机',
       photographer: 'Kenneth C. Zirkel',
       year: '2024年9月',
       source: COMMONS,
@@ -166,7 +166,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'rolleiflex-multiview',
-      title: '禄来双反相机多视角实物图（Rolleiflex Automat，1942）',
+      title: '禄来双反相机多视角实物图',
       photographer: 'Auge=mit',
       year: '2025年7月',
       source: COMMONS,
@@ -178,8 +178,8 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'rolleiflex-camera',
-      title: '禄来双反相机实物（博物馆藏品）',
-      photographer: 'Cullen328（原始照片作者 Jim Heaphy）',
+      title: '禄来双反相机实物',
+      photographer: 'Cullen328',
       year: '2019年2月',
       source: COMMONS,
       url: 'https://commons.wikimedia.org/wiki/File:Imogen_Cunningham_Rolleiflex.jpg',
@@ -202,7 +202,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'maier-exhibit-sign',
-      title: 'Maier 作品展览现场与展签（纽约 Fotografiska 摄影博物馆）',
+      title: 'Maier 作品展览现场与展签',
       photographer: 'Kenneth C. Zirkel',
       year: '2024年9月',
       source: COMMONS,
@@ -214,7 +214,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'maier-portrait-painting',
-      title: 'Vivian Maier 肖像画（开放日展览「Fiera! Donne che hanno cambiato il mondo」展出作品）',
+      title: 'Vivian Maier 肖像画',
       photographer: 'Hitrandil',
       year: '2025年7月',
       source: COMMONS,
@@ -290,7 +290,7 @@ export const langeStory: EncounterStory = {
     {
       id: 'lange-portrait',
       title: 'Dorothea Lange，移民安置署摄影师，摄于加州',
-      photographer: 'Dorothea Lange（依国会图书馆说明卡题名，未经独立核实）',
+      photographer: 'Dorothea Lange',
       year: '1936年2月',
       source: LOC_ITEM,
       url: 'https://www.loc.gov/item/2017759800/',
@@ -301,7 +301,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'migrant-mother',
-      title: '移民母亲（Migrant Mother，修版）',
+      title: '移民母亲',
       photographer: 'Dorothea Lange',
       year: '1936年3月',
       source: LOC_ITEM + '，' + MOMA,
@@ -314,8 +314,8 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-1936-print',
-      title: '《移民母亲》1936 年印本复制件（Midweek pictorial，1936年10月17日第 23 页，版面题「Look in her eyes!」）',
-      photographer: 'Dorothea Lange（原照片由其拍摄，本图为 1936 年报刊印本复制件）',
+      title: '《移民母亲》1936 年印本复制件',
+      photographer: 'Dorothea Lange',
       year: '1936年10月',
       source: LOC_ITEM,
       url: 'https://www.loc.gov/item/96518456/',
@@ -328,7 +328,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'migrant-family-1',
-      title: '移民农业工人的家庭：七个饥饿的孩子（尼波莫，1936年3月）',
+      title: '移民农业工人的家庭：七个饥饿的孩子',
       photographer: 'Dorothea Lange',
       year: '1936年3月',
       source: LOC_GUIDE,
@@ -340,7 +340,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'migrant-family-2',
-      title: '移民农业工人的家庭：七个没有食物的孩子（1936年3月）',
+      title: '移民农业工人的家庭：七个没有食物的孩子',
       photographer: 'Dorothea Lange',
       year: '1936年3月',
       source: LOC_GUIDE,
@@ -352,7 +352,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'migrant-family-4',
-      title: '移民农业工人的家庭：七个饥饿的孩子与他们的母亲（1936年3月）',
+      title: '移民农业工人的家庭：七个饥饿的孩子与他们的母亲',
       photographer: 'Dorothea Lange',
       year: '1936年3月',
       source: LOC_GUIDE,
@@ -376,7 +376,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-moma-exhibit-panel',
-      title: 'Dorothea Lange 回顾展导言展板与展板上的两幅作品（纽约现代艺术博物馆）',
+      title: 'Dorothea Lange 回顾展导言展板与展板上的两幅作品',
       photographer: 'Rolf R. Petersen',
       year: '1966年1月',
       source: 'Library of Congress, Documentation of Exhibitions Collection',
@@ -389,7 +389,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-moma-exhibit-gallery',
-      title: 'Dorothea Lange 回顾展全景（「The Last Ditch」与「Home」单元展品）',
+      title: 'Dorothea Lange 回顾展全景 · The Last Ditch 与 Home 单元',
       photographer: 'Rolf R. Petersen',
       year: '1966年1月',
       source: 'Library of Congress, Documentation of Exhibitions Collection',
@@ -402,7 +402,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-moma-exhibit-corridor',
-      title: 'Dorothea Lange 回顾展序厅通道（局部可见「The New California」单元展品）',
+      title: 'Dorothea Lange 回顾展序厅通道 · The New California 单元',
       photographer: 'Rolf R. Petersen',
       year: '1966年1月',
       source: 'Library of Congress, Documentation of Exhibitions Collection',
@@ -415,7 +415,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-moma-exhibit-corridor-panel',
-      title: 'Dorothea Lange 回顾展序厅通道（中央墙面悬挂导言展板）',
+      title: 'Dorothea Lange 回顾展序厅通道 · 中央墙导言展板',
       photographer: 'Rolf R. Petersen',
       year: '1966年1月',
       source: 'Library of Congress, Documentation of Exhibitions Collection',
@@ -428,7 +428,7 @@ export const langeStory: EncounterStory = {
     },
     {
       id: 'lange-moma-exhibit-ireland-egypt',
-      title: 'Dorothea Lange 回顾展全景（「Ireland」与「Egypt」单元展品）',
+      title: 'Dorothea Lange 回顾展全景 · Ireland 与 Egypt 单元',
       photographer: 'Rolf R. Petersen',
       year: '1966年1月',
       source: 'Library of Congress, Documentation of Exhibitions Collection',
