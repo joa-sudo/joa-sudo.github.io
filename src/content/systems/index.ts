@@ -15,7 +15,7 @@ export const systems: SystemContent[] = [
 
 /**
  * 五大系统的 id 索引表。
- * 类型标注为 Record<System, SystemContent>，以便调用方可以按 System 类型直接取值；
+ * 类型标注为 Record<System, SystemContent>，以便调用方可以按 System 类型直接取值，
  * 实际内容仅覆盖快门、过片、回卷、对焦、取景这五项，body 相关内容不在本模块范围内。
  */
 export const systemById = {

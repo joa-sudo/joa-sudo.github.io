@@ -7,11 +7,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * 但滚到本章上／下边界就会被拦下——章节之间只能通过顶部目录栏跳转。
  *
  * 规则：
- * - 进入某章 = 顶部目录跳转，落点为该章顶边上方一个“章前留白”距离；
- * - 本章可滚动区间 = [进入点, 下一章顶边贴到视口底边的位置]；
- * - 末章的下边界 = 文档底部（可一直读到页脚）；
- * - 越界时 wheel / 键盘被 preventDefault，scroll 事件再做一次夹紧兜底；
- * - 目录跳转期间上锁，避免平滑滚动被夹紧逻辑打断；
+ * - 进入某章 = 顶部目录跳转，落点为该章顶边上方一个“章前留白”距离，
+ * - 本章可滚动区间 = [进入点, 下一章顶边贴到视口底边的位置]，
+ * - 末章的下边界 = 文档底部（可一直读到页脚），
+ * - 越界时 wheel / 键盘被 preventDefault，scroll 事件再做一次夹紧兜底，
+ * - 目录跳转期间上锁，避免平滑滚动被夹紧逻辑打断，
  * - 事件落在自带滚动条的容器（如部件面板）内时不拦截。
  */
 
@@ -200,7 +200,7 @@ export function useSectionGate(ids: string[]) {
     [list, ids, entryOf, animateTo, stopAnim, scheduleCorrect],
   )
 
-  // 仅在挂载时按当前滚动位置回填章节；之后章节只由目录栏切换
+  // 仅在挂载时按当前滚动位置回填章节，之后章节只由目录栏切换
   useEffect(() => {
     const els = list()
     if (!els.length) return

@@ -10,16 +10,16 @@ export const advanceSystem: SystemContent = {
     caption:
       '取下顶盖后可见的过片传动机构：过片杆驱动传动轴，传动轴上的棘齿把旋转传向上下传动齿轮，再经输片齿轮轴上的凸齿牵引胶片齿孔。',
     credit:
-      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（胶片输送 Film Transport 章节），CC BY-NC-SA。说明：iFixit 拆解所用为黑色机身版本的 Pentax MX，而使用者自己的照片为镀铬版本，两者外观不同，内部结构是否逐一对应尚未核对。',
+      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（胶片输送 Film Transport 章节），CC BY-NC-SA。',
   },
   parts: [
     {
       name: '过片杆（Advance lever）',
-      role: '接受使用者的拨动动作；原厂说明书记载其棘轮式快速过片结构约有 162° 的操作行程，杆头为塑料材质。',
+      role: '接受使用者的拨动动作，原厂说明书记载其棘轮式快速过片结构约有 162° 的操作行程，杆头为塑料材质。',
     },
     {
       name: '传动轴（Wind shaft）',
-      role: '把过片杆的旋转传递到机身内部，是整个过片动力的入口；传动轴的紧固螺钉位置见 wind-shaft-screw.jpg。',
+      role: '把过片杆的旋转传递到机身内部，是整个过片动力的入口，传动轴的紧固螺钉位置见 wind-shaft-screw.jpg。',
     },
     {
       name: '棘齿（Ratcheting gear）',
@@ -43,7 +43,7 @@ export const advanceSystem: SystemContent = {
     },
     {
       name: '反光镜储能凸轮（Mirror charge cam）',
-      role: '在过片行程的末段重新为反光镜弹簧储能，使反光镜能够在下一次按下快门时抬起；相关螺钉位置见 mirror-charge-cam-screw.jpg。',
+      role: '在过片行程的末段重新为反光镜弹簧储能，使反光镜能够在下一次按下快门时抬起，相关螺钉位置见 mirror-charge-cam-screw.jpg。',
     },
   ],
   process: [
@@ -101,28 +101,6 @@ export const advanceSystem: SystemContent = {
       effect: '把胶片前端送入拍摄位置，同时完成第一次快门上弦与反光镜储能，使相机进入可拍摄状态。',
     },
   ],
-  analysis: [
-    {
-      point: '一个动作整合三项机械准备',
-      detail:
-        '胶片输送、快门上弦和反光镜储能本可由三个独立操作完成，MX 把它们压缩进一次拨动，这是机械产品用机构联动换取操作效率的典型做法。',
-    },
-    {
-      point: '棘齿是人的随意动作与机构计量之间的接口',
-      detail:
-        '使用者的拨动力度和节奏并不精确，棘轮式结构把这种连续、可变的输入转换成离散的、每次一格的确定位移，机械在此承担了计数与限位的职责。',
-    },
-    {
-      point: '约 162° 行程是操作界面上的设计参数',
-      detail:
-        '行程长度既受棘齿齿数限制，也决定了手腕需要扫过的角度，因此它同时是机械参数和人体动作参数。',
-    },
-    {
-      point: '过片动作构成拍摄节奏',
-      detail:
-        '在手动机械单反上，每一张照片之间都插入一次有明确长度的准备动作，节奏由机械行程而非电子连拍决定。',
-    },
-  ],
   source:
-    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX；原厂说明书相关页',
+    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX，原厂说明书相关页',
 }

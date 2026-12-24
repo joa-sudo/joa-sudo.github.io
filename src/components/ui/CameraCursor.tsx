@@ -20,7 +20,7 @@ export function CameraCursor(): JSX.Element {
 
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
-      // 只在鼠标主键时发声并闪光；触摸与右键不触发
+      // 只在鼠标主键时发声并闪光，触摸与右键不触发
       if (e.pointerType !== 'mouse' || e.button !== 0) return
       // 自带机构音效的按钮（data-mech-sound）不再叠加通用的点击声
       const el = e.target as Element | null

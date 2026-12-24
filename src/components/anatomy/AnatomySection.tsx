@@ -13,8 +13,8 @@ import {
   SplitFocusDemo,
 } from '../demo'
 
-/** 第二部分：Pentax MX 机械结构解剖 —— 五个系统 + 四个统一标签 */
-type PanelTab = 'parts' | 'process' | 'human' | 'analysis'
+/** 第二部分：Pentax MX 机械结构解剖 —— 五个系统 + 三个统一标签 */
+type PanelTab = 'parts' | 'process' | 'human'
 
 /** 各系统对应的交互原理示意 */
 type DemoComponent = (props: { compact?: boolean; showNote?: boolean }) => JSX.Element
@@ -31,7 +31,6 @@ const PANEL_TABS: { id: PanelTab; label: string }[] = [
   { id: 'parts', label: '结构图' },
   { id: 'process', label: '工作过程' },
   { id: 'human', label: '人的操作' },
-  { id: 'analysis', label: '设计分析' },
 ]
 
 /** 部件名称中的英文别名，如“前帘（Opening curtain）” */
@@ -99,7 +98,7 @@ export function AnatomySection(): JSX.Element {
                 <FigureReveal
                   key={system.id}
                   figure={system.figure}
-                  tag={`图2-${system.index}`}
+                  bare
                   revealed
                   ghost={system.title}
                 />
@@ -216,16 +215,6 @@ export function AnatomySection(): JSX.Element {
                 </div>
               )}
 
-              {panelTab === 'analysis' && (
-                <div className="anatomy__analysis">
-                  {system.analysis.map((a) => (
-                    <div className="anatomy__analysis-item" key={a.point}>
-                      <div className="anatomy__analysis-point">{a.point}</div>
-                      <div className="anatomy__analysis-detail">{a.detail}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
             ) : (
               <p className="anatomy__layer-empty">
@@ -240,7 +229,7 @@ export function AnatomySection(): JSX.Element {
                 onClick={() => openSystem(system.id)}
               >
                 <span className="anatomy__panel-locked-hint">
-                  点击“{system.index} {system.title}”显示四个分析层次
+                  点击“{system.index} {system.title}”显示三个分析层次
                 </span>
               </button>
             )}

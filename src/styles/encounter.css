@@ -1,0 +1,681 @@
+/* ══════════════════════════════════════════════════════════════════
+   「相遇」章节：Vivian Maier 与 Dorothea Lange 两次相机与人的相遇
+   视觉语言：摄影档案展览、黑白纪实、接触印样、暗房与胶片颗粒
+   ══════════════════════════════════════════════════════════════════ */
+
+#encounter { background: #241811; }
+
+/* ── 章节开场 ────────────────────────────────────────────────────── */
+.enc__open { margin-top: var(--space-6); }
+.enc__intro {
+  max-width: 62ch;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--silver);
+}
+.enc__index {
+  margin-top: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.enc__card {
+  padding: var(--space-5);
+  background: rgba(28, 20, 14, .58);
+  border: 1px solid rgba(139, 158, 165, .22);
+}
+.enc__card-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--gold);
+}
+.enc__card-name {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--paper);
+}
+.enc__card-name-cn {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: var(--silver);
+}
+.enc__card-meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--silver);
+}
+.enc__card-rows {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(139, 158, 165, .2);
+}
+.enc__card-rows dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--gold);
+}
+.enc__card-rows dd { margin-top: 3px; font-size: 13.5px; color: var(--silver); }
+.enc__card-premise {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--paper);
+}
+
+/* ── 故事块 ──────────────────────────────────────────────────────── */
+.story { margin-top: var(--space-8); }
+.story__head {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(139, 158, 165, .2);
+}
+.story__index {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--gold);
+}
+.story__kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--gold-soft);
+}
+.story__name {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--paper);
+}
+.story__name-cn {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: .18em;
+  color: var(--silver);
+}
+.story__meta {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--silver);
+}
+.story__cols {
+  margin-top: var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.story__block { margin-top: var(--space-6); }
+.story__cols .story__block { margin-top: 0; }
+.story__label {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--gold);
+}
+.story__p {
+  max-width: 76ch;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--silver);
+  margin-bottom: 10px;
+}
+.story__narr {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--paper);
+}
+.story__narr p { margin-bottom: 10px; }
+.story__narr--end {
+  padding-left: var(--space-4);
+  border-left: 2px solid rgba(204, 158, 76, .45);
+}
+.story__caution {
+  margin-top: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 2px solid rgba(213, 154, 108, .55);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #d59a6c;
+}
+.story__mech-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--paper);
+}
+.story__mech-body {
+  margin-top: var(--space-3);
+  max-width: 72ch;
+}
+.story__points {
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.story__points li {
+  padding-top: 10px;
+  border-top: 1px solid rgba(139, 158, 165, .22);
+}
+.story__point-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--paper);
+}
+.story__point-detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--silver);
+}
+.story__wall-note {
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--silver);
+  max-width: 70ch;
+}
+
+/* ── 照片墙（磁吸反应） ──────────────────────────────────────────── */
+.wall {
+  margin-top: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 22px;
+  perspective: 1200px;
+}
+@media (max-width: 900px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .wall { grid-template-columns: minmax(0, 1fr); }
+}
+.plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  align-self: start;
+  padding: 9px 9px 0;
+  text-align: left;
+  background: #e4d8be;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: box-shadow .32s var(--ease), transform .32s var(--ease);
+  box-shadow: 0 14px 30px rgba(20, 12, 6, .42);
+}
+.plate:hover { box-shadow: 0 22px 44px rgba(20, 12, 6, .55); }
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 246, 222, .2), transparent 42%);
+  opacity: 0;
+  transition: opacity .3s var(--ease);
+}
+.plate:hover::after { opacity: 1; }
+.plate__field {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 90% at 32% 18%, #8a877d 0%, #55534c 55%, #32312c 100%);
+}
+/* 照片墙统一使用正方形画面框：不同画幅的照片都完整放入，成排对齐 */
+.plate__field { aspect-ratio: 1 / 1; }
+.plate__grain {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px),
+    radial-gradient(80% 60% at 70% 80%, rgba(18, 16, 12, .5), transparent 70%);
+  mix-blend-mode: overlay;
+}
+.plate__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: rgba(240, 232, 214, .95);
+  border: 1px solid rgba(240, 232, 214, .45);
+  background: rgba(20, 16, 12, .72);
+}
+.plate__wait {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  padding: 2px 6px;
+  color: rgba(240, 232, 214, .85);
+  background: rgba(20, 16, 12, .78);
+}
+.plate__meta {
+  display: block;
+  padding: 10px 2px 13px;
+}
+.plate__title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2a2118;
+}
+.plate__sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: #6e5a48;
+}
+
+/* ── 真实档案照片 ────────────────────────────────────────────────── */
+.plate--photo .plate__field { background: #15110d; }
+.plate__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.04);
+}
+.photo-card__field .plate__img { filter: grayscale(1) contrast(1.04); }
+
+/* ── 照片信息层 ──────────────────────────────────────────────────── */
+.photo-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: rgba(20, 13, 7, .86);
+  backdrop-filter: blur(4px);
+}
+.photo-card {
+  position: relative;
+  width: min(540px, 100%);
+  padding: var(--space-5);
+  background: #e4d8be;
+  color: #2a2118;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .5);
+}
+.photo-card__field {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: radial-gradient(130% 90% at 32% 18%, #8a877d 0%, #55534c 55%, #32312c 100%);
+  border: 1px solid rgba(42, 33, 24, .18);
+}
+.photo-card__field .plate__mark { color: rgba(240, 232, 214, .9); }
+.photo-card__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: #2a2118;
+}
+.photo-card__list { margin-top: var(--space-4); }
+.photo-card__list > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(42, 33, 24, .16);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.photo-card__list dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  color: #6e5a48;
+}
+.photo-card__list dd { color: #3a2c1e; }
+.photo-card__link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: #6b2717;
+  border-bottom: 1px solid rgba(107, 39, 23, .4);
+}
+.photo-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+  line-height: 1;
+  color: #e4d8be;
+  background: rgba(42, 33, 24, .8);
+  border: none;
+  cursor: pointer;
+}
+
+/* ── 取景方式对比 ────────────────────────────────────────────────── */
+.vf__tabs { display: flex; gap: 10px; }
+.vf__tab {
+  padding: 7px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid rgba(139, 158, 165, .4);
+  cursor: pointer;
+  transition: all var(--dur-1) var(--ease);
+}
+.vf__tab:hover { color: var(--paper); border-color: var(--silver); }
+.vf__tab.is-on {
+  color: var(--gold-soft);
+  border-color: var(--gold);
+  background: rgba(204, 158, 76, .12);
+}
+.vf__stage {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.vf__panel {
+  margin: 0;
+  padding: 12px;
+  background: rgba(16, 11, 7, .5);
+  border: 1px solid rgba(139, 158, 165, .22);
+}
+.vf__panel svg { display: block; width: 100%; height: auto; }
+.vf__set { transition: opacity .34s var(--ease), transform .34s var(--ease); }
+.vf--eye .vf__set--waist { opacity: 0; transform: translateY(16px); }
+.vf--waist .vf__set--eye { opacity: 0; transform: translateY(-16px); }
+.vf__ground { stroke: rgba(139, 158, 165, .5); stroke-width: 1; }
+.vf__head { fill: rgba(219, 202, 172, .1); stroke: rgba(219, 202, 172, .8); stroke-width: 2; }
+.vf__body { fill: rgba(219, 202, 172, .08); stroke: rgba(219, 202, 172, .6); stroke-width: 1.4; }
+.vf__leg { stroke: rgba(219, 202, 172, .5); stroke-width: 2; fill: none; }
+.vf__arm { stroke: rgba(222, 188, 120, .9); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.vf__arm--far { stroke: rgba(222, 188, 120, .45); }
+.vf__sight { stroke: rgba(222, 188, 120, .6); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.vf__cam { fill: rgba(219, 202, 172, .14); stroke: rgba(219, 202, 172, .82); stroke-width: 1.5; }
+.vf__lens { fill: rgba(222, 188, 120, .18); stroke: rgba(222, 188, 120, .85); stroke-width: 1.5; }
+.vf__eyepiece { fill: rgba(222, 188, 120, .55); }
+.vf__screen { fill: rgba(222, 188, 120, .38); stroke: rgba(222, 188, 120, .9); stroke-width: 1.2; }
+.vf__screen-note { fill: rgba(28, 20, 14, .9); font-size: 9px; font-family: var(--font-m); }
+.vf__screen-note { font-family: var(--font-mono); }
+.vf__sky { fill: rgba(224, 208, 182, .07); }
+.vf__street { fill: rgba(16, 12, 8, .45); }
+.vf__shop { fill: rgba(224, 208, 182, .08); stroke: rgba(224, 208, 182, .3); stroke-width: 1; }
+.vf__shopframe { fill: rgba(222, 188, 120, .12); stroke: rgba(222, 188, 120, .3); stroke-width: 1; }
+.vf__p-head { fill: rgba(224, 208, 182, .38); }
+.vf__p-body { fill: rgba(224, 208, 182, .16); }
+.vf__frame path { stroke: rgba(222, 188, 120, .92); stroke-width: 1.3; fill: none; }
+.vf__caption { fill: rgba(139, 158, 165, .8); font-size: 10px; font-family: var(--font-mono); }
+.vf__rows {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: 9px;
+}
+.vf__row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(139, 158, 165, .18);
+}
+.vf__row dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--gold);
+}
+.vf__row dd { font-size: 13.5px; line-height: 1.85; color: var(--silver); }
+.vf__note {
+  margin-top: var(--space-4);
+  font-size: 12px;
+  line-height: 1.85;
+  color: rgba(139, 158, 165, .9);
+}
+
+/* ── 《移民母亲》四幕 ────────────────────────────────────────────── */
+.acts {
+  padding: var(--space-5);
+  background: rgba(16, 11, 7, .5);
+  border: 1px solid rgba(139, 158, 165, .22);
+}
+.acts__intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.acts__lead {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--paper);
+  max-width: 56ch;
+}
+.acts__start {
+  padding: 8px 18px;
+  font-family: var(--font-m monograph);
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--gold-soft);
+  background: rgba(204, 158, 76, .1);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: all var(--dur-1) var(--ease);
+}
+.acts__start { font-family: var(--font-mono); }
+.acts__start:hover { background: rgba(204, 158, 76, .2); color: var(--paper); }
+.acts__hero {
+  margin-top: var(--space-5);
+  max-width: 420px;
+}
+.acts__bar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(139, 158, 165, .24);
+}
+.acts__step { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: var(--gold); }
+.acts__name { font-family: var(--font-serif); font-size: 19px; color: var(--paper); }
+.acts__spacer { flex: 1; }
+.acts__nav {
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid rgba(139, 158, 165, .4);
+  cursor: pointer;
+}
+.acts__nav--on { color: var(--gold-soft); border-color: var(--gold); }
+.acts__nav:hover { color: var(--paper); }
+.acts__body {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--paper);
+  max-width: 64ch;
+}
+.acts__plates {
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+.acts__plates .plate { align-self: start; }
+.acts__note {
+  margin-top: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 2px solid rgba(213, 154, 108, .55);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #d59a6c;
+}
+
+/* ── 相遇之后 ────────────────────────────────────────────────────── */
+.enc__after { margin-top: var(--space-8); }
+.cmp__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.cmp__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 96px;
+}
+.cmp__mid-line { width: 1px; height: 72px; background: rgba(139, 158, 165, .35); }
+.cmp__mid-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--gold-soft);
+  white-space: nowrap;
+}
+.cmp__plate { max-width: 320px; }
+.cmp__name-cn {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  letter-spacing: .18em;
+  color: var(--silver);
+}
+.cmp__name {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--paper);
+}
+.cmp__title {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: var(--gold-soft);
+}
+.cmp__rows { margin-top: var(--space-4); }
+.cmp__rows > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(139, 158, 165, .2);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.cmp__rows dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: var(--gold);
+}
+.cmp__rows dd { color: var(--silver); }
+.cmp__q {
+  margin-top: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 2px solid rgba(204, 158, 76, .45);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--paper);
+}
+.cmp__closing {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(139, 158, 165, .2);
+}
+.cmp__closing p {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--silver);
+  margin-bottom: 8px;
+}
+.enc__handoff {
+  margin-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--paper);
+  max-width: 68ch;
+}
+.enc__sources { margin-top: var(--space-3); padding: 0; list-style: none; }
+.enc__sources li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(139, 158, 165, .18);
+}
+.enc__sources a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--gold-soft);
+}
+.enc__sources span { font-size: 12.5px; line-height: 1.8; color: var(--silver); }
+
+/* ── 窄屏 ────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .enc__index, .story__cols, .vf__stage { grid-template-columns: minmax(0, 1fr); }
+  .cmp__cols { grid-template-columns: minmax(0, 1fr); }
+  .cmp__mid {
+    flex-direction: row;
+    padding-top: 0;
+    gap: 14px;
+  }
+  .cmp__mid-line { width: auto; height: 1px; flex: 1; }
+  .cmp__mid-text { writing-mode: horizontal-tb; }
+  .wall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
+}
+@media (max-width: 767px) {
+  .story__name { font-size: 25px; }
+  .story__index { font-size: 22px; }
+  .story__narr { font-size: 16px; }
+  .vf__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .plate { padding: 6px 6px 0; }
+}

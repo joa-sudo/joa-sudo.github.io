@@ -52,95 +52,6 @@
 }
 .boundary__body { font-size: 13.5px; line-height: 1.9; color: var(--silver); }
 
-/* ── 历史时间轴 ──────────────────────────────────────────────────── */
-.timeline { margin-top: var(--space-6); }
-.timeline__track {
-  position: relative;
-  display: flex;
-  gap: var(--space-3);
-  overflow-x: auto;
-  padding: var(--space-6) var(--space-2) var(--space-4);
-  scroll-snap-type: x proximity;
-}
-.timeline__track::-webkit-scrollbar { height: 3px; }
-.timeline__track::-webkit-scrollbar-thumb { background: rgba(139,158,165,.35); }
-.timeline__node {
-  position: relative;
-  flex: 0 0 188px;
-  scroll-snap-align: start;
-  text-align: left;
-  padding: var(--space-4);
-  background: rgba(42,28,18,.5);
-  border: 1px solid rgba(139,158,165,.22);
-  border-top: 2px solid rgba(139,158,165,.28);
-  transition: all var(--dur-2) var(--ease);
-}
-.timeline__node:hover { border-top-color: var(--silver); transform: translateY(-3px); }
-.timeline__node--active {
-  border-top-color: var(--gold);
-  background: rgba(204,158,76,.1);
-  box-shadow: 0 12px 28px rgba(44,28,16,.3);
-}
-.timeline__year {
-  font-family: var(--font-mono);
-  font-size: var(--text-lg);
-  letter-spacing: .06em;
-  color: var(--gold-soft);
-  display: block;
-  margin-bottom: 4px;
-}
-.timeline__era {
-  font-size: 11px;
-  color: var(--silver);
-  display: block;
-  letter-spacing: .06em;
-}
-.timeline__machine {
-  display: block;
-  margin-top: var(--space-3);
-  font-size: 13.5px;
-  color: var(--paper);
-}
-.timeline__dot {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  margin-left: -4px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--charcoal);
-  border: 2px solid var(--silver);
-}
-.timeline__node--active .timeline__dot { border-color: var(--gold); background: var(--gold); }
-
-.timeline__detail {
-  margin-top: var(--space-6);
-  display: grid;
-  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
-  gap: var(--space-7);
-  align-items: start;
-}
-@media (max-width: 1023px) { .timeline__detail { grid-template-columns: minmax(0,1fr); } }
-
-.timeline__impact {
-  padding: var(--space-4);
-  background: rgba(204,158,76,.08);
-  border-left: 2px solid var(--gold);
-  font-size: 14px;
-  line-height: 1.88;
-}
-.timeline__impact-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .16em;
-  color: var(--gold);
-  display: block;
-  margin-bottom: 6px;
-}
-.timeline__body { font-size: 14.5px; line-height: 1.92; color: var(--silver); }
-.timeline__body p { margin-bottom: var(--space-3); }
-
 /* ── 结构解剖 ────────────────────────────────────────────────────── */
 .anatomy__tabs { margin-bottom: var(--space-5); }
 /* 系统主图：尺寸缩到原来的三分之一 */
@@ -459,71 +370,6 @@
 .section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active) { color: #DCE3E5; }
 .section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active):hover { color: var(--gold-soft); }
 
-/* ── 总结 ────────────────────────────────────────────────────────── */
-
-/* 结论条目：标题常驻，正文默认收起，点标题才以遮罩上滑的方式显影 */
-.conclusion__list {
-  margin-top: var(--space-7);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-}
-.conclusion__item {
-  border: 1px solid rgba(139,158,165,.2);
-  background: rgba(42,28,18,.45);
-  transition: border-color var(--dur-2) var(--ease), background var(--dur-2) var(--ease);
-}
-.conclusion__item:hover { border-color: rgba(204,158,76,.45); }
-.conclusion__item:hover .conclusion__item-title { color: var(--gold-soft); }
-.conclusion__item.is-open {
-  border-color: rgba(204,158,76,.5);
-  background: rgba(42,28,18,.66);
-}
-.conclusion__item-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-4);
-  align-items: baseline;
-  width: 100%;
-  padding: var(--space-5);
-  text-align: left;
-}
-.conclusion__item-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  color: var(--gold);
-}
-.conclusion__item-title {
-  font-size: var(--text-h3);
-  font-family: var(--font-serif);
-  line-height: 1.4;
-}
-.conclusion__item-toggle {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .18em;
-  color: var(--silver);
-  white-space: nowrap;
-}
-.conclusion__item:hover .conclusion__item-toggle { color: var(--gold-soft); }
-.conclusion__item-reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .55s var(--ease);
-}
-.conclusion__item.is-open .conclusion__item-reveal { grid-template-rows: 1fr; }
-.conclusion__item-reveal > div { overflow: hidden; }
-.conclusion__item-detail {
-  padding: 0 var(--space-5) var(--space-5);
-  font-size: 13.5px;
-  line-height: 1.9;
-  color: var(--silver);
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path .6s var(--ease);
-}
-.conclusion__item.is-open .conclusion__item-detail { clip-path: inset(0 0 0 0); }
-
 /* ── 资料来源 ────────────────────────────────────────────────────── */
 .sources__cat { margin-top: var(--space-6); }
 .sources__cat-title {
@@ -647,7 +493,7 @@
 
 /* 总结正文 */
 /* 总结正文：收进一个持续漂移的暗盒热点，点热点才显影 */
-.conclusion__drift {
+.prose-spot {
   position: relative;
   /* 正文在这一栏里居中：横向、纵向都居中 */
   display: flex;
@@ -657,7 +503,7 @@
   min-height: 200px;
   font-size: 17px;
 }
-.conclusion__spot {
+.prose-spot__trigger {
   position: absolute;
   left: 2%;
   top: 6%;
@@ -666,23 +512,23 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-  background: rgba(42,28,18,.5);
+  background: rgba(42,28,18,.92);
   border: 1px solid rgba(139,158,165,.22);
   cursor: pointer;
-  animation: conclusion-drift 20s ease-in-out infinite alternate;
+  animation: prose-spot-drift 20s ease-in-out infinite alternate;
 }
-.conclusion__spot img { display: block; height: 128px; width: auto; }
-.conclusion__spot-label {
+.prose-spot__trigger img { display: block; height: 128px; width: auto; }
+.prose-spot__label {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .16em;
   color: var(--silver);
   white-space: nowrap;
 }
-.conclusion__spot:hover { border-color: var(--gold); }
-.conclusion__spot:hover .conclusion__spot-label { color: var(--gold-soft); }
-.conclusion__spot.is-open { opacity: .4; }
-.conclusion__prose {
+.prose-spot__trigger:hover { border-color: var(--gold); }
+.prose-spot__trigger:hover .prose-spot__label { color: var(--gold-soft); }
+.prose-spot__trigger.is-open { opacity: .4; }
+.prose-spot__text {
   font-family: var(--font-serif);
   font-size: 15px;
   font-weight: 200;
@@ -696,18 +542,18 @@
   position: relative;
   z-index: 3;
   padding: var(--space-5) var(--space-6);
-  background: rgba(44,32,22,.78);
+  background: rgba(38,26,18,.93);
   border: 1px solid rgba(224,208,182,.12);
   backdrop-filter: blur(3px);
   opacity: 0;
   visibility: hidden;
   transition: opacity .55s var(--ease), visibility .55s var(--ease);
 }
-.conclusion__prose.is-open { opacity: 1; visibility: visible; }
+.prose-spot__text.is-open { opacity: 1; visibility: visible; }
 /* 首句不换行 */
-.conclusion__prose p:first-child { white-space: nowrap; }
+.prose-spot__text p:first-child { white-space: nowrap; }
 @media (max-width: 900px) {
-  .conclusion__prose p:first-child { white-space: normal; }
+  .prose-spot__text p:first-child { white-space: normal; }
 }
 
 /* ── 体验章节：环形交互图（控制方式 / 机械反馈 / 使用特点） ────── */

@@ -5,11 +5,10 @@ import { GrainOverlay } from './components/ui/GrainOverlay'
 import { CameraCursor } from './components/ui/CameraCursor'
 
 import {
-  Timeline,
+  EncounterSection,
   AnatomySection,
   GestureSection,
   ExperienceSection,
-  ConclusionSection,
 } from './components/sections'
 
 import { HeroStage } from './components/hero'
@@ -22,11 +21,10 @@ import { usePointerParallax } from './hooks/usePointerParallax'
 
 const NAV_ITEMS = [
   { id: 'intro', label: '咔嚓' },
-  { id: 'history', label: '历史' },
+  { id: 'encounter', label: '相遇' },
   { id: 'anatomy', label: '结构' },
   { id: 'gesture', label: '互动' },
   { id: 'experience', label: '体验' },
-  { id: 'conclusion', label: '总结' },
 ]
 
 const NAV_IDS = NAV_ITEMS.map((n) => n.id)
@@ -65,28 +63,12 @@ export default function App() {
     [selectedPartId],
   )
 
-  /** 从总结跳往其他章节后，出现的“返回总结”快捷入口 */
-  const [backTo, setBackTo] = useState<string | null>(null)
-
   const navigate = useCallback(
-    (id: string, from?: string) => {
+    (id: string) => {
       gate.goTo(id, reduced)
-      if (from) setBackTo(from)
     },
     [gate, reduced],
   )
-
-  useEffect(() => {
-    if (!backTo) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      const target = backTo
-      setBackTo(null)
-      gate.goTo(target, reduced)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [backTo, gate, reduced])
 
   const onSelectPart = useCallback((id: string) => {
     setSelectedPartId((cur) => (cur === id ? null : id))
@@ -137,10 +119,10 @@ export default function App() {
 
                 <div className="sprocket" aria-hidden="true" />
 
-        {/* ── 01 历史 ─────────────────────────────────────────── */}
-        <section className="section" id="history">
+        {/* ── 01 相遇 ─────────────────────────────────────────── */}
+        <section className="section" id="encounter">
           <div className="section__inner">
-            <Timeline />
+            <EncounterSection />
           </div>
         </section>
 
@@ -173,15 +155,6 @@ export default function App() {
 
         <div className="sprocket" aria-hidden="true" />
 
-        {/* ── 05 总结 ─────────────────────────────────────────── */}
-        <section className="section" id="conclusion">
-          <div className="section__inner">
-            <ConclusionSection />
-          </div>
-        </section>
-
-        <div className="sprocket" aria-hidden="true" />
-
                 <footer className="footer">
           <div className="footer__inner">
             <div>
@@ -193,19 +166,6 @@ export default function App() {
         </footer>
       </div>
 
-      {backTo && (
-        <button
-          type="button"
-          className="back-jump"
-          onClick={() => {
-            const target = backTo
-            setBackTo(null)
-            gate.goTo(target, reduced)
-          }}
-        >
-          ← 返回总结
-        </button>
-      )}
 
     </>
   )

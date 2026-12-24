@@ -305,7 +305,7 @@
 }
 
 /* ── 总结章：暗盒热点在空间中持续漂移 ─────────────────────────── */
-@keyframes conclusion-drift {
+@keyframes prose-spot-drift {
   0%   { left: 2%;  top: 4%;  transform: rotate(-2deg); }
   25%  { left: 20%; top: 40%; transform: rotate(2deg); }
   50%  { left: 42%; top: 6%;  transform: rotate(-1.5deg); }
@@ -361,8 +361,6 @@
 .tabs__btn--active::after { transform: scaleX(1); }
 
 /* ── 时间轴节点：悬停时的小幅位移 ───────────────────────────── */
-.timeline__node { transition: transform var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
-.timeline__node:hover { transform: translateY(-2px); }
 
 /* ── 体验章节：环形节点的闪光与文字展开 ─────────────────────── */
 @keyframes dial-flash {
@@ -382,7 +380,7 @@
   .section-head__title,
   .section-head__lead { opacity: 1; transform: none; transition: none; }
   .part-panel { animation: none; }
-  .conclusion__spot { animation: none; }
+  .prose-spot__trigger { animation: none; }
   .figure__shot { opacity: 1; transform: none; transition: none; }
   .source-hotspot__panel { transition: none; }
   .dial__flash { animation: none; opacity: 0; }

@@ -148,7 +148,7 @@ export function OpticalPathDemo({
       <header className="demo__head">
         <h3 className="demo__title">光路演示 · OPTICAL PATH</h3>
         <p className="demo__sub">
-          取景状态下，光线经反光镜折向对焦屏，再由五棱镜折转进入目镜；
+          取景状态下，光线经反光镜折向对焦屏，再由五棱镜折转进入目镜，
           按下快门后反光镜抬起，光线改道直达胶片平面。点击图中部件可查看其作用。
         </p>
       </header>
@@ -159,7 +159,7 @@ export function OpticalPathDemo({
             <svg viewBox="0 0 780 470" role="img" aria-labelledby="optical-title optical-desc">
               <title id="optical-title">单反取景与曝光光路原理示意</title>
               <desc id="optical-desc">
-                取景光路：镜头、反光镜、对焦屏、五棱镜、目镜；按下快门后反光镜抬起，光线直射胶片平面。
+                取景光路：镜头、反光镜、对焦屏、五棱镜、目镜，按下快门后反光镜抬起，光线直射胶片平面。
               </desc>
               <defs>
                 <linearGradient id="opt-beam" x1="0" y1="0" x2="1" y2="0">

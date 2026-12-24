@@ -13,7 +13,7 @@ import { buildCameraModel } from '../../three/buildCameraModel'
  * 首屏机身模型：three.js 实时渲染的几何模型（非贴图立方体）。
  *
  * 几何体由代码构建，材质贴图全部为 Canvas 即时绘制，
- * 不使用任何实拍照片作为贴图；实拍照片仅用于确认形制与部件位置。
+ * 不使用任何实拍照片作为贴图，实拍照片仅用于确认形制与部件位置。
  *
  * 交互：拖拽旋转、方向键微调、点击热点查看部件详情。
  * 选中某个部件时，视角会转到该部件所在的一侧。
@@ -161,7 +161,7 @@ export function CameraBody3D({ onSelect, selectedId, pointer }: Props) {
         Math.cos(view.phi),
         sinPhi * Math.cos(view.theta),
       ).normalize()
-      // 画面上方：常规视角取世界上方；接近垂直时改用机头方向，避免朝向退化
+      // 画面上方：常规视角取世界上方，接近垂直时改用机头方向，避免朝向退化
       const upRef = Math.abs(dir.y) > 0.72
         ? new THREE.Vector3(0, 0, 1).addScaledVector(dir, -dir.z).normalize()
         : new THREE.Vector3(0, 1, 0)

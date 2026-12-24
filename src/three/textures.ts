@@ -4,7 +4,7 @@ import * as THREE from 'three'
  * 程序化材质贴图。
  *
  * 诚实性约束：所有贴图均由代码即时绘制（噪声、刻度、文字），
- * 不使用任何实拍照片作为贴图；照片仅用于确认形制与部件位置。
+ * 不使用任何实拍照片作为贴图，照片仅用于确认形制与部件位置。
  */
 
 function makeCanvas(width: number, height: number): [HTMLCanvasElement, CanvasRenderingContext2D] {

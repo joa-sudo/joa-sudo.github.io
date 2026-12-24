@@ -8,9 +8,9 @@ export const focusSystem: SystemContent = {
   figure: {
     src: '/img/ifixit/aperture-coupling-ring.jpg',
     caption:
-      '机身镜头卡口处的光圈联动环与触点：镜头通过这一环形机构把光圈值传给机身，它也是镜头与机身之间唯一的机械接口；镜头内部的对焦螺旋机构不在本图范围内。',
+      '机身镜头卡口处的光圈联动环与触点：镜头通过这一环形机构把光圈值传给机身，它也是镜头与机身之间唯一的机械接口，镜头内部的对焦螺旋机构不在本图范围内。',
     credit:
-      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（镜头卡口与光圈联动 Aperture Coupling Ring 章节），CC BY-NC-SA。说明：iFixit 拆解所用为黑色机身版本的 Pentax MX，而使用者自己的照片为镀铬版本；本图展示的是机身上的卡口部分，不包含 SMC Pentax-M 50mm f/1.7 镜头内部结构。',
+      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（镜头卡口与光圈联动 Aperture Coupling Ring 章节），CC BY-NC-SA。',
   },
   parts: [
     {
@@ -19,7 +19,7 @@ export const focusSystem: SystemContent = {
     },
     {
       name: '螺旋对焦机构（Helicoid focusing mechanism）',
-      role: '把对焦环的旋转转换为镜组沿光轴的移动，从而改变成像位置；这是手动镜头普遍采用的原理，本研究所用镜头具体采用哪一种镜组移动方案尚未取得资料，待核实。',
+      role: '把对焦环的旋转转换为镜组沿光轴的移动，从而改变成像位置，这是手动镜头普遍采用的原理，本研究所用镜头具体采用哪一种镜组移动方案尚未取得资料，待核实。',
       verify: '待核实',
     },
     {
@@ -36,11 +36,11 @@ export const focusSystem: SystemContent = {
     },
     {
       name: '光圈联动环（Aperture coupling ring）',
-      role: '机身卡口内的环形机构，靠一圈线圈弹簧压在轨道中，并带有测触点；镜头通过它把当前光圈值传递给机身。',
+      role: '机身卡口内的环形机构，靠一圈线圈弹簧压在轨道中，并带有测触点，镜头通过它把当前光圈值传递给机身。',
     },
     {
       name: '景深预览连杆（Aperture preview linkage）',
-      role: '由机身上的自拍杆兼拨杆驱动，把镜头光圈临时收小以预览实际景深；连杆动作后的光圈复位过程未做实机验证，待核实。',
+      role: '由机身上的自拍杆兼拨杆驱动，把镜头光圈临时收小以预览实际景深，连杆动作后的光圈复位过程未做实机验证，待核实。',
       verify: '待核实',
     },
     {
@@ -102,28 +102,6 @@ export const focusSystem: SystemContent = {
       effect: '镜头光圈被临时收小，取景画面变暗，所见的景深范围接近实际拍摄时的效果。',
     },
   ],
-  analysis: [
-    {
-      point: '对焦是手与眼构成的闭环',
-      detail:
-        '使用者旋转对焦环后必须回到取景器读取反馈，再决定是否继续旋转，整个过程没有任何自动判断介入，动作与视觉判断交替推进。',
-    },
-    {
-      point: '判断被放进取景器内部',
-      detail:
-        '裂像与微棱镜不是外挂辅助件，而是直接做在成像光路里的对焦屏结构，使用者不必离开取景姿势就能获得判定依据。',
-    },
-    {
-      point: '机身与镜头以一个环和一组触点划界',
-      detail:
-        '光圈联动环是机身能够作用于镜头的唯一通道，对焦完全由镜头自身承担，这种清晰的分工也意味着 MX 的机身无法承担任何自动对焦功能。',
-    },
-    {
-      point: '手动对焦把时间成本转移给使用者',
-      detail:
-        '每一次拍摄都要投入一次明确的合焦过程，相较自动化机型，这一环节无法被压缩，只能通过刻度、对焦屏等设计降低判断难度。',
-    },
-  ],
   source:
-    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX；原厂说明书相关页',
+    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX，原厂说明书相关页',
 }

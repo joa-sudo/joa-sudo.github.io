@@ -3,7 +3,7 @@ import type { Gesture } from './types'
 /**
  * 四类操作动作：握持、旋转、按压、拨动。
  * 所有图片均为本机已有的真实文件，不使用任何未经取得的外部图片。
- * iFixit 拆解记录所用样机为镀铬顶盖、黑色皮纹机身的 MX 版本；
+ * iFixit 拆解记录所用样机为镀铬顶盖、黑色皮纹机身的 MX 版本，
  * Pentax MX 另有全黑机身版本，本研究未取得该版本实物，故相关说明中均予注明。
  */
 
@@ -81,7 +81,7 @@ export const gestures: Gesture[] = [
       }
     ],
     source:
-      '持机姿势条目依据 Pentax MX 原厂使用说明书的相关页面；机身部件布局依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA）与用户自有照片。'
+      '持机姿势条目依据 Pentax MX 原厂使用说明书的相关页面，机身部件布局依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA）。'
   },
   {
     id: 'rotate',
@@ -162,7 +162,7 @@ export const gestures: Gesture[] = [
       }
     ],
     source:
-      '镜头与机身结构依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA）；操作顺序与旋转部件清单依据 Pentax MX 原厂使用说明书相关页面；取景器显示内容依据同一说明书。'
+      '镜头与机身结构依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA），操作顺序与旋转部件清单依据 Pentax MX 原厂使用说明书相关页面，取景器显示内容依据同一说明书。'
   },
   {
     id: 'press',
@@ -187,7 +187,7 @@ export const gestures: Gesture[] = [
       },
       {
         name: '自拍杆与景深预览操作件',
-        role: '自拍杆扳下后启动延时自拍机构；景深预览操作件用于收小光圈以观察实际景深范围。二者在机身上的具体构造关系待核实'
+        role: '自拍杆扳下后启动延时自拍机构，景深预览操作件用于收小光圈以观察实际景深范围。二者在机身上的具体构造关系待核实'
       },
       {
         name: '快门释放锁扣',
@@ -244,7 +244,7 @@ export const gestures: Gesture[] = [
       }
     ],
     source:
-      '自拍杆与景深预览操作件依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA）；测光需过片杆拉出约 20 度的条件、半按启动测光、回卷释放按钮操作与电池与机械曝光的关系，依据 Pentax MX 原厂使用说明书相关页面。'
+      '自拍杆与景深预览操作件依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA），测光需过片杆拉出约 20 度的条件、半按启动测光、回卷释放按钮操作与电池与机械曝光的关系，依据 Pentax MX 原厂使用说明书相关页面。'
   },
   {
     id: 'pull',
@@ -261,7 +261,7 @@ export const gestures: Gesture[] = [
     structures: [
       {
         name: '过片杆与塑料杆头',
-        role: '接受使用者的拨动力；原厂说明书记载其棘轮式快速过片具有约 162 度的操作行程，杆头采用塑料材质以改善接触'
+        role: '接受使用者的拨动力，原厂说明书记载其棘轮式快速过片具有约 162 度的操作行程，杆头采用塑料材质以改善接触'
       },
       {
         name: '传动轴、棘轮与棘爪',
@@ -316,7 +316,7 @@ export const gestures: Gesture[] = [
       {
         label: '胶片前进一格',
         detail:
-          '输片齿轮轴的凸齿与胶片齿孔啮合，把胶片定量推进一格；收片轴在离合结构的配合下收卷已拍摄的胶片，胶卷卷径变化由此得到补偿。'
+          '输片齿轮轴的凸齿与胶片齿孔啮合，把胶片定量推进一格，收片轴在离合结构的配合下收卷已拍摄的胶片，胶卷卷径变化由此得到补偿。'
       },
       {
         label: '快门与反光镜重新上弦',
@@ -330,6 +330,6 @@ export const gestures: Gesture[] = [
       }
     ],
     source:
-      '过片机构结构与约 162 度行程、约 20 度预置角、塑料杆头等数据，依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA）；原厂说明书对棘轮式快速过片与杆头材质亦有记载。'
+      '过片机构结构与约 162 度行程、约 20 度预置角、塑料杆头等数据，依据 iFixit 拆解记录（Sam Gustafson, "How the Pentax MX Works", CC BY-NC-SA），原厂说明书对棘轮式快速过片与杆头材质亦有记载。'
   }
 ]

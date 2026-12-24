@@ -10,16 +10,16 @@ export const shutterSystem: SystemContent = {
     caption:
       '从机身取下的快门总成：横走式焦平面帘幕机构，前帘与后帘分别卷绕在两侧卷筒上，中部排列着控制帘幕释放的凸轮与齿轮组。',
     credit:
-      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（快门组装 Shutter Assembly 章节），CC BY-NC-SA。说明：iFixit 拆解所用为黑色机身版本的 Pentax MX，而使用者自己的照片为镀铬版本，两者外观不同，内部结构是否逐一对应尚未核对。',
+      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（快门组装 Shutter Assembly 章节），CC BY-NC-SA。',
   },
   parts: [
     {
       name: '前帘（Opening curtain）',
-      role: '快门释放后先行横越画幅、开始曝光的帘幕；上弦时由开口帘上弦齿轮拉回，并由锁扣保持在起始位置。',
+      role: '快门释放后先行横越画幅、开始曝光的帘幕，上弦时由开口帘上弦齿轮拉回，并由锁扣保持在起始位置。',
     },
     {
       name: '后帘（Closing curtain）',
-      role: '在后帘延迟机构规定的时刻释放，横越画幅遮断光线、结束曝光；上弦状态下被复位到等待释放的位置。',
+      role: '在后帘延迟机构规定的时刻释放，横越画幅遮断光线、结束曝光，上弦状态下被复位到等待释放的位置。',
     },
     {
       name: '帘幕卷轴与卷筒（Curtain rollers / curtain drums）',
@@ -27,7 +27,7 @@ export const shutterSystem: SystemContent = {
     },
     {
       name: '开口帘上弦齿轮（Opening curtain wind gear）',
-      role: '由过片一侧的传动驱动，把前帘拉回上弦位置；相关紧固螺钉的位置见 opening-curtain-wind-gear-screw.jpg。',
+      role: '由过片一侧的传动驱动，把前帘拉回上弦位置，相关紧固螺钉的位置见 opening-curtain-wind-gear-screw.jpg。',
     },
     {
       name: '开口帘锁扣（Opening curtain latch）',
@@ -35,7 +35,7 @@ export const shutterSystem: SystemContent = {
     },
     {
       name: '高速凸轮（High speed cam）',
-      role: '在 1/60 秒至 1/1000 秒区间决定后帘的释放延迟；速度越高，两帘之间的缝隙越窄，1/1000 秒时形成沿画幅移动的狭窄缝隙。',
+      role: '在 1/60 秒至 1/1000 秒区间决定后帘的释放延迟，速度越高，两帘之间的缝隙越窄，1/1000 秒时形成沿画幅移动的狭窄缝隙。',
     },
     {
       name: '慢速调速器（Slow speed governor）',
@@ -63,7 +63,7 @@ export const shutterSystem: SystemContent = {
       step: '03',
       title: '高速区间的两帘配合',
       detail:
-        '速度盘设定在 1/60 秒至 1/1000 秒时，高速凸轮决定后帘的释放延迟；在 1/60 秒前帘先横越整个画幅再释放后帘，1/1000 秒则两帘之间保留一道沿画幅移动的狭窄缝隙。',
+        '速度盘设定在 1/60 秒至 1/1000 秒时，高速凸轮决定后帘的释放延迟，在 1/60 秒前帘先横越整个画幅再释放后帘，1/1000 秒则两帘之间保留一道沿画幅移动的狭窄缝隙。',
     },
     {
       step: '04',
@@ -75,7 +75,7 @@ export const shutterSystem: SystemContent = {
       step: '05',
       title: '曝光结束',
       detail:
-        '后帘横越画幅切断光线，曝光结束；两片帘幕停在画幅的另一侧，等待下一次过片把它们复位。',
+        '后帘横越画幅切断光线，曝光结束，两片帘幕停在画幅的另一侧，等待下一次过片把它们复位。',
     },
     {
       step: '06',
@@ -106,28 +106,6 @@ export const shutterSystem: SystemContent = {
       effect: '控制权从高速凸轮转交给慢速调速器，后帘释放由杠杆重叠量决定，曝光时间随之明显拉长。',
     },
   ],
-  analysis: [
-    {
-      point: '速度盘是参数界面，凸轮与调速器才是执行机构',
-      detail:
-        '快门速度盘本身只提供刻度与挡位，真正决定曝光时间的是凸轮和调速器的几何关系。设计的难点在于用一个可读的刻度盘去控制一组使用者完全看不见的机械延迟。',
-    },
-    {
-      point: '把一个速度范围拆成两套机构',
-      detail:
-        '1/60 至 1/1000 与 1 秒至 1/30 分由高速凸轮和慢速调速器承担，等于让高速段的窄缝控制与慢速段的长延迟各自由合适的原理解决，而不是让一个机构横跨三个数量级。',
-    },
-    {
-      point: '曝光时间由两个独立环节共同保证',
-      detail:
-        '前帘起跳与后帘延迟分别由不同零件决定，即使后帘延迟出现偏差，前帘开启画幅的时刻仍相对稳定，这是双帘横走式焦平面快门的结构特征。',
-    },
-    {
-      point: '机械快门不依赖电池',
-      detail:
-        'MX 的快门完全由凸轮、齿轮与弹簧驱动，没有电池也能完成正常曝光；机内电池只服务于 TTL 测光显示这一辅助功能。',
-    },
-  ],
   source:
-    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX；原厂说明书相关页',
+    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX，原厂说明书相关页',
 }

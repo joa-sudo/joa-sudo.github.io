@@ -244,7 +244,7 @@ export function AdvanceDemo({
               <title id="advance-title">过片机构传动链原理示意</title>
               <desc id="advance-desc">
                 过片杆的旋转经传动轴传给棘轮，再经传动齿轮组带动输片齿轮轴，
-                输片齿轮轴牵引胶片前进一格，收片轴同步卷收；行程末段完成快门上弦与反光镜储能。
+                输片齿轮轴牵引胶片前进一格，收片轴同步卷收，行程末段完成快门上弦与反光镜储能。
               </desc>
               <defs>
                 <pattern id="adv-film-frames" width={FILM.frame} height={FILM.h} patternUnits="userSpaceOnUse">

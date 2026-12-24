@@ -14,6 +14,8 @@ interface Props {
   hint?: string
   /** 悬停时浮现的大字（参考 pendant-lamp 的 ghost 字样） */
   ghost?: string
+  /** 只保留署名，不显示图号与图注正文 */
+  bare?: boolean
   className?: string
 }
 
@@ -40,7 +42,7 @@ function FigureImage({ figure }: { figure: FigureRef }) {
 
 /**
  * 可显影的图：默认只显示一个“点击显示照片”的暗框，
- * 由外部（章节标题文字）触发显影；图注与署名收在右下角的来源热点里。
+ * 由外部（章节标题文字）触发显影，图注与署名收在右下角的来源热点里。
  */
 export function FigureReveal({
   figure,
@@ -49,6 +51,7 @@ export function FigureReveal({
   onReveal,
   hint = '点击显示照片',
   ghost,
+  bare = false,
   className = '',
 }: Props) {
   const [sourceOpen, setSourceOpen] = useState(false)
@@ -98,8 +101,8 @@ export function FigureReveal({
         onToggle={() => setSourceOpen((o) => !o)}
       >
         <figcaption className="figure__caption">
-          {tag && <span className="figure__tag">{tag}</span>}
-          <span className="figure__text">{figure.caption}</span>
+          {!bare && tag && <span className="figure__tag">{tag}</span>}
+          {!bare && <span className="figure__text">{figure.caption}</span>}
           {figure.credit && (
             <span className="figure__credit">{figure.credit}</span>
           )}

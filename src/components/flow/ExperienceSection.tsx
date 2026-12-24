@@ -5,6 +5,7 @@ import { Dial } from './Dial'
 import { SectionHead } from '../ui/SectionHead'
 import { SourceNote } from '../ui/SourceNote'
 import { Reveal } from '../ui/Reveal'
+import { ProseSpot } from '../ui/ProseSpot'
 
 /** 第四部分：机械反馈与使用体验 */
 const TOTAL = flowSteps.length
@@ -164,6 +165,9 @@ export function ExperienceSection(): JSX.Element {
           
         </p>
       </SourceNote>
+
+      {/* ── 研究正文：收在漂移的胶卷罐热点里，点开才显影 ── */}
+      <ProseSpot />
     </>
   )
 }

@@ -10,7 +10,7 @@ export const rewindSystem: SystemContent = {
     caption:
       '机身底盖：回卷释放按钮位于底板上，按下后经内部拨杆解除输片齿轮轴上的单向锁定，使胶片可以反向输送回暗盒。',
     credit:
-      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（回卷 Rewind 章节），CC BY-NC-SA。说明：iFixit 拆解所用为黑色机身版本的 Pentax MX，而使用者自己的照片为镀铬版本，两者外观不同，底盖上的控件布局是否完全一致尚未核对。',
+      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（回卷 Rewind 章节），CC BY-NC-SA。',
   },
   parts: [
     {
@@ -27,7 +27,7 @@ export const rewindSystem: SystemContent = {
     },
     {
       name: '输片齿轮轴（Sprocket shaft）',
-      role: '拍摄时单向驱动胶片前进；锁定解除后可反向旋转，把胶片倒送回暗盒。',
+      role: '拍摄时单向驱动胶片前进，锁定解除后可反向旋转，把胶片倒送回暗盒。',
     },
     {
       name: '收片轴与离合结构（Take-up spool and clutch）',
@@ -35,11 +35,11 @@ export const rewindSystem: SystemContent = {
     },
     {
       name: '胶卷暗盒（Film cartridge）',
-      role: '胶片的原始容器，也是回卷的终点；片头被重新卷紧并收入暗盒后胶片才能安全取出。',
+      role: '胶片的原始容器，也是回卷的终点，片头被重新卷紧并收入暗盒后胶片才能安全取出。',
     },
     {
       name: '回卷传动齿轮组（Rewind gear train）',
-      role: '把摇柄的旋转传递到收片一侧的动力路径；该组齿轮的具体构成与啮合方式待核实。',
+      role: '把摇柄的旋转传递到收片一侧的动力路径，该组齿轮的具体构成与啮合方式待核实。',
       verify: '待核实',
     },
   ],
@@ -68,7 +68,7 @@ export const rewindSystem: SystemContent = {
       step: '05',
       title: '以张力判断完成',
       detail:
-        '当胶片前端从收片轴释放后，摇柄上的阻力减小；原厂说明书把这种张力变化列为判断胶片已回卷到位的依据之一。',
+        '当胶片前端从收片轴释放后，摇柄上的阻力减小，原厂说明书把这种张力变化列为判断胶片已回卷到位的依据之一。',
     },
     {
       step: '06',
@@ -98,28 +98,6 @@ export const rewindSystem: SystemContent = {
       effect: '回卷释放按钮自动复位，输片机构恢复单向锁定，相机重新具备拍摄条件。',
     },
   ],
-  analysis: [
-    {
-      point: '回卷把摄影过程拉回物质层面',
-      detail:
-        '与数码相机把影像写入存储卡不同，胶片必须由使用者亲手从机身中取回，这一步让拍摄在物质上闭合，也提醒使用者影像仍需要后续的冲洗与放大。',
-    },
-    {
-      point: '释放按钮是机械安全锁',
-      detail:
-        '把解锁动作放在机身底部、需要专门伸手去按的位置，使它成为一次有明确意图的确认，而不是可能误触的随手操作。',
-    },
-    {
-      point: '阻力被用作完成信号',
-      detail:
-        '在缺少电子显示的年代，机构把状态变化转换成手感变化，摇柄张力成为判断任务是否完成的直接反馈。',
-    },
-    {
-      point: '回卷是唯一需要持续发力的操作',
-      detail:
-        '过片是对称的一次性拨动，回卷却要求使用者连续转动直至阻力变化，动作性质从单次触发变为持续供给。',
-    },
-  ],
   source:
-    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX；原厂说明书相关页',
+    '资料：Sam Gustafson, How the Pentax MX Works, iFixit，https://www.ifixit.com/Device/Pentax_MX，原厂说明书相关页',
 }

@@ -4,14 +4,14 @@ import type { FigureRef, System } from './types'
  * 各系统的实证照片组（iFixit 拆解记录）。
  *
  * 诚实性约束：
- * 1. 全部来自 iFixit《How the Pentax MX Works》设备页与分步指南，按 CC BY-NC-SA 署名；
- * 2. 拆解样机为镀铬顶盖、黑色皮纹机身版本，与本研究的实拍照片为同一配置；
- *    Pentax MX 另有全黑机身版本，本研究未取得该版本实物，拆解图不对应全黑版本；
- * 3. 图注只描述影像中可辨认的部件与装置名称，不替代文字分析；
+ * 1. 全部来自 iFixit《How the Pentax MX Works》设备页与分步指南，按 CC BY-NC-SA 署名，
+ * 2. 拆解样机为镀铬顶盖、黑色皮纹机身版本，与本研究的实拍照片为同一配置，
+ *    Pentax MX 另有全黑机身版本，本研究未取得该版本实物，拆解图不对应全黑版本，
+ * 3. 图注只描述影像中可辨认的部件与装置名称，不替代文字分析，
  */
 
 const CREDIT = (chapter: string) =>
-  `图片：Sam Gustafson, How the Pentax MX Works, iFixit（${chapter} 章节），CC BY-NC-SA。拆解样机为镀铬顶盖、黑色皮纹机身版本；Pentax MX 另有全黑机身版本，本研究未取得该版本实物。`
+  `图片：Sam Gustafson, How the Pentax MX Works, iFixit（${chapter} 章节），CC BY-NC-SA。拆解样机为镀铬顶盖、黑色皮纹机身版本，Pentax MX 另有全黑机身版本，本研究未取得该版本实物。`
 
 export const systemFigures: Record<System, FigureRef[]> = {
   shutter: [
@@ -81,7 +81,7 @@ export const systemFigures: Record<System, FigureRef[]> = {
     },
     {
       src: '/img/ifixit/main-pcb.jpg',
-      caption: '主板：测光与状态指示的电路部分；快门释放本身仍为纯机械。',
+      caption: '主板：测光与状态指示的电路部分，快门释放本身仍为纯机械。',
       credit: CREDIT('Main PCB'),
     },
   ],
@@ -127,7 +127,7 @@ export const systemFigures: Record<System, FigureRef[]> = {
   body: [
     {
       src: '/img/ifixit/body-three-quarter.jpg',
-      caption: '整机四分之三视角：镀铬顶盖配黑色皮纹机身的 Pentax MX，与本研究使用的实拍照片为同一配置。',
+      caption: '整机四分之三视角：镀铬顶盖配黑色皮纹机身的 Pentax MX。',
       credit: CREDIT('Pentax MX 设备页整机照片'),
     },
     {

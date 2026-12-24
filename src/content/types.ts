@@ -39,20 +39,6 @@ export interface SystemContent {
   process: { step: string; title: string; detail: string }[]
   /** 人的操作 */
   human: { action: string; effect: string }[]
-  /** 设计分析 */
-  analysis: { point: string; detail: string }[]
-  source: string
-}
-
-export interface HistoryNode {
-  id: string
-  year: string
-  era: string
-  title: string
-  machine: string
-  /** 该变化对操作行为的影响 */
-  impact: string
-  body: string[]
   source: string
 }
 
@@ -115,14 +101,6 @@ export interface FeedbackKind {
   title: string
   /** 说明 */
   body: string
-}
-
-export interface Conclusion {
-  index: string
-  title: string
-  detail: string
-  /** 点击层级跳回的章节 id */
-  jump: string
 }
 
 export interface SourceEntry {

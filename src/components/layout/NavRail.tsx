@@ -4,7 +4,7 @@ interface Props {
   onNavigate: (id: string) => void
 }
 
-/** 顶部横排导航：左侧品牌标，右侧章节索引；窄屏横向滚动 */
+/** 顶部横排导航：左侧品牌标，右侧章节索引，窄屏横向滚动 */
 export function NavRail({ items, active, onNavigate }: Props) {
   return (
     <header className="topbar">

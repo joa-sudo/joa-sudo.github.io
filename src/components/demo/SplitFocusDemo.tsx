@@ -191,7 +191,7 @@ export function SplitFocusDemo({
       <header className="demo__head">
         <h3 className="demo__title">裂像对焦示意 · SPLIT IMAGE</h3>
         <p className="demo__sub">
-          对焦屏中央的裂像圆环在失焦时上下两半错开，周围微棱镜环把影像打碎；
+          对焦屏中央的裂像圆环在失焦时上下两半错开，周围微棱镜环把影像打碎，
           合焦后两半重合、微棱镜恢复为均匀马赛克。拖动滑杆模拟旋转对焦环。
         </p>
       </header>
@@ -255,9 +255,6 @@ export function SplitFocusDemo({
               <span className="demo__readout-v">{defocus > 0.12 ? '破碎颗粒' : '均匀平整'}</span>
             </span>
           </div>
-          <p className="demo__hint">
-            提示：把滑杆推到 180°，左panel 的裂像两半会重合、微棱镜恢复平整，与右侧参考一致。
-          </p>
         </div>
 
         <aside className="demo__aside">
@@ -280,10 +277,6 @@ export function SplitFocusDemo({
               <span>对焦距离刻度：先读数再在取景器中校验。</span>
             </li>
           </ol>
-          <p className="demo__explain-text">
-            裂像与微棱镜不是外挂辅助件，而是直接做在成像光路里的对焦屏结构：
-            使用者不必离开取景姿势就能获得判定依据。
-          </p>
         </aside>
       </div>
 

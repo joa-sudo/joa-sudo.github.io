@@ -6,13 +6,13 @@ import { dialFace, knurlBump, leatherBump, lensRingText, serialPlate, textPlate 
  * Pentax MX 机身几何模型。
  *
  * 诚实性约束：模型由代码直接构建（长方体、圆柱、拉伸多边形等基本体），
- * 不使用任何实拍照片作为贴图；贴图全部由 src/three/textures.ts 以
+ * 不使用任何实拍照片作为贴图，贴图全部由 src/three/textures.ts 以
  * Canvas 2D 即时绘制（刻度、铭牌文字、蒙皮噪声、滚花）。
  * 形制与比例依据「宾得MX照片」中的实拍照片量取：
  * 机身 135.8 × 82.5 × 49.3 mm，镜头为 SMC Pentax-M 50mm f/1.4。
  *
  * 坐标系（three.js 场景坐标，单位 mm）：
- *   +X ＝ 机身左侧（回卷钮一侧；从相机正面看向机身时出现在画面右侧）
+ *   +X ＝ 机身左侧（回卷钮一侧，从相机正面看向机身时出现在画面右侧）
  *   +Y ＝ 向上
  *   +Z ＝ 机身正面（镜头朝向）
  * 机身自身右侧（快门速度盘、过片杆一侧）位于 -X，因此在正面视图中

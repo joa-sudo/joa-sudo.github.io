@@ -133,7 +133,6 @@ li { margin-bottom: var(--space-2); }
 /* 深底章节分层：历史 / 互动 / 总结 依次压暗 */
 #history { background: #241811; }
 #gesture { background: #2C1E14; }
-#conclusion { background: #1F150E; }
 .section__inner {
   width: min(var(--page-max), calc(100% - var(--space-7)));
   margin: 0 auto;
@@ -395,30 +394,6 @@ li { margin-bottom: var(--space-2); }
 .section--paper .sprocket::before,
 .section--paper .sprocket::after { background: var(--paper); }
 
-/* ── 返回快捷入口 ────────────────────────────────────────────────── */
-.back-jump {
-  position: fixed;
-  top: calc(var(--topbar-h) + 14px);
-  right: 20px;
-  z-index: 57;
-  padding: 8px 16px;
-  font-size: 12.5px;
-  letter-spacing: .08em;
-  color: var(--gold-soft);
-  background: rgba(42, 28, 18, .92);
-  border: 1px solid rgba(204, 158, 76, .5);
-  box-shadow: 0 12px 30px rgba(44, 28, 16, .35);
-  animation: back-jump-in .3s cubic-bezier(.2, .8, .3, 1) both;
-  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
-}
-.back-jump:hover { background: rgba(204, 158, 76, .16); color: var(--paper); }
-@keyframes back-jump-in {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .back-jump { animation: none; }
-}
 
 
 /* ── 页脚 ────────────────────────────────────────────────────────── */
@@ -436,7 +411,14 @@ li { margin-bottom: var(--space-2); }
   /* 单栏：标题、说明与右侧列表共用同一左缘 */
   grid-template-columns: minmax(0,1fr);
 }
-.footer__title { font-family: var(--font-serif); font-size: 20px; margin-bottom: var(--space-3); max-width: 820px; }
+/* 页脚结语：整页最下方居中一行 */
+.footer__title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0 auto;
+  max-width: 820px;
+  text-align: center;
+}
 
 @media (max-width: 900px) {
   .topbar__inner { width: calc(100% - var(--space-5)); gap: var(--space-3); }

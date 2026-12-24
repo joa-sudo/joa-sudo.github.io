@@ -8,14 +8,14 @@ export const viewfinderSystem: SystemContent = {
   figure: {
     src: '/img/ifixit/viewfinder.jpg',
     caption:
-      '取景器总成：五棱镜位于反光镜箱上方，把经对焦屏反射上来的影像折转并送入目镜；快门速度与光圈信息也通过取景器内的指示呈现。',
+      '取景器总成：五棱镜位于反光镜箱上方，把经对焦屏反射上来的影像折转并送入目镜，快门速度与光圈信息也通过取景器内的指示呈现。',
     credit:
-      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（取景器 Viewfinder 章节），CC BY-NC-SA。说明：iFixit 拆解所用为黑色机身版本的 Pentax MX，而使用者自己的照片为镀铬版本，两者外观不同，取景器内部件是否逐一对应尚未核对。',
+      '图片：Sam Gustafson, How the Pentax MX Works, iFixit（取景器 Viewfinder 章节），CC BY-NC-SA。',
   },
   parts: [
     {
       name: '反光镜（Mirror）',
-      role: '以约 45° 置于镜头与焦平面之间，把镜头形成的影像向上反射到对焦屏；按下快门时抬起，让光线直达胶片。',
+      role: '以约 45° 置于镜头与焦平面之间，把镜头形成的影像向上反射到对焦屏，按下快门时抬起，让光线直达胶片。',
     },
     {
       name: '反光镜箱（Mirror box）',
@@ -31,7 +31,7 @@ export const viewfinderSystem: SystemContent = {
     },
     {
       name: '菲涅尔集光环（Fresnel field lens）',
-      role: '用于聚光、提高取景画面的亮度；本机是否采用菲涅尔结构及其具体形式尚未取得可核对资料，待核实。',
+      role: '用于聚光、提高取景画面的亮度，本机是否采用菲涅尔结构及其具体形式尚未取得可核对资料，待核实。',
       verify: '待核实',
     },
     {
@@ -58,7 +58,7 @@ export const viewfinderSystem: SystemContent = {
     {
       step: '04',
       title: '五棱镜折转',
-      detail: '影像经五棱镜折转并校正方向，再由目镜送入使用者的眼睛；取景器内同时显示快门速度与光圈信息。',
+      detail: '影像经五棱镜折转并校正方向，再由目镜送入使用者的眼睛，取景器内同时显示快门速度与光圈信息。',
     },
     {
       step: '05',
@@ -68,7 +68,7 @@ export const viewfinderSystem: SystemContent = {
     {
       step: '06',
       title: '反光镜复位',
-      detail: '曝光结束后反光镜复位，取景画面重新出现；为它重新储能的动作由过片行程末段的反光镜储能凸轮完成。',
+      detail: '曝光结束后反光镜复位，取景画面重新出现，为它重新储能的动作由过片行程末段的反光镜储能凸轮完成。',
     },
   ],
   human: [
@@ -91,28 +91,6 @@ export const viewfinderSystem: SystemContent = {
     {
       action: '曝光结束后再次看向取景器',
       effect: '反光镜复位使画面重新出现，这一恢复过程需要使用者再次扳动过片杆才能预先完成储能。',
-    },
-  ],
-  analysis: [
-    {
-      point: '取景系统规定了使用者的观看姿势',
-      detail:
-        '目镜的位置、视点大小与眼距共同决定了使用者必须以什么方式持机，观看动作不是中性的，而是被结构塑造出来的。',
-    },
-    {
-      point: '反光镜是一次不可回避的视觉中断',
-      detail:
-        '单反的成像原理决定了曝光瞬间取景必然变黑，这种中断是结构带来的代价，而不是可以另行优化掉的界面问题。',
-    },
-    {
-      point: '五棱镜把横向画面还给使用者',
-      detail:
-        '棱镜不只是改变光路方向，它同时校正了影像的左右与上下，使取景姿势与最终照片的构图方向保持一致。',
-    },
-    {
-      point: '取景器兼作参数显示器',
-      detail:
-        '快门速度与光圈信息在取景器内以刻度呈现，配合 TTL 测光指示，让这台机械相机在不增加外部电子屏的前提下仍然能提供参数反馈。',
     },
   ],
   source:
