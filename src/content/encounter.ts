@@ -52,7 +52,6 @@ export interface EncounterStory {
   mechanism: {
     title: string
     body: string
-    points: { name: string; detail: string }[]
   }
   /** 故事结论 */
   conclusion: string[]
@@ -114,20 +113,12 @@ export const maierStory: EncounterStory = {
     title: 'Rolleiflex 双镜头反光相机的取景结构',
     body:
       '上方镜头负责把画面投射到机顶对焦屏，摄影者通过对焦屏观察并调整，下方镜头负责在胶片上完成曝光。两组镜头分置在同一机身上，摄影者的视线因此落在机顶，而不是画幅上。',
-    points: [
-      { name: '上方取景镜头', detail: '镜头朝上，把被摄景象投射到机顶对焦屏。' },
-      { name: '下方拍摄镜头', detail: '镜头朝前，负责在胶片上完成曝光。' },
-      { name: '机顶磨砂对焦屏', detail: '承接上方镜头的影像，摄影者从这里观察并判断是否合焦。' },
-      { name: '腰平取景方式', detail: '相机悬在胸前或腰际，观察方向由眼前转向机顶。' },
-      { name: '对焦旋钮', detail: '改变上下镜头之间的联动关系，让影像在对焦屏上合焦。' },
-      { name: '快门释放机构', detail: '在合焦之后完成一次曝光。' },
-    ],
   },
   conclusion: [
-    '对于 Vivian Maier 而言，相机不仅是记录街道的工具。',
-    '它的取景结构也参与了她观察世界的方式。',
-    '同样是看向街道，不同的取景结构会带来不同的身体姿态和操作路径。',
-    '机械并没有替她决定拍摄什么，却为她提供了不同的观察方式。',
+    '对于 Vivian Maier 而言，相机不仅是记录街道的工具',
+    '它的取景结构也参与了她观察世界的方式',
+    '同样是看向街道，不同的取景结构会带来不同的身体姿态和操作路径',
+    '机械并没有替她决定拍摄什么，却为她提供了不同的观察方式',
   ],
   photos: [
     {
@@ -294,20 +285,12 @@ export const langeStory: EncounterStory = {
     title: 'Graflex 与 4×5 英寸大画幅系统',
     body:
       '美国国会图书馆的资料指出，《移民母亲》这一组照片使用 Graflex 相机拍摄，原始底片为 4×5 英寸。大画幅系统意味着每一张曝光都要完成一次装片、构图、对焦与走片的完整流程，摄影师与机身之间的距离也相应被拉长。',
-    points: [
-      { name: '相机机身与镜头', detail: 'Graflex 机身配合大画幅镜头使用，属于大画幅单反系统。' },
-      { name: '取景系统', detail: '通过机顶反射取景，摄影者的视线始终落在画幅上。' },
-      { name: '对焦方式', detail: '在大画幅尺寸上用对焦机构确认合焦，对操作精度的要求更高。' },
-      { name: '4×5 英寸片幅', detail: '单个画幅面积远大于 35mm 相机，一次曝光对应一整张大幅底片。' },
-      { name: '快门与曝光操作', detail: '每次曝光之间需要完成走片与重新对焦，动作幅度明显大于 35mm 系统。' },
-      { name: '摄影师与相机的身体关系', detail: '大画幅机身需要双手支撑并贴近胸腹，摄影师与被摄者之间的距离被放大。' },
-    ],
   },
   conclusion: [
-    '在这次相遇中，相机成为摄影师记录他人生活的工具。',
-    '它不仅承担曝光和成像的功能，也参与了摄影师与被摄者之间的关系。',
-    '相机帮助摄影师保存眼前的情景，而摄影师则通过自己的判断决定观察什么、靠近什么，以及如何呈现眼前的人。',
-    '机械提供了记录的可能，但照片的意义并不完全由机械决定。',
+    '在这次相遇中，相机成为摄影师记录他人生活的工具',
+    '它不仅承担曝光和成像的功能，也参与了摄影师与被摄者之间的关系',
+    '相机帮助摄影师保存眼前的情景，而摄影师则通过自己的判断决定观察什么、靠近什么，以及如何呈现眼前的人',
+    '机械提供了记录的可能，但照片的意义并不完全由机械决定',
   ],
   photos: [
     {
@@ -479,7 +462,6 @@ export const encounterCompare: {
   name: string
   nameCn: string
   rows: { label: string; value: string }[]
-  question: string
   photo: ArchivePhoto
 }[] = [
   {
@@ -489,11 +471,8 @@ export const encounterCompare: {
     nameCn: '薇薇安·迈尔',
     rows: [
       { label: '相机', value: 'Rolleiflex 双镜头反光相机' },
-      { label: '主要研究方向', value: '取景方式' },
       { label: '身体行为', value: '低头观察、持机、调整焦点' },
-      { label: '研究关键词', value: '观察、姿态、视角' },
     ],
-    question: '机械结构如何改变人的观察方式？',
     photo: photoById('maier-portrait'),
   },
   {
@@ -503,11 +482,8 @@ export const encounterCompare: {
     nameCn: '多罗西娅·兰格',
     rows: [
       { label: '相机', value: 'Graflex 相机' },
-      { label: '主要研究方向', value: '纪实摄影与记录' },
       { label: '身体行为', value: '取景、调整、曝光' },
-      { label: '研究关键词', value: '记录、判断、社会' },
     ],
-    question: '机械工具如何参与人与被摄者之间的关系？',
     photo: photoById('migrant-mother'),
   },
 ]

@@ -45,7 +45,6 @@ function StoryBlock({
 
       <div className="story__cols">
         <section className="story__block">
-          <h4 className="story__label">故事背景</h4>
           {story.background.map((p) => (
             <p key={p} className="story__p">
               {p}
@@ -57,14 +56,6 @@ function StoryBlock({
       <section className="story__block story__block--mech">
         <h5 className="story__mech-title">{story.mechanism.title}</h5>
         <p className="story__p story__mech-body">{story.mechanism.body}</p>
-        <ul className="story__points">
-          {story.mechanism.points.map((pt) => (
-            <li key={pt.name}>
-              <span className="story__point-name">{pt.name}</span>
-              <span className="story__point-detail">{pt.detail}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {interactive && <section className="story__block story__block--demo">{interactive}</section>}

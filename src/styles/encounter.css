@@ -170,31 +170,6 @@
   margin-top: var(--space-3);
   max-width: 72ch;
 }
-.story__points {
-  margin-top: var(--space-4);
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-4);
-}
-.story__points li {
-  padding-top: 10px;
-  border-top: 1px solid rgba(139, 158, 165, .22);
-}
-.story__point-name {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  color: var(--paper);
-}
-.story__point-detail {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.85;
-  color: var(--silver);
-}
 .story__wall-note {
   font-size: 12.5px;
   line-height: 1.85;
@@ -614,15 +589,6 @@
   color: var(--gold);
 }
 .cmp__rows dd { color: var(--silver); }
-.cmp__q {
-  margin-top: var(--space-4);
-  padding-left: var(--space-3);
-  border-left: 2px solid rgba(204, 158, 76, .45);
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  line-height: 1.85;
-  color: var(--paper);
-}
 .cmp__closing {
   margin-top: var(--space-6);
   padding-top: var(--space-5);

@@ -29,7 +29,6 @@ export function EncounterCompare({ onOpen }: Props): JSX.Element {
               </div>
             ))}
           </dl>
-          <p className="cmp__q">{left.question}</p>
         </div>
 
         <div className="cmp__mid" aria-hidden="true">
@@ -55,7 +54,6 @@ export function EncounterCompare({ onOpen }: Props): JSX.Element {
               </div>
             ))}
           </dl>
-          <p className="cmp__q">{right.question}</p>
         </div>
       </div>
 
