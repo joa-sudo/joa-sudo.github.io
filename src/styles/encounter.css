@@ -424,58 +424,6 @@
 
 /* ── 相遇之后 ────────────────────────────────────────────────────── */
 .enc__after { margin-top: var(--space-8); }
-.cmp__cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: start;
-}
-/* 两张照片在各自栏内居中 */
-.cmp__plate {
-  max-width: 320px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.cmp__name-cn {
-  display: block;
-  margin-top: 5px;
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  letter-spacing: .18em;
-  color: var(--silver);
-}
-.cmp__name {
-  margin-top: var(--space-4);
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: .05em;
-  color: var(--paper);
-}
-.cmp__title {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: .14em;
-  color: var(--gold-soft);
-}
-.cmp__rows { margin-top: var(--space-4); }
-.cmp__rows > div {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid rgba(139, 158, 165, .2);
-  font-size: 13.5px;
-  line-height: 1.8;
-}
-.cmp__rows dt {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  color: var(--gold);
-}
-.cmp__rows dd { color: var(--silver); }
 .cmp__closing {
   margin-top: var(--space-6);
   padding-top: var(--space-5);
@@ -515,7 +463,6 @@
 /* ── 窄屏 ────────────────────────────────────────────────────────── */
 @media (max-width: 1023px) {
   .enc__index, .story__cols, .vf__stage { grid-template-columns: minmax(0, 1fr); }
-  .cmp__cols { grid-template-columns: minmax(0, 1fr); }
   .wall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 }
 @media (max-width: 767px) {

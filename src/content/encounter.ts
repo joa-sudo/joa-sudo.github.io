@@ -449,39 +449,6 @@ export function photoById(id: string): ArchivePhoto {
   return found
 }
 
-/** 相遇之后：两种相遇，两种关系 */
-export const encounterCompare: {
-  side: 'left' | 'right'
-  title: string
-  name: string
-  nameCn: string
-  rows: { label: string; value: string }[]
-  photo: ArchivePhoto
-}[] = [
-  {
-    side: 'left',
-    title: '观察世界',
-    name: 'VIVIAN MAIER',
-    nameCn: '薇薇安·迈尔',
-    rows: [
-      { label: '相机', value: 'Rolleiflex 双镜头反光相机' },
-      { label: '身体行为', value: '低头观察、持机、调整焦点' },
-    ],
-    photo: photoById('maier-portrait'),
-  },
-  {
-    side: 'right',
-    title: '记录世界',
-    name: 'DOROTHEA LANGE',
-    nameCn: '多罗西娅·兰格',
-    rows: [
-      { label: '相机', value: 'Graflex 相机' },
-      { label: '身体行为', value: '取景、调整、曝光' },
-    ],
-    photo: photoById('migrant-mother'),
-  },
-]
-
 export const encounterClosing = [
   'Vivian Maier 的故事让我们看到，相机的结构会影响人的观察姿态。',
   'Dorothea Lange 的故事让我们看到，相机如何成为人记录社会和他人的工具。',

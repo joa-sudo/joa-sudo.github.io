@@ -110,8 +110,7 @@ export function EncounterSection(): JSX.Element {
 
       <Reveal>
         <section className="enc__after">
-          <h4 className="story__label">相遇之后</h4>
-          <EncounterCompare onOpen={setOpenPhoto} />
+          <EncounterCompare />
         </section>
       </Reveal>
 
