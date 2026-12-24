@@ -22,11 +22,11 @@
   grid-template-columns: 88px minmax(0,1fr);
   gap: var(--space-4);
   padding: var(--space-4) 0;
-  border-top: 1px solid rgba(166,167,164,.18);
+  border-top: 1px solid rgba(139,158,165,.18);
   font-size: 14.5px;
   line-height: 1.88;
 }
-.intro__list li:last-child { border-bottom: 1px solid rgba(166,167,164,.18); }
+.intro__list li:last-child { border-bottom: 1px solid rgba(139,158,165,.18); }
 .intro__k {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -40,8 +40,8 @@
 .boundary {
   margin-top: var(--space-6);
   padding: var(--space-5);
-  background: rgba(196,100,42,.07);
-  border: 1px solid rgba(196,100,42,.32);
+  background: rgba(180,96,56,.07);
+  border: 1px solid rgba(180,96,56,.32);
 }
 .boundary__title {
   font-family: var(--font-mono);
@@ -63,23 +63,23 @@
   scroll-snap-type: x proximity;
 }
 .timeline__track::-webkit-scrollbar { height: 3px; }
-.timeline__track::-webkit-scrollbar-thumb { background: rgba(166,167,164,.35); }
+.timeline__track::-webkit-scrollbar-thumb { background: rgba(139,158,165,.35); }
 .timeline__node {
   position: relative;
   flex: 0 0 188px;
   scroll-snap-align: start;
   text-align: left;
   padding: var(--space-4);
-  background: rgba(20,22,23,.5);
-  border: 1px solid rgba(166,167,164,.22);
-  border-top: 2px solid rgba(166,167,164,.28);
+  background: rgba(42,28,18,.5);
+  border: 1px solid rgba(139,158,165,.22);
+  border-top: 2px solid rgba(139,158,165,.28);
   transition: all var(--dur-2) var(--ease);
 }
 .timeline__node:hover { border-top-color: var(--silver); transform: translateY(-3px); }
 .timeline__node--active {
   border-top-color: var(--gold);
-  background: rgba(169,120,57,.1);
-  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+  background: rgba(204,158,76,.1);
+  box-shadow: 0 12px 28px rgba(44,28,16,.3);
 }
 .timeline__year {
   font-family: var(--font-mono);
@@ -91,7 +91,7 @@
 }
 .timeline__era {
   font-size: 11px;
-  color: var(--brown);
+  color: var(--silver);
   display: block;
   letter-spacing: .06em;
 }
@@ -125,7 +125,7 @@
 
 .timeline__impact {
   padding: var(--space-4);
-  background: rgba(169,120,57,.08);
+  background: rgba(204,158,76,.08);
   border-left: 2px solid var(--gold);
   font-size: 14px;
   line-height: 1.88;
@@ -154,12 +154,12 @@
 @media (max-width: 1279px) { .anatomy__body { grid-template-columns: minmax(0,1fr); } }
 
 .anatomy__panel {
-  background: rgba(20,22,23,.5);
-  border: 1px solid rgba(166,167,164,.22);
+  background: rgba(42,28,18,.5);
+  border: 1px solid rgba(139,158,165,.22);
 }
 .anatomy__panel-head {
   padding: var(--space-5);
-  border-bottom: 1px solid rgba(166,167,164,.2);
+  border-bottom: 1px solid rgba(139,158,165,.2);
 }
 .anatomy__panel-title {
   font-family: var(--font-serif);
@@ -167,7 +167,7 @@
   margin-bottom: 4px;
 }
 /* 深色分析面板上的标题：淡蓝白，确保与深底可读 */
-.anatomy__panel .anatomy__panel-title { color: #E8ECEE; }
+.anatomy__panel .anatomy__panel-title { color: var(--paper); }
 .anatomy__panel-title--btn {
   display: block;
   width: 100%;
@@ -180,10 +180,10 @@
   width: 100%;
   padding: var(--space-6) var(--space-5);
   text-align: left;
-  border-top: 1px solid rgba(166,167,164,.2);
+  border-top: 1px solid rgba(139,158,165,.2);
   transition: background var(--dur-1) var(--ease);
 }
-.anatomy__panel-locked:hover { background: rgba(169,120,57,.08); }
+.anatomy__panel-locked:hover { background: rgba(204,158,76,.08); }
 .anatomy__panel-locked-hint {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -199,7 +199,7 @@
   grid-template-columns: 24px minmax(0,1fr);
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px dashed rgba(166,167,164,.18);
+  border-bottom: 1px dashed rgba(139,158,165,.18);
 }
 .anatomy__part:last-child { border-bottom: 0; }
 .anatomy__part-n {
@@ -212,7 +212,7 @@
 .anatomy__part-alias {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--brown);
+  color: var(--silver);
   margin-left: 6px;
 }
 .anatomy__part-role { font-size: 13px; line-height: 1.8; color: var(--silver); margin-top: 3px; }
@@ -232,13 +232,13 @@
   top: 30px;
   bottom: -4px;
   width: 1px;
-  background: rgba(166,167,164,.28);
+  background: rgba(139,158,165,.28);
 }
 .anatomy__step-n {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(169,120,57,.6);
+  border: 1px solid rgba(204,158,76,.6);
   color: var(--gold-soft);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -265,8 +265,8 @@
 .anatomy__demo {
   margin-top: var(--space-6);
   padding: var(--space-6);
-  background: rgba(20,22,23,.55);
-  border: 1px solid rgba(166,167,164,.22);
+  background: rgba(42,28,18,.55);
+  border: 1px solid rgba(139,158,165,.22);
 }
 .anatomy__demo-head {
   display: flex;
@@ -277,7 +277,7 @@
   margin-bottom: var(--space-4);
 }
 .anatomy__demo-title { font-family: var(--font-serif); font-size: var(--text-lg); }
-.anatomy__demo-note { font-size: 12px; color: var(--brown); }
+.anatomy__demo-note { font-size: 12px; color: var(--silver); }
 
 
 /* ── 结构章节 ──────────────────────────────────────────────────────── */
@@ -294,8 +294,8 @@
 @media (max-width: 1023px) { .gesture__body { grid-template-columns: minmax(0,1fr); } }
 
 .gesture__stage {
-  background: rgba(20,22,23,.55);
-  border: 1px solid rgba(166,167,164,.22);
+  background: rgba(42,28,18,.55);
+  border: 1px solid rgba(139,158,165,.22);
   padding: var(--space-6);
 }
 
@@ -306,8 +306,8 @@
   height: 400px;
   overflow: hidden;
   background:
-    radial-gradient(72% 62% at 50% 42%, rgba(34,38,40,.92), rgba(15,17,18,.96));
-  border: 1px solid rgba(166,167,164,.2);
+    radial-gradient(72% 62% at 50% 42%, rgba(54,37,25,.92), rgba(32,21,14,.96));
+  border: 1px solid rgba(139,158,165,.2);
 }
 .gesture__scene-canvas {
   display: block;
@@ -334,8 +334,8 @@
   font-size: 11px;
   letter-spacing: .12em;
   color: var(--gold-soft);
-  background: rgba(18,20,21,.82);
-  border: 1px solid rgba(199,154,91,.32);
+  background: rgba(36,24,16,.82);
+  border: 1px solid rgba(222,188,120,.32);
   pointer-events: none;
 }
 .gesture__scene-tag-dot {
@@ -352,7 +352,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .18em;
-  color: var(--brown);
+  color: var(--silver);
   opacity: .75;
   pointer-events: none;
 }
@@ -366,8 +366,8 @@
   gap: var(--space-4);
   flex-wrap: wrap;
   padding: var(--space-4);
-  background: rgba(20,22,23,.55);
-  border: 1px solid rgba(166,167,164,.22);
+  background: rgba(42,28,18,.55);
+  border: 1px solid rgba(139,158,165,.22);
 }
 .flow__count {
   font-family: var(--font-mono);
@@ -381,7 +381,7 @@
 .flow__btn {
   padding: 7px 16px;
   font-size: 13px;
-  border: 1px solid rgba(166,167,164,.4);
+  border: 1px solid rgba(139,158,165,.4);
   color: var(--silver);
   transition: all var(--dur-1) var(--ease);
 }
@@ -393,10 +393,10 @@
 .flow__pip {
   width: 30px;
   height: 4px;
-  background: rgba(166,167,164,.24);
+  background: rgba(139,158,165,.24);
   transition: background var(--dur-1) var(--ease);
 }
-.flow__pip--done { background: rgba(169,120,57,.55); }
+.flow__pip--done { background: rgba(204,158,76,.55); }
 .flow__pip--active { background: var(--gold); }
 
 .flow__grid {
@@ -408,8 +408,8 @@
 @media (max-width: 1023px) { .flow__grid { grid-template-columns: minmax(0,1fr); } }
 .flow__cell {
   padding: var(--space-5);
-  background: rgba(20,22,23,.5);
-  border: 1px solid rgba(166,167,164,.2);
+  background: rgba(42,28,18,.5);
+  border: 1px solid rgba(139,158,165,.2);
 }
 .flow__cell-label {
   font-family: var(--font-mono);
@@ -424,7 +424,7 @@
 .flow__meter {
   margin-top: var(--space-5);
   padding: var(--space-5);
-  border: 1px solid rgba(166,167,164,.22);
+  border: 1px solid rgba(139,158,165,.22);
 }
 .flow__meter-row {
   display: grid;
@@ -432,14 +432,14 @@
   gap: var(--space-4);
   align-items: center;
   padding: var(--space-3) 0;
-  border-bottom: 1px dashed rgba(166,167,164,.18);
+  border-bottom: 1px dashed rgba(139,158,165,.18);
   font-size: 13.5px;
 }
 .flow__meter-row:last-child { border-bottom: 0; }
 .flow__meter-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--silver); }
 .flow__meter-v { color: var(--paper); }
 .flow__meter-v--on { color: var(--gold-soft); }
-.flow__meter-v--off { color: var(--brown); }
+.flow__meter-v--off { color: var(--silver); }
 
 /* ── 纸面章节（浅底）中的对比度修正 ───────────────────────────────── */
 .section--paper .anatomy__panel,
@@ -447,16 +447,16 @@
 .section--paper-2 .flow__bar,
 .section--paper-2 .flow__cell,
 .section--paper-2 .flow__meter {
-  background: rgba(26, 29, 30, .93);
+  background: rgba(54,37,26,.95);
 }
 /* 深底卡片上的标题与说明：改为浅色，避免深字压深底 */
-.section--paper .anatomy__demo-title { color: #E7F2F9; }
+.section--paper .anatomy__demo-title { color: #DCE3E5; }
 /* 04 体验：深底条与深底卡片上的标题原本继承墨色，改为浅色 */
-.section--paper-2 .flow__title { color: #E9E5DC; }
+.section--paper-2 .flow__title { color: var(--paper); }
 .section--paper .anatomy__demo-note { color: var(--silver); }
 .section--paper .anatomy__part-alias { color: var(--silver-2); }
 /* 四个分析层次标签：深底浅字，选中项保持金色 */
-.section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active) { color: #E7F2F9; }
+.section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active) { color: #DCE3E5; }
 .section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active):hover { color: var(--gold-soft); }
 
 /* ── 总结 ────────────────────────────────────────────────────────── */
@@ -469,14 +469,15 @@
   gap: var(--space-3);
 }
 .conclusion__item {
-  border: 1px solid rgba(166,167,164,.2);
-  background: rgba(20,22,23,.45);
+  border: 1px solid rgba(139,158,165,.2);
+  background: rgba(42,28,18,.45);
   transition: border-color var(--dur-2) var(--ease), background var(--dur-2) var(--ease);
 }
-.conclusion__item:hover { border-color: rgba(169,120,57,.45); }
+.conclusion__item:hover { border-color: rgba(204,158,76,.45); }
+.conclusion__item:hover .conclusion__item-title { color: var(--gold-soft); }
 .conclusion__item.is-open {
-  border-color: rgba(169,120,57,.5);
-  background: rgba(20,22,23,.66);
+  border-color: rgba(204,158,76,.5);
+  background: rgba(42,28,18,.66);
 }
 .conclusion__item-head {
   display: grid;
@@ -502,7 +503,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .18em;
-  color: var(--brown);
+  color: var(--silver);
   white-space: nowrap;
 }
 .conclusion__item:hover .conclusion__item-toggle { color: var(--gold-soft); }
@@ -532,12 +533,12 @@
   color: var(--gold);
   padding-bottom: var(--space-3);
   margin-bottom: var(--space-3);
-  border-bottom: 1px solid rgba(166,167,164,.24);
+  border-bottom: 1px solid rgba(139,158,165,.24);
 }
 .sources__list { list-style: none; padding: 0; }
 .sources__item {
   padding: var(--space-4) 0;
-  border-bottom: 1px dashed rgba(166,167,164,.16);
+  border-bottom: 1px dashed rgba(139,158,165,.16);
   display: grid;
   grid-template-columns: 128px minmax(0,1fr);
   gap: var(--space-4);
@@ -551,7 +552,7 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: .1em;
-  color: var(--brown);
+  color: var(--silver);
   padding-top: 3px;
 }
 .sources__author { color: var(--silver); }
@@ -565,7 +566,7 @@
 .sources__meta {
   display: block;
   font-size: 11.5px;
-  color: var(--brown);
+  color: var(--silver);
   margin-top: 3px;
 }
 .sources__verify {
@@ -574,7 +575,7 @@
   font-size: 10.5px;
   font-family: var(--font-mono);
   color: var(--film-orange);
-  border: 1px solid rgba(196,100,42,.45);
+  border: 1px solid rgba(180,96,56,.45);
   padding: 1px 7px;
 }
 
@@ -584,9 +585,10 @@
   padding: var(--space-5);
   font-size: 13px;
   line-height: 1.85;
-  color: var(--brown);
+  color: var(--silver);
   text-align: center;
 }
+.section--paper .figure__fallback { color: var(--brown); }
 
 /* 解剖面板内的第二行标签 */
 .anatomy__subtabs { padding: var(--space-5) var(--space-5) 0; }
@@ -594,7 +596,7 @@
 .anatomy__layer-empty {
   margin: 0;
   padding: var(--space-5);
-  border-top: 1px solid rgba(166,167,164,.16);
+  border-top: 1px solid rgba(139,158,165,.16);
   font-family: var(--font-mono);
   font-size: 10.5px;
   line-height: 2.1;
@@ -607,8 +609,8 @@
 .gesture__side { display: flex; flex-direction: column; gap: var(--space-5); }
 .gesture__panel {
   padding: var(--space-5);
-  background: rgba(20,22,23,.5);
-  border: 1px solid rgba(166,167,164,.2);
+  background: rgba(42,28,18,.5);
+  border: 1px solid rgba(139,158,165,.2);
 }
 .gesture__panel-title {
   font-family: var(--font-serif);
@@ -618,7 +620,7 @@
 .gesture__list { display: flex; flex-direction: column; }
 .gesture__item {
   padding: var(--space-3) 0;
-  border-bottom: 1px dashed rgba(166,167,164,.18);
+  border-bottom: 1px dashed rgba(139,158,165,.18);
 }
 .gesture__item:last-child { border-bottom: 0; }
 .gesture__item-name { font-size: 14px; color: var(--paper); }
@@ -633,14 +635,14 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: .16em;
-  color: var(--brown);
+  color: var(--silver);
 }
 .flow__select {
   padding: 7px 10px;
   font-size: 13px;
   color: var(--silver);
-  background: rgba(20,22,23,.6);
-  border: 1px solid rgba(166,167,164,.4);
+  background: rgba(42,28,18,.6);
+  border: 1px solid rgba(139,158,165,.4);
 }
 
 /* 总结正文 */
@@ -664,8 +666,8 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
-  background: rgba(20, 22, 23, .5);
-  border: 1px solid rgba(166, 167, 164, .22);
+  background: rgba(42,28,18,.5);
+  border: 1px solid rgba(139,158,165,.22);
   cursor: pointer;
   animation: conclusion-drift 20s ease-in-out infinite alternate;
 }
@@ -694,8 +696,8 @@
   position: relative;
   z-index: 3;
   padding: var(--space-5) var(--space-6);
-  background: rgba(28, 26, 22, .78);
-  border: 1px solid rgba(244, 241, 234, .12);
+  background: rgba(44,32,22,.78);
+  border: 1px solid rgba(224,208,182,.12);
   backdrop-filter: blur(3px);
   opacity: 0;
   visibility: hidden;
@@ -726,16 +728,16 @@
 .dial__svg { display: block; width: 100%; height: 100%; }
 .dial__orbit {
   fill: none;
-  stroke: rgba(102, 91, 80, .16);
+  stroke: rgba(107,39,23,.16);
   stroke-width: 1;
   stroke-dasharray: 3 7;
 }
-.dial__orbit--outer { stroke: rgba(102, 91, 80, .1); stroke-dasharray: 1 10; }
-.dial__hub { fill: #fff; stroke: rgba(102, 91, 80, .26); stroke-width: 1; }
+.dial__orbit--outer { stroke: rgba(107,39,23,.1); stroke-dasharray: 1 10; }
+.dial__hub { fill: #E9DCC0; stroke: rgba(107,39,23,.26); stroke-width: 1; }
 .dial__hub-k {
   font-family: var(--font-serif);
   font-size: 23px;
-  fill: var(--gold);
+  fill: var(--gold-deep);
   text-anchor: middle;
   letter-spacing: .08em;
 }
@@ -747,18 +749,18 @@
   letter-spacing: .16em;
 }
 .dial__spoke {
-  stroke: rgba(102, 91, 80, .22);
+  stroke: rgba(107,39,23,.22);
   stroke-width: 1;
   transition: stroke var(--dur-2) var(--ease), stroke-width var(--dur-2) var(--ease);
 }
 .dial__spoke--on { stroke: var(--gold); stroke-width: 1.6; }
 .dial__node {
-  fill: #fff;
-  stroke: rgba(102, 91, 80, .3);
+  fill: #E9DCC0;
+  stroke: rgba(107,39,23,.3);
   stroke-width: 1;
   transition: fill var(--dur-2) var(--ease), stroke var(--dur-2) var(--ease);
 }
-.dial__node--on { fill: rgba(169, 120, 57, .1); stroke: var(--gold); stroke-width: 1.6; }
+.dial__node--on { fill: rgba(204,158,76,.1); stroke: var(--gold); stroke-width: 1.6; }
 .dial__node-t {
   font-size: 13px;
   fill: var(--ink);
@@ -766,7 +768,7 @@
   letter-spacing: .04em;
   transition: fill var(--dur-2) var(--ease);
 }
-.dial__node-t--on { fill: var(--gold); }
+.dial__node-t--on { fill: var(--gold-deep); }
 .dial__flash {
   fill: none;
   stroke: var(--gold);
@@ -793,9 +795,9 @@
 .dial__detail {
   flex: 1;
   padding: var(--space-6);
-  background: #fff;
-  border: 1px solid rgba(102, 91, 80, .18);
-  box-shadow: 0 14px 30px rgba(41, 44, 45, .07);
+  background: #E9DCC0;
+  border: 1px solid rgba(107,39,23,.18);
+  box-shadow: 0 14px 30px rgba(58,40,27,.07);
   animation: dial-detail-in .5s var(--ease) both;
 }
 .dial__detail-head {
@@ -804,13 +806,13 @@
   gap: 14px;
   padding-bottom: var(--space-4);
   margin-bottom: var(--space-4);
-  border-bottom: 1px solid rgba(102, 91, 80, .16);
+  border-bottom: 1px solid rgba(107,39,23,.16);
 }
 .dial__detail-index {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: .22em;
-  color: var(--gold);
+  color: var(--gold-deep);
   white-space: nowrap;
 }
 .dial__detail-title {
@@ -825,7 +827,7 @@
 .dial__detail-row { padding-top: var(--space-4); }
 .dial__detail-row + .dial__detail-row {
   margin-top: var(--space-4);
-  border-top: 1px solid rgba(102, 91, 80, .12);
+  border-top: 1px solid rgba(107,39,23,.12);
 }
 .dial__detail-label {
   display: block;
@@ -833,7 +835,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .18em;
-  color: var(--gold);
+  color: var(--gold-deep);
   text-transform: uppercase;
 }
 .dial__detail-body {
@@ -845,12 +847,12 @@
 }
 /* 正文按阅读顺序逐字点亮 */
 .dial__glyph {
-  color: #b8ab98;
+  color: #C6BBA6;
   animation: dial-glyph-in .5s var(--ease) both;
   animation-delay: calc(var(--i) * 16ms);
 }
 @keyframes dial-glyph-in {
-  from { color: #b8ab98; }
+  from { color: #C6BBA6; }
   to { color: var(--brown); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -864,15 +866,15 @@
   justify-content: center;
   gap: var(--space-3);
   padding: var(--space-6);
-  background: #fff;
-  border: 1px solid rgba(102, 91, 80, .18);
-  box-shadow: 0 14px 30px rgba(41, 44, 45, .07);
+  background: #E9DCC0;
+  border: 1px solid rgba(107,39,23,.18);
+  box-shadow: 0 14px 30px rgba(58,40,27,.07);
 }
 .dial__empty-label {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .2em;
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 .dial__empty-title {
   margin: 0;
@@ -884,7 +886,7 @@
   letter-spacing: -.02em;
   color: var(--ink);
 }
-.dial__empty-accent { color: var(--gold); }
+.dial__empty-accent { color: var(--gold-deep); }
 /* 名称之间可断行，单个名称内部不断开 */
 .dial__empty-name { display: inline-block; }
 .dial__empty-text {

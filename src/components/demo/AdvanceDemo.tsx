@@ -448,7 +448,7 @@ export function AdvanceDemo({
 
               {/* 反光镜储能（阶段 g） */}
               <g opacity={dim('mirror')}>
-                <rect x="660" y="186" width="160" height="104" fill="none" stroke="rgba(166,167,164,.2)" />
+                <rect x="660" y="186" width="160" height="104" fill="none" stroke="rgba(139,158,165,.2)" />
                 <line x1="700" y1="268" x2={mirrorEnd.x} y2={mirrorEnd.y} stroke="var(--silver-2)" strokeWidth="4" />
                 <path
                   d="M 780 258 L 792 258 L 798 238 L 806 258 L 818 258"

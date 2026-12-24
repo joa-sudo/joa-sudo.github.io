@@ -177,8 +177,8 @@ export function OpticalPathDemo({
               {/* 机身轮廓 */}
               <path
                 d="M 150 232 L 150 100 L 205 100 L 205 34 L 455 34 L 455 182 L 700 182 L 700 432 L 150 432 Z"
-                fill="rgba(0,0,0,.3)"
-                stroke="rgba(166,167,164,.28)"
+                fill="rgba(44,28,16,.3)"
+                stroke="rgba(139,158,165,.28)"
                 strokeWidth="1"
               />
 
@@ -193,8 +193,8 @@ export function OpticalPathDemo({
 
               {/* 镜头 */}
               <g>
-                <path d="M 78 248 L 78 312 L 100 322 L 100 238 Z" fill="rgba(166,167,164,.25)" stroke="var(--silver)" />
-                <path d="M 112 240 L 112 320 L 134 326 L 134 234 Z" fill="rgba(166,167,164,.2)" stroke="var(--silver)" />
+                <path d="M 78 248 L 78 312 L 100 322 L 100 238 Z" fill="rgba(139,158,165,.25)" stroke="var(--silver)" />
+                <path d="M 112 240 L 112 320 L 134 326 L 134 234 Z" fill="rgba(139,158,165,.2)" stroke="var(--silver)" />
                 <text x="86" y="345" fill="var(--silver)" fontSize="11" fontFamily="var(--font-mono)">
                   镜头
                 </text>
@@ -264,7 +264,7 @@ export function OpticalPathDemo({
               >
                 <polygon
                   points="215,105 330,45 445,105 400,175 255,175"
-                  fill="rgba(166,167,164,.1)"
+                  fill="rgba(139,158,165,.1)"
                   stroke={selected === 'prism' ? 'var(--gold)' : 'var(--silver)'}
                   strokeWidth="1.5"
                 />
@@ -316,7 +316,7 @@ export function OpticalPathDemo({
                   width="42"
                   height="32"
                   rx="4"
-                  fill="rgba(166,167,164,.15)"
+                  fill="rgba(139,158,165,.15)"
                   stroke={selected === 'eyepiece' ? 'var(--gold)' : 'var(--silver)'}
                 />
                 <path d="M 556 94 q 14 -14 28 0 q -14 14 -28 0" fill="none" stroke="var(--silver)" strokeWidth="1.5" />

@@ -47,9 +47,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 246, 222, .95) 0%,
-    rgba(255, 216, 132, .5) 32%,
-    rgba(255, 186, 74, 0) 70%
+    rgba(224,208,182,.95) 0%,
+    rgba(222,188,120,.5) 32%,
+    rgba(204,158,76,0) 70%
   );
   animation: shutter-blink .42s ease-out forwards;
 }
@@ -62,7 +62,7 @@
   height: 38px;
   margin: -19px 0 0 -19px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 238, 196, .9);
+  border: 1px solid rgba(234,220,194,.9);
   animation: shutter-ring .55s cubic-bezier(.16, .8, .3, 1) forwards;
 }
 @keyframes shutter-blink {

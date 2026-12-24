@@ -23,7 +23,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  background: radial-gradient(120% 90% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,.20) 100%);
+  background: radial-gradient(120% 90% at 50% 42%, rgba(44,28,16,0) 52%, rgba(44,28,16,.20) 100%);
 }
 
 h1, h2, h3, h4 {
@@ -51,7 +51,7 @@ li { margin-bottom: var(--space-2); }
   outline-offset: 3px;
 }
 
-::selection { background: rgba(169, 120, 57, .38); color: var(--paper); }
+::selection { background: rgba(204, 158, 76, .38); color: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -51,7 +51,7 @@ export function dialFace(): THREE.CanvasTexture {
   const S = 512
   const [c, ctx] = makeCanvas(S, S)
   ctx.clearRect(0, 0, S, S)
-  ctx.fillStyle = '#141618'
+  ctx.fillStyle = '#2B1A12'
   ctx.beginPath()
   ctx.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2)
   ctx.fill()
@@ -91,20 +91,20 @@ export function dialFace(): THREE.CanvasTexture {
   }
 
   // 外圈：ASA 感光度（红）与快门速度（白）
-  ticks(S * 0.44, 32, 16, '#E8E4DA', 4)
-  arcText('ASA 25 50 100 200 400 800 1600', S * 0.40, 26, '#C96A4A', -Math.PI * 0.5, true)
-  ticks(S * 0.30, 24, 12, '#D8D4CA', 3)
-  arcText('B 1 2 4 8 15 30 60 125 250 500 1000', S * 0.26, 24, '#EFEBE1', -Math.PI * 0.42, true)
+  ticks(S * 0.44, 32, 16, '#E0D0B6', 4)
+  arcText('ASA 25 50 100 200 400 800 1600', S * 0.40, 26, '#B4553A', -Math.PI * 0.5, true)
+  ticks(S * 0.30, 24, 12, '#D6C6AC', 3)
+  arcText('B 1 2 4 8 15 30 60 125 250 500 1000', S * 0.26, 24, '#EFE3CB', -Math.PI * 0.42, true)
 
   // 中心金属帽与 ASA 设定按钮
-  ctx.fillStyle = '#1B1D1F'
+  ctx.fillStyle = '#33201A'
   ctx.beginPath()
   ctx.arc(cx, cy, S * 0.14, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = 'rgba(210,206,198,.45)'
+  ctx.strokeStyle = 'rgba(224,208,182,.45)'
   ctx.lineWidth = 2
   ctx.stroke()
-  ctx.fillStyle = '#C9CDD1'
+  ctx.fillStyle = '#A8B8BC'
   ctx.beginPath()
   ctx.arc(cx, cy, S * 0.045, 0, Math.PI * 2)
   ctx.fill()
@@ -126,7 +126,7 @@ export function textPlate(
   } else {
     ctx.clearRect(0, 0, W, H)
   }
-  ctx.fillStyle = opts.color ?? '#E9E5DC'
+  ctx.fillStyle = opts.color ?? '#E0D0B6'
   ctx.font = `700 ${opts.fontSize ?? 120}px "Helvetica Neue", Helvetica, Arial, sans-serif`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -167,29 +167,29 @@ export function lensRingText(): THREE.CanvasTexture {
     }
   }
 
-  ring('SMC PENTAX-M 1:1.4 50mm ASAHI OPT.CO.,JAPAN', S * 0.415, 40, '#D9D5CB', Math.PI * 0.82, 1)
+  ring('SMC PENTAX-M 1:1.4 50mm ASAHI OPT.CO.,JAPAN', S * 0.415, 40, '#DCCCB2', Math.PI * 0.82, 1)
   return finish(c)
 }
 
 /** 底部编号刻字 */
 export function serialPlate(text: string): THREE.CanvasTexture {
-  const t = textPlate(text, { width: 512, height: 128, color: '#5A5C5E', fontSize: 58, letterSpacing: 4 })
+  const t = textPlate(text, { width: 512, height: 128, color: '#6E5A48', fontSize: 58, letterSpacing: 4 })
   return t
 }
 
 /** 滚花环：沿圆周重复的竖向棱纹，用作凹凸贴图 */
 export function knurlBump(size = 256): THREE.CanvasTexture {
   const [c, ctx] = makeCanvas(size, size)
-  ctx.fillStyle = '#808080'
+  ctx.fillStyle = '#7E6E5C'
   ctx.fillRect(0, 0, size, size)
   const teeth = 48
   for (let i = 0; i < teeth; i++) {
     const x = (i / teeth) * size
     const w = size / teeth / 2
     const g = ctx.createLinearGradient(x, 0, x + w, 0)
-    g.addColorStop(0, '#4a4a4a')
-    g.addColorStop(0.5, '#e0e0e0')
-    g.addColorStop(1, '#4a4a4a')
+    g.addColorStop(0, '#5A4A3A')
+    g.addColorStop(0.5, '#E0D0B6')
+    g.addColorStop(1, '#5A4A3A')
     ctx.fillStyle = g
     ctx.fillRect(x, 0, w, size)
   }

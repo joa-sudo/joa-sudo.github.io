@@ -17,9 +17,9 @@
   font-size: 10px;
   letter-spacing: .18em;
   color: var(--silver);
-  border: 1px solid rgba(166, 167, 164, .28);
+  border: 1px solid rgba(139,158,165,.28);
   border-radius: 999px;
-  background: rgba(20, 22, 23, .4);
+  background: rgba(42,28,18,.4);
   transition: color var(--dur-1) var(--ease),
               border-color var(--dur-1) var(--ease),
               background var(--dur-1) var(--ease);
@@ -33,13 +33,13 @@
 }
 .source-hotspot__btn:hover {
   color: var(--gold-soft);
-  border-color: rgba(169, 120, 57, .65);
-  background: rgba(169, 120, 57, .1);
+  border-color: rgba(204,158,76,.65);
+  background: rgba(204,158,76,.1);
 }
 .source-hotspot.is-open .source-hotspot__btn {
   color: var(--gold-soft);
-  border-color: rgba(169, 120, 57, .65);
-  background: rgba(169, 120, 57, .14);
+  border-color: rgba(204,158,76,.65);
+  background: rgba(204,158,76,.14);
 }
 .source-hotspot__panel {
   display: grid;
@@ -52,16 +52,16 @@
 .source-hotspot__panel-inner { overflow: hidden; min-height: 0; }
 
 @keyframes source-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(169, 120, 57, .45); }
-  70% { box-shadow: 0 0 0 7px rgba(169, 120, 57, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(169, 120, 57, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(204,158,76,.45); }
+  70% { box-shadow: 0 0 0 7px rgba(204,158,76,0); }
+  100% { box-shadow: 0 0 0 0 rgba(204,158,76,0); }
 }
 
 .section--paper .source-hotspot__btn,
 .section--paper-2 .source-hotspot__btn {
   color: var(--brown);
-  border-color: rgba(102, 91, 80, .3);
-  background: rgba(255, 255, 255, .28);
+  border-color: rgba(107,39,23,.3);
+  background: rgba(224,208,182,.28);
 }
 .section--paper .source-hotspot__btn:hover,
 .section--paper-2 .source-hotspot__btn:hover { color: var(--gold); border-color: var(--gold); }
@@ -70,13 +70,13 @@
 .source-note {
   margin-top: var(--space-7);
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(166, 167, 164, .2);
+  border-top: 1px solid rgba(139,158,165,.2);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
 }
-.section--paper .source-note { border-top-color: rgba(102, 91, 80, .22); }
+.section--paper .source-note { border-top-color: rgba(107,39,23,.22); }
 .source-note .source-hotspot__panel-inner { padding-top: var(--space-3); }
 .source-note__body {
   font-size: var(--text-sm);
@@ -110,7 +110,7 @@
   left: 0;
   right: 0;
   height: 50%;
-  background: linear-gradient(180deg, rgba(20, 22, 26, .96), rgba(20, 22, 26, .82));
+  background: linear-gradient(180deg, rgba(42,28,18,.96), rgba(42,28,18,.82));
   transition: transform .5s var(--ease);
 }
 .figure__blades span:first-child { top: 0; transform-origin: top; }
@@ -129,12 +129,12 @@
   justify-content: center;
   gap: 12px;
   color: var(--silver);
-  border: 1px dashed rgba(166, 167, 164, .3);
+  border: 1px dashed rgba(139,158,165,.3);
   background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .014) 0 12px, transparent 12px 24px);
+    repeating-linear-gradient(135deg, rgba(224,208,182,.014) 0 12px, transparent 12px 24px);
   transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
 }
-.figure__lock:hover { color: var(--gold-soft); border-color: rgba(169, 120, 57, .6); }
+.figure__lock:hover { color: var(--gold-soft); border-color: rgba(204,158,76,.6); }
 /* 已被单击隐藏的图片 */
 .figure__hidden {
   position: relative;
@@ -146,14 +146,14 @@
   align-items: center;
   justify-content: center;
   color: var(--silver);
-  border: 1px dashed rgba(166, 167, 164, .3);
+  border: 1px dashed rgba(139,158,165,.3);
   background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .014) 0 12px, transparent 12px 24px);
+    repeating-linear-gradient(135deg, rgba(224,208,182,.014) 0 12px, transparent 12px 24px);
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: .2em;
 }
-.section--paper .figure__hidden { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.section--paper .figure__hidden { color: var(--brown); border-color: rgba(107,39,23,.34); }
 .figure__lock-icon {
   width: 30px;
   height: 30px;
@@ -175,7 +175,7 @@
   font-size: 10.5px;
   letter-spacing: .2em;
 }
-.section--paper .figure__lock { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.section--paper .figure__lock { color: var(--brown); border-color: rgba(107,39,23,.34); }
 .section--paper .figure__lock:hover { color: var(--gold); border-color: var(--gold); }
 
 /* 悬停时浮现的大字（pendant-lamp 的 ghost 字样） */
@@ -190,7 +190,7 @@
   letter-spacing: .04em;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(169, 120, 57, .32);
+  -webkit-text-stroke: 1px rgba(204,158,76,.32);
   opacity: 0;
   transform: translateY(14px);
   transition: opacity var(--dur-3) var(--ease), transform var(--dur-3) var(--ease);
@@ -213,9 +213,9 @@
   padding: var(--space-5);
   text-align: left;
   color: var(--silver);
-  border: 1px dashed rgba(166, 167, 164, .3);
+  border: 1px dashed rgba(139,158,165,.3);
   background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .015) 0 14px, transparent 14px 28px);
+    repeating-linear-gradient(135deg, rgba(224,208,182,.015) 0 14px, transparent 14px 28px);
   transition: color var(--dur-2) var(--ease),
               border-color var(--dur-2) var(--ease),
               transform var(--dur-2) var(--ease);
@@ -240,7 +240,7 @@
 .anatomy__locked:hover,
 .gesture__locked:hover {
   color: var(--paper);
-  border-color: rgba(169, 120, 57, .6);
+  border-color: rgba(204,158,76,.6);
   transform: translateY(-3px);
 }
 .anatomy__locked-index {
@@ -249,6 +249,7 @@
   letter-spacing: .22em;
   color: var(--gold);
 }
+.section--paper .anatomy__locked-index { color: var(--gold-deep); }
 .anatomy__locked-title {
   font-family: var(--font-serif);
   font-size: 26px;
@@ -261,7 +262,7 @@
   opacity: .72;
 }
 .section--paper .anatomy__locked,
-.section--paper .gesture__locked { color: var(--brown); border-color: rgba(102, 91, 80, .34); }
+.section--paper .gesture__locked { color: var(--brown); border-color: rgba(107,39,23,.34); }
 .section--paper .anatomy__locked:hover,
 .section--paper .gesture__locked:hover { color: var(--ink); border-color: var(--gold); }
 

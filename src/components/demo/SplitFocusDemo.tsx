@@ -168,7 +168,7 @@ function ViewfinderPanel({
           </g>
           <circle cx="110" cy="110" r="42" fill="none" stroke="var(--gold)" strokeWidth="1.4" />
           <line x1="70" y1="110" x2="150" y2="110" stroke="var(--gold)" strokeWidth="1" opacity="0.85" />
-          <circle cx="110" cy="110" r="72" fill="none" stroke="rgba(166,167,164,.4)" strokeWidth="1" />
+          <circle cx="110" cy="110" r="72" fill="none" stroke="rgba(139,158,165,.4)" strokeWidth="1" />
         </g>
         <circle cx="110" cy="110" r="86" fill="none" stroke="var(--silver)" strokeWidth="1.2" />
       </svg>

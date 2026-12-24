@@ -21,7 +21,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 55;
-  background: radial-gradient(125% 95% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.22) 100%);
+  background: radial-gradient(125% 95% at 50% 40%, rgba(44,28,16,0) 55%, rgba(44,28,16,.22) 100%);
 }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: var(--lh-tight); }
@@ -34,7 +34,7 @@ img { max-width: 100%; display: block; }
 ul, ol { margin: 0; padding-left: 1.15em; }
 li { margin-bottom: var(--space-2); }
 :focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
-::selection { background: rgba(169, 120, 57, .38); color: var(--paper); }
+::selection { background: rgba(204, 158, 76, .38); color: var(--paper); }
 
 /* ── 胶片颗粒 ────────────────────────────────────────────────────── */
 .grain {
@@ -54,8 +54,8 @@ li { margin-bottom: var(--space-2); }
   left: 0;
   right: 0;
   z-index: 50;
-  background: linear-gradient(180deg, rgba(26,28,29,.96), rgba(26,28,29,.84));
-  border-bottom: 1px solid rgba(166,167,164,.18);
+  background: linear-gradient(180deg, rgba(54,37,24,.96), rgba(40,27,18,.86));
+  border-bottom: 1px solid rgba(139,158,165,.18);
   backdrop-filter: blur(8px);
 }
 .topbar__inner {
@@ -83,7 +83,7 @@ li { margin-bottom: var(--space-2); }
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: .22em;
-  color: var(--brown);
+  color: var(--silver);
 }
 .topbar__nav { margin-left: auto; }
 .topbar__list {
@@ -122,7 +122,7 @@ li { margin-bottom: var(--space-2); }
   position: relative;
   /* 顶格：章节标题紧贴顶栏下方，底部仍留足呼吸空间 */
   padding: var(--space-5) 0 var(--space-9);
-  border-top: 1px solid rgba(166,167,164,.14);
+  border-top: 1px solid rgba(139,158,165,.14);
 }
 .section--paper {
   background: var(--paper);
@@ -130,6 +130,10 @@ li { margin-bottom: var(--space-2); }
 }
 .section--paper-2 { background: var(--paper-2); color: var(--ink); }
 .section--ink { background: var(--ink); }
+/* 深底章节分层：历史 / 互动 / 总结 依次压暗 */
+#history { background: #241811; }
+#gesture { background: #2C1E14; }
+#conclusion { background: #1F150E; }
 .section__inner {
   width: min(var(--page-max), calc(100% - var(--space-7)));
   margin: 0 auto;
@@ -156,7 +160,12 @@ li { margin-bottom: var(--space-2); }
   color: var(--gold);
   margin-bottom: var(--space-3);
 }
-.section-head__en { color: var(--silver); text-transform: uppercase; }
+.section-head__en { color: var(--gold-soft); text-transform: uppercase; }
+/* 浅底章节：金色与校政灰改用同色相深调 */
+.section--paper .section-head__index,
+.section--paper-2 .section-head__index { color: var(--gold-deep); }
+.section--paper .section-head__en,
+.section--paper-2 .section-head__en { color: var(--silver-deep); }
 /* 05 总结：标题保持单行 */
 .section-head--nowrap { max-width: none; }
 .section-head--nowrap .section-head__title { white-space: nowrap; }
@@ -174,9 +183,11 @@ li { margin-bottom: var(--space-2); }
 .section-head__lead {
   font-size: var(--text-md);
   line-height: 1.95;
-  color: var(--brown);
+  color: var(--silver);
 }
 .section--ink .section-head__lead { color: var(--silver); }
+.section--paper .section-head__lead,
+.section--paper-2 .section-head__lead { color: var(--brown); }
 
 @media (min-width: 1024px) {
   .section-head__title { font-size: 34px; }
@@ -197,23 +208,25 @@ li { margin-bottom: var(--space-2); }
 .note {
   font-size: var(--text-sm);
   line-height: 1.8;
-  color: var(--brown);
+  color: var(--silver);
   padding-left: var(--space-4);
-  border-left: 2px solid rgba(169,120,57,.45);
+  border-left: 2px solid rgba(204,158,76,.45);
 }
-.section--ink .note, .section--paper-2 .note { color: var(--silver); }
+.section--ink .note { color: var(--silver); }
+.section--paper .note,
+.section--paper-2 .note { color: var(--brown); }
 
 /* ── 卡片与内衬 ──────────────────────────────────────────────────── */
 .card {
-  background: rgba(20,22,23,.55);
-  border: 1px solid rgba(166,167,164,.24);
+  background: rgba(42,28,18,.55);
+  border: 1px solid rgba(139,158,165,.24);
   padding: var(--space-5);
   box-shadow: var(--shadow-card);
 }
 .section--paper .card {
-  background: #fff;
-  border-color: rgba(102,91,80,.2);
-  box-shadow: 0 14px 30px rgba(41,44,45,.09);
+  background: #E9DCC0;
+  border-color: rgba(107,39,23,.2);
+  box-shadow: 0 14px 30px rgba(58,40,27,.09);
 }
 .card__title {
   font-size: var(--text-h3);
@@ -232,8 +245,8 @@ li { margin-bottom: var(--space-2); }
 /* ── 图与图注 ────────────────────────────────────────────────────── */
 .figure { margin: 0; }
 .figure__frame {
-  background: #14161a;
-  border: 1px solid rgba(166,167,164,.26);
+  background: #2A1E14;
+  border: 1px solid rgba(139,158,165,.26);
   padding: var(--space-4);
   display: flex;
   align-items: center;
@@ -257,10 +270,12 @@ li { margin-bottom: var(--space-2); }
   letter-spacing: .16em;
   color: var(--gold);
 }
+.section--paper .figure__tag,
+.section--paper-2 .figure__tag { color: var(--gold-deep); }
 .figure__text { color: inherit; }
 .figure__credit {
   font-size: 11px;
-  color: var(--brown);
+  color: var(--silver);
   opacity: .85;
 }
 .section--paper .figure__credit { color: var(--brown); }
@@ -269,7 +284,7 @@ li { margin-bottom: var(--space-2); }
 .tag {
   display: inline-block;
   padding: 2px 8px;
-  border: 1px solid rgba(166,167,164,.4);
+  border: 1px solid rgba(139,158,165,.4);
   font-size: 11px;
   letter-spacing: .08em;
   color: var(--silver);
@@ -278,7 +293,7 @@ li { margin-bottom: var(--space-2); }
 .tag--mono { font-family: var(--font-mono); letter-spacing: .14em; }
 .tag--gold { border-color: var(--gold); color: var(--gold-soft); }
 .tag--muted { opacity: .65; }
-.section--paper .tag { border-color: rgba(102,91,80,.35); color: var(--brown); }
+.section--paper .tag { border-color: rgba(107,39,23,.35); color: var(--brown); }
 .section--paper .tag--gold { border-color: var(--gold); color: var(--gold); }
 
 .principle-note {
@@ -286,31 +301,34 @@ li { margin-bottom: var(--space-2); }
   font-size: 11.5px;
   font-family: var(--font-mono);
   letter-spacing: .1em;
-  color: var(--brown);
+  color: var(--silver);
 }
 
 /* ── 章节资料来源 ────────────────────────────────────────────────── */
 .source-note {
   margin-top: var(--space-8);
   padding: var(--space-5) 0 0;
-  border-top: 1px solid rgba(166,167,164,.22);
+  border-top: 1px solid rgba(139,158,165,.22);
   display: grid;
   grid-template-columns: 128px minmax(0,1fr);
   gap: var(--space-5);
 }
-.section--paper .source-note { border-top-color: rgba(102,91,80,.24); }
+.section--paper .source-note { border-top-color: rgba(107,39,23,.24); }
 .source-note__label {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: .18em;
   color: var(--gold);
 }
+.section--paper .source-note__label,
+.section--paper-2 .source-note__label { color: var(--gold-deep); }
 .source-note__body {
   font-size: var(--text-sm);
   line-height: 1.85;
   color: var(--silver);
 }
-.section--paper .source-note__body { color: var(--brown); }
+.section--paper .source-note__body,
+.section--paper-2 .source-note__body { color: var(--brown); }
 .source-note__body p { margin-bottom: var(--space-2); }
 
 /* ── 标签页 ──────────────────────────────────────────────────────── */
@@ -318,10 +336,10 @@ li { margin-bottom: var(--space-2); }
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  border-bottom: 1px solid rgba(166,167,164,.24);
+  border-bottom: 1px solid rgba(139,158,165,.24);
   padding-bottom: var(--space-3);
 }
-.section--paper .tabs { border-bottom-color: rgba(102,91,80,.22); }
+.section--paper .tabs { border-bottom-color: rgba(107,39,23,.22); }
 .tabs__btn {
   padding: 6px 14px;
   font-size: 13px;
@@ -334,11 +352,12 @@ li { margin-bottom: var(--space-2); }
 .tabs__btn:hover { color: var(--paper); }
 .tabs__btn--active {
   color: var(--gold-soft);
-  border-color: rgba(169,120,57,.55);
-  background: rgba(169,120,57,.1);
+  border-color: rgba(204,158,76,.55);
+  background: rgba(204,158,76,.1);
 }
 .section--paper .tabs__btn { color: var(--brown); }
-.section--paper .tabs__btn--active { color: var(--gold); background: rgba(169,120,57,.12); }
+.section--paper .tabs__btn--active { color: var(--gold-deep); background: rgba(204,158,76,.12); }
+.section--paper-2 .tabs__btn--active { color: var(--gold-deep); }
 
 .tabs-panel { margin-top: var(--space-5); }
 
@@ -354,10 +373,10 @@ li { margin-bottom: var(--space-2); }
 .sprocket {
   height: 26px;
   background:
-    repeating-linear-gradient(90deg, transparent 0 16px, rgba(166,167,164,.3) 16px 22px, transparent 22px 38px),
-    linear-gradient(180deg, rgba(166,167,164,.05), rgba(166,167,164,.01));
-  border-top: 1px solid rgba(166,167,164,.2);
-  border-bottom: 1px solid rgba(166,167,164,.2);
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(139,158,165,.3) 16px 22px, transparent 22px 38px),
+    linear-gradient(180deg, rgba(139,158,165,.05), rgba(139,158,165,.01));
+  border-top: 1px solid rgba(139,158,165,.2);
+  border-bottom: 1px solid rgba(139,158,165,.2);
   position: relative;
 }
 .sprocket::before,
@@ -369,7 +388,7 @@ li { margin-bottom: var(--space-2); }
   width: 11px;
   border-radius: 2px;
   background: var(--charcoal);
-  border: 1px solid rgba(166,167,164,.42);
+  border: 1px solid rgba(139,158,165,.42);
 }
 .sprocket::before { left: 5px; }
 .sprocket::after { right: 5px; }
@@ -386,13 +405,13 @@ li { margin-bottom: var(--space-2); }
   font-size: 12.5px;
   letter-spacing: .08em;
   color: var(--gold-soft);
-  background: rgba(20, 22, 23, .92);
-  border: 1px solid rgba(169, 120, 57, .5);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+  background: rgba(42, 28, 18, .92);
+  border: 1px solid rgba(204, 158, 76, .5);
+  box-shadow: 0 12px 30px rgba(44, 28, 16, .35);
   animation: back-jump-in .3s cubic-bezier(.2, .8, .3, 1) both;
   transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
 }
-.back-jump:hover { background: rgba(169, 120, 57, .16); color: var(--paper); }
+.back-jump:hover { background: rgba(204, 158, 76, .16); color: var(--paper); }
 @keyframes back-jump-in {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
@@ -405,7 +424,7 @@ li { margin-bottom: var(--space-2); }
 /* ── 页脚 ────────────────────────────────────────────────────────── */
 .footer {
   padding: var(--space-8) 0 var(--space-7);
-  border-top: 1px solid rgba(166,167,164,.2);
+  border-top: 1px solid rgba(139,158,165,.2);
   font-size: var(--text-sm);
   color: var(--silver);
 }

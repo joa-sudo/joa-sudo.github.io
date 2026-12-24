@@ -61,53 +61,53 @@ function makeMaterials(): Mats {
 
   return {
     chrome: new THREE.MeshStandardMaterial({
-      color: 0xb0b6ba,
+      color: 0xa7ada6,
       metalness: 1,
       roughness: 0.3,
       envMapIntensity: 0.85,
     }),
     chromeSatin: new THREE.MeshStandardMaterial({
-      color: 0x9ea5a9,
+      color: 0x8d968e,
       metalness: 0.95,
       roughness: 0.36,
       envMapIntensity: 1,
     }),
     blackMetal: new THREE.MeshStandardMaterial({
-      color: 0x1a1c1e,
+      color: 0x2b1a12,
       metalness: 0.4,
       roughness: 0.55,
     }),
     leather: new THREE.MeshStandardMaterial({
-      color: 0x141618,
+      color: 0x46251a,
       metalness: 0.05,
       roughness: 0.93,
       bumpMap: leatherTex,
       bumpScale: 0.9,
     }),
     plastic: new THREE.MeshStandardMaterial({
-      color: 0x0d0f11,
+      color: 0x241610,
       metalness: 0.15,
       roughness: 0.48,
     }),
     knurl: new THREE.MeshStandardMaterial({
-      color: 0x191b1d,
+      color: 0x33201a,
       metalness: 0.45,
       roughness: 0.5,
       bumpMap: knurlTex,
       bumpScale: 0.9,
     }),
     brass: new THREE.MeshStandardMaterial({
-      color: 0xa88a52,
+      color: 0xcc9e4c,
       metalness: 1,
       roughness: 0.3,
     }),
     gold: new THREE.MeshStandardMaterial({
-      color: 0xc9a24a,
+      color: 0xd9b25e,
       metalness: 1,
       roughness: 0.24,
     }),
     glass: new THREE.MeshPhysicalMaterial({
-      color: 0x0a1a20,
+      color: 0x1b2426,
       metalness: 0,
       roughness: 0.05,
       clearcoat: 1,
@@ -115,16 +115,16 @@ function makeMaterials(): Mats {
       envMapIntensity: 1.8,
     }),
     finderGlass: new THREE.MeshPhysicalMaterial({
-      color: 0x8ea6a6,
+      color: 0xb0b7ae,
       metalness: 0,
       roughness: 0.06,
       clearcoat: 1,
       envMapIntensity: 1.5,
     }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x08090a, metalness: 0.2, roughness: 0.42 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x1c120c, metalness: 0.2, roughness: 0.42 }),
     red: new THREE.MeshStandardMaterial({
-      color: 0x7c1f14,
-      emissive: 0x2b0906,
+      color: 0x8e3320,
+      emissive: 0x3a1008,
       metalness: 0.1,
       roughness: 0.25,
     }),
@@ -225,7 +225,7 @@ export function buildCameraModel(): CameraModel {
   place(badgePlate, -45, 17, BODY.front + 0.1)
   group.add(badgePlate)
   const badgeText = decal(
-    textPlate('MX', { width: 512, height: 160, fontSize: 110, letterSpacing: 8, color: '#3f4245' }),
+    textPlate('MX', { width: 512, height: 160, fontSize: 110, letterSpacing: 8, color: '#5A4A38' }),
     13.5,
     6,
   )
@@ -264,7 +264,7 @@ export function buildCameraModel(): CameraModel {
   group.add(memo)
   // 机背铭刻
   const backText = decal(
-    textPlate('ASAHI OPT. CO., JAPAN', { width: 1024, height: 128, fontSize: 58, letterSpacing: 4, color: '#4c4f52' }),
+    textPlate('ASAHI OPT. CO., JAPAN', { width: 1024, height: 128, fontSize: 58, letterSpacing: 4, color: '#6E5A48' }),
     30,
     3.8,
   )
@@ -306,7 +306,7 @@ export function buildCameraModel(): CameraModel {
 
   // 五棱镜罩正面的 PENTAX 铭牌
   const pentaxText = decal(
-    textPlate('PENTAX', { width: 1024, height: 220, fontSize: 150, letterSpacing: 12, color: '#232528' }),
+    textPlate('PENTAX', { width: 1024, height: 220, fontSize: 150, letterSpacing: 12, color: '#3A2618' }),
     21,
     4.4,
   )
@@ -315,7 +315,7 @@ export function buildCameraModel(): CameraModel {
 
   // 五棱镜罩前坡上的 ASAHI 铭刻
   const asahiText = decal(
-    textPlate('ASAHI', { width: 512, height: 128, fontSize: 78, letterSpacing: 6, color: '#3d4043' }),
+    textPlate('ASAHI', { width: 512, height: 128, fontSize: 78, letterSpacing: 6, color: '#5A4A38' }),
     12.5,
     3.2,
   )
@@ -496,7 +496,7 @@ export function buildCameraModel(): CameraModel {
   place(batteryRim, 21, y - 0.2, -5)
   group.add(batteryRim)
   const batteryText = decal(
-    textPlate('OPEN BATTERY', { width: 512, height: 128, fontSize: 46, letterSpacing: 3, color: '#5a5d60' }),
+    textPlate('OPEN BATTERY', { width: 512, height: 128, fontSize: 46, letterSpacing: 3, color: '#7E6E5C' }),
     15,
     3.6,
   )
