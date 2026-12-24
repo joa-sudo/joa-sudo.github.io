@@ -43,16 +43,6 @@ export function PhotoOverlay({ photo, onClose }: Props) {
             <dt>来源</dt>
             <dd>{photo.source}</dd>
           </div>
-          {photo.credit && (
-            <div>
-              <dt>馆藏编号</dt>
-              <dd>{photo.credit}</dd>
-            </div>
-          )}
-          <div>
-            <dt>权利状态</dt>
-            <dd>{photo.rights}</dd>
-          </div>
         </dl>
         <a className="photo-card__link" href={photo.url} target="_blank" rel="noreferrer">
           查看来源页面
