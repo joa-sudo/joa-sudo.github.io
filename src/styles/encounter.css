@@ -25,12 +25,6 @@
   background: rgba(28, 20, 14, .58);
   border: 1px solid rgba(139, 158, 165, .22);
 }
-.enc__card-idx {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .22em;
-  color: var(--gold);
-}
 .enc__card-name {
   margin-top: 8px;
   font-family: var(--font-serif);
@@ -54,18 +48,6 @@
   letter-spacing: .1em;
   color: var(--silver);
 }
-.enc__card-rows {
-  margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid rgba(139, 158, 165, .2);
-}
-.enc__card-rows dt {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .16em;
-  color: var(--gold);
-}
-.enc__card-rows dd { margin-top: 3px; font-size: 13.5px; color: var(--silver); }
 .enc__card-premise {
   margin-top: var(--space-4);
   font-family: var(--font-serif);
@@ -82,12 +64,6 @@
   align-items: flex-start;
   padding-top: var(--space-5);
   border-top: 1px solid rgba(139, 158, 165, .2);
-}
-.story__index {
-  font-family: var(--font-mono);
-  font-size: 30px;
-  line-height: 1;
-  color: var(--gold);
 }
 .story__kicker {
   font-family: var(--font-mono);
@@ -446,84 +422,6 @@
   color: rgba(139, 158, 165, .9);
 }
 
-/* ── 《移民母亲》四幕 ────────────────────────────────────────────── */
-.acts {
-  padding: var(--space-5);
-  background: rgba(16, 11, 7, .5);
-  border: 1px solid rgba(139, 158, 165, .22);
-}
-.acts__intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-.acts__lead {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--paper);
-  max-width: 56ch;
-}
-.acts__start {
-  padding: 8px 18px;
-  font-family: var(--font-m monograph);
-  font-size: 12px;
-  letter-spacing: .12em;
-  color: var(--gold-soft);
-  background: rgba(204, 158, 76, .1);
-  border: 1px solid var(--gold);
-  cursor: pointer;
-  transition: all var(--dur-1) var(--ease);
-}
-.acts__start { font-family: var(--font-mono); }
-.acts__start:hover { background: rgba(204, 158, 76, .2); color: var(--paper); }
-.acts__hero {
-  margin-top: var(--space-5);
-  max-width: 420px;
-}
-.acts__bar {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid rgba(139, 158, 165, .24);
-}
-.acts__step { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: var(--gold); }
-.acts__name { font-family: var(--font-serif); font-size: 19px; color: var(--paper); }
-.acts__spacer { flex: 1; }
-.acts__nav {
-  padding: 6px 16px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: .12em;
-  color: var(--silver);
-  background: transparent;
-  border: 1px solid rgba(139, 158, 165, .4);
-  cursor: pointer;
-}
-.acts__nav--on { color: var(--gold-soft); border-color: var(--gold); }
-.acts__nav:hover { color: var(--paper); }
-.acts__body {
-  margin-top: var(--space-4);
-  font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.95;
-  color: var(--paper);
-  max-width: 64ch;
-}
-.acts__plates {
-  margin-top: var(--space-4);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: var(--space-3);
-}
-.acts__plates .plate { align-self: start; }
-.acts__note {
-  margin-top: var(--space-4);
-  padding-left: var(--space-3);
-  border-left: 2px solid rgba(213, 154, 108, .55);
-  font-size: 12.5px;
-  line-height: 1.85;
-  color: #d59a6c;
-}
-
 /* ── 相遇之后 ────────────────────────────────────────────────────── */
 .enc__after { margin-top: var(--space-8); }
 .cmp__cols {
@@ -640,7 +538,6 @@
 }
 @media (max-width: 767px) {
   .story__name { font-size: 25px; }
-  .story__index { font-size: 22px; }
   .story__narr { font-size: 16px; }
   .vf__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .plate { padding: 6px 6px 0; }

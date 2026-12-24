@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { ArchivePhoto } from '../../content/encounter'
+import { COMMONS, type ArchivePhoto } from '../../content/encounter'
 
 interface Props {
   photo: ArchivePhoto | null
@@ -39,10 +39,12 @@ export function PhotoOverlay({ photo, onClose }: Props) {
             <dt>年代</dt>
             <dd>{photo.year}</dd>
           </div>
-          <div>
-            <dt>来源</dt>
-            <dd>{photo.source}</dd>
-          </div>
+          {photo.source !== COMMONS && (
+            <div>
+              <dt>来源</dt>
+              <dd>{photo.source}</dd>
+            </div>
+          )}
         </dl>
         <a className="photo-card__link" href={photo.url} target="_blank" rel="noreferrer">
           查看来源页面

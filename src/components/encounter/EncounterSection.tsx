@@ -14,7 +14,6 @@ import { Reveal } from '../ui/Reveal'
 import { PhotoWall } from './PhotoWall'
 import { PhotoOverlay } from './PhotoOverlay'
 import { ViewfinderCompare } from './ViewfinderCompare'
-import { MigrantMotherActs } from './MigrantMotherActs'
 import { EncounterCompare } from './EncounterCompare'
 
 /** 一个故事块：背景 → 机械结构 → 交互 → 结论 → 照片墙 */
@@ -30,7 +29,6 @@ function StoryBlock({
   return (
     <article className="story">
       <header className="story__head">
-        <span className="story__index">{story.index}</span>
         <div className="story__id">
           <h3 className="story__name">
             {story.name}
@@ -88,7 +86,6 @@ export function EncounterSection(): JSX.Element {
           <div className="enc__index">
             {encounterIndex.map((entry) => (
               <div className="enc__card" key={entry.id}>
-                <span className="enc__card-idx">{entry.id === 'maier' ? '1' : '2'}</span>
                 <h3 className="enc__card-name">
                   {entry.name}
                   <span className="enc__card-name-cn">{entry.nameCn}</span>
@@ -96,12 +93,6 @@ export function EncounterSection(): JSX.Element {
                 <p className="enc__card-meta">
                   {entry.years}　{entry.role}
                 </p>
-                <dl className="enc__card-rows">
-                  <div>
-                    <dt>相机</dt>
-                    <dd>{entry.camera}</dd>
-                  </div>
-                </dl>
                 <p className="enc__card-premise">{entry.premise}</p>
               </div>
             ))}
@@ -114,7 +105,7 @@ export function EncounterSection(): JSX.Element {
       </Reveal>
 
       <Reveal>
-        <StoryBlock story={langeStory} onOpen={setOpenPhoto} interactive={<MigrantMotherActs onOpen={setOpenPhoto} />} />
+        <StoryBlock story={langeStory} onOpen={setOpenPhoto} />
       </Reveal>
 
       <Reveal>

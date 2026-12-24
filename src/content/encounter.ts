@@ -40,7 +40,6 @@ export interface ArchivePhoto {
 
 export interface EncounterStory {
   id: string
-  index: string
   name: string
   /** 中文译名 */
   nameCn: string
@@ -68,7 +67,6 @@ export const encounterIndex: {
   nameCn: string
   years: string
   role: string
-  camera: string
   premise: string
 }[] = [
   {
@@ -77,7 +75,6 @@ export const encounterIndex: {
     nameCn: '薇薇安·迈尔',
     years: '1926—2009',
     role: '美国街头摄影师',
-    camera: 'Rolleiflex 双镜头反光相机',
     premise: '相机如何改变一个人观察世界的方式。',
   },
   {
@@ -86,7 +83,6 @@ export const encounterIndex: {
     nameCn: '多罗西娅·兰格',
     years: '1895—1965',
     role: '美国纪实摄影师',
-    camera: 'Graflex 相机',
     premise: '相机如何成为一个人记录他人和社会的工具。',
   },
 ]
@@ -94,20 +90,19 @@ export const encounterIndex: {
 const LOC_GUIDE = 'Library of Congress《Migrant Mother》研究指南'
 const LOC_ITEM = 'Library of Congress Prints and Photographs Division, FSA/OWI Collection'
 const MOMA = 'Museum of Modern Art 馆藏'
-const COMMONS = 'Wikimedia Commons'
+export const COMMONS = 'Wikimedia Commons'
 
 export const maierStory: EncounterStory = {
   id: 'maier',
-  index: '1',
   name: 'VIVIAN MAIER',
   nameCn: '薇薇安·迈尔',
   years: '1926—2009',
   role: '美国街头摄影师',
   background: [
-    'Vivian Maier 长期从事保姆与照护工作，在工作之余持续进行摄影。',
-    '她在 1949 年前后开始摄影，最初使用 Kodak Brownie 箱式相机，1952 年，她购买了 Rolleiflex 双镜头反光相机。',
-    '1956 年，她搬到芝加哥，此后长期在纽约、芝加哥等地拍摄街头生活。',
-    '她留下了大量底片，但在生前并没有公开展示自己的摄影作品，2007 年，她的作品在储物空间的拍卖中逐渐被发现，随后才受到广泛关注。',
+    'Vivian Maier 长期从事保姆与照护工作，在工作之余持续进行摄影',
+    '她在 1949 年前后开始摄影，最初使用 Kodak Brownie 箱式相机，1952 年，她购买了 Rolleiflex 双镜头反光相机',
+    '1956 年，她搬到芝加哥，此后长期在纽约、芝加哥等地拍摄街头生活',
+    '她留下了大量底片，但在生前并没有公开展示自己的摄影作品，2007 年，她的作品在储物空间的拍卖中逐渐被发现，随后才受到广泛关注',
   ],
   mechanism: {
     title: 'Rolleiflex 双镜头反光相机的取景结构',
@@ -231,7 +226,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'rolleiflex-lenses',
-      title: '禄来双反相机上下两组镜头特写（通用实物图）',
+      title: '禄来双反相机上下两组镜头特写',
       photographer: 'Rama',
       year: '2005年12月',
       source: COMMONS,
@@ -243,7 +238,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'rolleiflex-morning',
-      title: '晨光中的禄来双反相机（通用实物图）',
+      title: '晨光中的禄来双反相机',
       photographer: 'Encinalense',
       year: '2008年1月',
       source: COMMONS,
@@ -255,7 +250,7 @@ export const maierStory: EncounterStory = {
     },
     {
       id: 'rolleiflex-automat',
-      title: '禄来双反相机正面实物图（Rolleiflex Automat Type 4，1951—1954）',
+      title: '禄来双反相机正面实物图',
       photographer: 'Joe Haupt',
       year: '2017年7月',
       source: COMMONS,
@@ -270,16 +265,15 @@ export const maierStory: EncounterStory = {
 
 export const langeStory: EncounterStory = {
   id: 'lange',
-  index: '2',
   name: 'DOROTHEA LANGE',
   nameCn: '多罗西娅·兰格',
   years: '1895—1965',
   role: '美国纪实摄影师',
   background: [
-    '1930 年代，美国经历经济大萧条。',
-    'Dorothea Lange 受美国政府相关机构委托，记录农业工人、移民家庭和贫困群体的生活状况。',
-    '1936 年，她在加利福尼亚州尼波莫遇见了 Florence Owens Thompson 及其孩子，并拍摄了后来广为人知的《移民母亲》。',
-    '这张照片成为美国大萧条时期极具代表性的纪实摄影作品之一。',
+    '1930 年代，美国经历经济大萧条',
+    'Dorothea Lange 受美国政府相关机构委托，记录农业工人、移民家庭和贫困群体的生活状况',
+    '1936 年，她在加利福尼亚州尼波莫遇见了 Florence Owens Thompson 及其孩子，并拍摄了后来广为人知的《移民母亲》',
+    '这张照片成为美国大萧条时期极具代表性的纪实摄影作品之一',
   ],
   mechanism: {
     title: 'Graflex 与 4×5 英寸大画幅系统',
