@@ -13,10 +13,7 @@ import {
   SplitFocusDemo,
 } from '../demo'
 
-/** 第二部分：Pentax MX 机械结构解剖 —— 五个系统 + 三个统一标签 */
-type PanelTab = 'parts' | 'process' | 'human'
-
-/** 各系统对应的交互原理示意 */
+/** 第二部分：Pentax MX 机械结构解剖 —— 五个系统与各自的原理示意 */
 type DemoComponent = (props: { compact?: boolean; showNote?: boolean }) => JSX.Element
 
 const DEMOS: Record<string, DemoComponent> = {
@@ -27,22 +24,8 @@ const DEMOS: Record<string, DemoComponent> = {
   viewfinder: OpticalPathDemo,
 }
 
-const PANEL_TABS: { id: PanelTab; label: string }[] = [
-  { id: 'parts', label: '结构图' },
-  { id: 'process', label: '工作过程' },
-  { id: 'human', label: '人的操作' },
-]
-
-/** 部件名称中的英文别名，如“前帘（Opening curtain）” */
-function aliasOf(name: string): string | null {
-  const m = name.match(/[（(]([^)）]+)[)）]/)
-  return m ? m[1] : null
-}
-
 export function AnatomySection(): JSX.Element {
   const [activeId, setActiveId] = useState<System>('shutter')
-  /** 当前展开的分析层次：默认全部收起，点标签才展开 */
-  const [panelTab, setPanelTab] = useState<PanelTab | null>(null)
   /** 已被点开过的系统：其照片才显影出来 */
   const [opened, setOpened] = useState<string[]>([])
 
@@ -51,7 +34,6 @@ export function AnatomySection(): JSX.Element {
 
   /** 点击系统文字：切换系统并显影该系统的照片 */
   const openSystem = (id: System) => {
-    if (id !== activeId) setPanelTab(null)
     setActiveId(id)
     setOpened((cur) => (cur.includes(id) ? cur : [...cur, id]))
   }
@@ -94,16 +76,13 @@ export function AnatomySection(): JSX.Element {
         >
           <div className="anatomy__figures">
             {isOpen ? (
-              <>
-                <FigureReveal
-                  key={system.id}
-                  figure={system.figure}
-                  bare
-                  revealed
-                  ghost={system.title}
-                />
-
-              </>
+              <FigureReveal
+                key={system.id}
+                figure={system.figure}
+                bare
+                revealed
+                ghost={system.title}
+              />
             ) : (
               <button
                 type="button"
@@ -113,124 +92,6 @@ export function AnatomySection(): JSX.Element {
                 <span className="anatomy__locked-index">{system.index}</span>
                 <span className="anatomy__locked-title">{system.title}</span>
                 <span className="anatomy__locked-hint">点击文字显示实证照片</span>
-              </button>
-            )}
-          </div>
-
-          <div className="anatomy__panel">
-            <div className="anatomy__panel-head">
-              <button
-                type="button"
-                className="anatomy__panel-title anatomy__panel-title--btn"
-                onClick={() => openSystem(system.id)}
-                aria-expanded={isOpen}
-              >
-                {system.index} {system.title}
-              </button>
-              <div className="anatomy__panel-sub">{system.subtitle}</div>
-            </div>
-
-            {isOpen ? (
-              <>
-            <div
-              className="tabs anatomy__subtabs"
-              role="tablist"
-              aria-label={`${system.title}分析层次`}
-            >
-              {PANEL_TABS.map((t) => {
-                const active = t.id === panelTab
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="tab"
-                    id={`anatomy-subtab-${t.id}`}
-                    aria-selected={active}
-                    aria-controls={`anatomy-subpanel-${t.id}`}
-                    className={`tabs__btn${active ? ' tabs__btn--active' : ''}`}
-                    onClick={() => setPanelTab((cur) => (cur === t.id ? null : t.id))}
-                  >
-                    {t.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            {panelTab ? (
-            <div
-              role="tabpanel"
-              id={`anatomy-subpanel-${panelTab}`}
-              aria-labelledby={`anatomy-subtab-${panelTab}`}
-              key={system.id + panelTab}
-            >
-              {panelTab === 'parts' && (
-                <div className="anatomy__parts">
-                  {system.parts.map((p, i) => {
-                    const alias = aliasOf(p.name)
-                    // 名称中的括号内容（如“前帘（Opening curtain）”）只保留一次英文别名
-                    const name = p.name.replace(/[（(][^)）]*[)）]\s*/, '')
-                    return (
-                      <div className="anatomy__part" key={p.name}>
-                        <div className="anatomy__part-n">
-                          {String(i + 1)}
-                        </div>
-                        <div>
-                          <span className="anatomy__part-name">{name}</span>
-                          {alias && <span className="anatomy__part-alias">{alias}</span>}
-                          <div className="anatomy__part-role">{p.role}</div>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-
-              {panelTab === 'process' && (
-                <div className="anatomy__steps">
-                  {system.process.map((s) => (
-                    <div className="anatomy__step" key={s.step}>
-                      <div className="anatomy__step-n">{s.step}</div>
-                      <div>
-                        <div className="anatomy__step-title">{s.title}</div>
-                        <div className="anatomy__step-detail">{s.detail}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {panelTab === 'human' && (
-                <div className="anatomy__parts">
-                  {system.human.map((h, i) => (
-                    <div className="anatomy__part" key={h.action}>
-                      <div className="anatomy__part-n">
-                        {String(i + 1)}
-                      </div>
-                      <div>
-                        <div className="anatomy__part-name">{h.action}</div>
-                        <div className="anatomy__part-role">{h.effect}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-            </div>
-            ) : (
-              <p className="anatomy__layer-empty">
-                点击上方标签，查看详情
-              </p>
-            )}
-              </>
-            ) : (
-              <button
-                type="button"
-                className="anatomy__panel-locked"
-                onClick={() => openSystem(system.id)}
-              >
-                <span className="anatomy__panel-locked-hint">
-                  点击“{system.index} {system.title}”显示三个分析层次
-                </span>
               </button>
             )}
           </div>

@@ -54,124 +54,24 @@
 
 /* ── 结构解剖 ────────────────────────────────────────────────────── */
 .anatomy__tabs { margin-bottom: var(--space-5); }
-/* 系统主图：尺寸缩到原来的三分之一 */
-.anatomy__figures > .figure { max-width: calc(33.333% + var(--space-4) * 2); }
+/* 系统主图：单栏后放宽到七百像素左右 */
+.anatomy__figures > .figure { max-width: 720px; }
 .anatomy__body {
   display: grid;
-  grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);
+  grid-template-columns: minmax(0,1fr);
   gap: var(--space-7);
   align-items: start;
 }
-@media (max-width: 1279px) { .anatomy__body { grid-template-columns: minmax(0,1fr); } }
 
-.anatomy__panel {
-  background: rgba(42,28,18,.5);
-  border: 1px solid rgba(139,158,165,.22);
-}
-.anatomy__panel-head {
-  padding: var(--space-5);
-  border-bottom: 1px solid rgba(139,158,165,.2);
-}
 .anatomy__panel-title {
   font-family: var(--font-serif);
   font-size: var(--text-h3);
   margin-bottom: 4px;
 }
 /* 深色分析面板上的标题：淡蓝白，确保与深底可读 */
-.anatomy__panel .anatomy__panel-title { color: var(--paper); }
-.anatomy__panel-title--btn {
-  display: block;
-  width: 100%;
-  text-align: left;
-  transition: color var(--dur-1) var(--ease);
-}
-.anatomy__panel-title--btn:hover { color: var(--gold-soft); }
-.anatomy__panel-locked {
-  display: block;
-  width: 100%;
-  padding: var(--space-6) var(--space-5);
-  text-align: left;
-  border-top: 1px solid rgba(139,158,165,.2);
-  transition: background var(--dur-1) var(--ease);
-}
-.anatomy__panel-locked:hover { background: rgba(204,158,76,.08); }
-.anatomy__panel-locked-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .16em;
-  color: var(--silver);
-}
-.anatomy__panel-locked:hover .anatomy__panel-locked-hint { color: var(--gold-soft); }
-.anatomy__panel-sub { font-size: 13px; color: var(--silver); }
 
-.anatomy__parts { padding: var(--space-5); }
-.anatomy__part {
-  display: grid;
-  grid-template-columns: 24px minmax(0,1fr);
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px dashed rgba(139,158,165,.18);
-}
-.anatomy__part:last-child { border-bottom: 0; }
-.anatomy__part-n {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--gold);
-  padding-top: 2px;
-}
-.anatomy__part-name { font-size: 14px; color: var(--paper); }
-.anatomy__part-alias {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--silver);
-  margin-left: 6px;
-}
-.anatomy__part-role { font-size: 13px; line-height: 1.8; color: var(--silver); margin-top: 3px; }
 
-.anatomy__steps { padding: var(--space-5); }
-.anatomy__step {
-  display: grid;
-  grid-template-columns: 34px minmax(0,1fr);
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  position: relative;
-}
-.anatomy__step:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 16px;
-  top: 30px;
-  bottom: -4px;
-  width: 1px;
-  background: rgba(139,158,165,.28);
-}
-.anatomy__step-n {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(204,158,76,.6);
-  color: var(--gold-soft);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--charcoal-2);
-  z-index: 1;
-}
-.anatomy__step-title { font-size: 14px; color: var(--paper); }
-.anatomy__step-detail { font-size: 13px; line-height: 1.82; color: var(--silver); margin-top: 3px; }
 
-.anatomy__analysis { padding: var(--space-5); }
-.anatomy__analysis-item { margin-bottom: var(--space-4); }
-.anatomy__analysis-item:last-child { margin-bottom: 0; }
-.anatomy__analysis-point {
-  font-size: 14px;
-  color: var(--gold-soft);
-  margin-bottom: 4px;
-  letter-spacing: .02em;
-}
-.anatomy__analysis-detail { font-size: 13.5px; line-height: 1.88; color: var(--silver); }
 
 .anatomy__demo {
   margin-top: var(--space-6);
@@ -353,7 +253,6 @@
 .flow__meter-v--off { color: var(--silver); }
 
 /* ── 纸面章节（浅底）中的对比度修正 ───────────────────────────────── */
-.section--paper .anatomy__panel,
 .section--paper .anatomy__demo,
 .section--paper-2 .flow__bar,
 .section--paper-2 .flow__cell,
@@ -365,10 +264,7 @@
 /* 04 体验：深底条与深底卡片上的标题原本继承墨色，改为浅色 */
 .section--paper-2 .flow__title { color: var(--paper); }
 .section--paper .anatomy__demo-note { color: var(--silver); }
-.section--paper .anatomy__part-alias { color: var(--silver-2); }
 /* 四个分析层次标签：深底浅字，选中项保持金色 */
-.section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active) { color: #DCE3E5; }
-.section--paper .anatomy__subtabs .tabs__btn:not(.tabs__btn--active):hover { color: var(--gold-soft); }
 
 /* ── 资料来源 ────────────────────────────────────────────────────── */
 .sources__cat { margin-top: var(--space-6); }
@@ -437,13 +333,7 @@
 .section--paper .figure__fallback { color: var(--brown); }
 
 /* 解剖面板内的第二行标签 */
-.anatomy__subtabs { padding: var(--space-5) var(--space-5) 0; }
 /* 四个分析层次未展开时的提示 */
-.anatomy__layer-empty {
-  margin: 0;
-  padding: var(--space-5);
-  border-top: 1px solid rgba(139,158,165,.16);
-  font-family: var(--font-mono);
   font-size: 10.5px;
   line-height: 2.1;
   letter-spacing: .12em;

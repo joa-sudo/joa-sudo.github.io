@@ -103,7 +103,7 @@ export function ExperienceSection(): JSX.Element {
       </div>
 
       {/* ── 控制方式：五个操作部件，环形节点点击展开 ── */}
-      <h3 className="anatomy__panel-title">控制方式：使用者参与摄影决策</h3>
+      <h3 className="anatomy__panel-title">控制方式：使用者参与摄影方式</h3>
       <Dial
         nodes={controlModes.map((c) => ({
           id: c.id,
@@ -111,10 +111,9 @@ export function ExperienceSection(): JSX.Element {
           rows: [
             { label: '旋转或按压', text: c.motion },
             { label: '对应功能', text: c.function },
-            { label: '使用者的决策', text: c.decision },
+            { label: '使用者行动', text: c.decision },
           ],
         }))}
-        emptyLabel="/控制方式/"
         emptyHint="点击左侧任一圆形节点，展开该部件如何工作，以及它把什么决定交给使用者。"
         hubKey="5"
         hubSub="操作部件"

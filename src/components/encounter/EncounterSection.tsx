@@ -52,7 +52,16 @@ function StoryBlock({
 
       <section className="story__block story__block--mech">
         <h5 className="story__mech-title">{story.mechanism.title}</h5>
-        <p className="story__p story__mech-body">{story.mechanism.body}</p>
+        <p className="story__p story__mech-body">
+          {story.mechanism.body
+            .split(/(?<=。)/)
+            .filter(Boolean)
+            .map((s, i) => (
+              <span key={i} className="story__mech-line">
+                {s}
+              </span>
+            ))}
+        </p>
       </section>
 
       {interactive && <section className="story__block story__block--demo">{interactive}</section>}

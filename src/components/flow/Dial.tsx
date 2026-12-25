@@ -28,8 +28,8 @@ export interface DialNode {
 
 interface DialProps {
   nodes: DialNode[]
-  /** 空态左上角的标签，例如 /控制方式/ */
-  emptyLabel: string
+  /** 空态左上角的标签，可省略 */
+  emptyLabel?: string
   /** 空态下方的灰色副行 */
   emptyHint: string
   /** 中心大字 */
@@ -223,7 +223,7 @@ export function Dial({
           </div>
         ) : (
           <div className="dial__empty">
-            <span className="dial__empty-label">{emptyLabel}</span>
+            {emptyLabel ? <span className="dial__empty-label">{emptyLabel}</span> : null}
             <h4 className="dial__empty-title">
               {nodes.map((n, i) => (
                 <Fragment key={n.id}>

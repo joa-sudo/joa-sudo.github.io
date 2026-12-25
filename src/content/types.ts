@@ -89,7 +89,7 @@ export interface ControlMode {
   motion: string
   /** 对应功能 */
   function: string
-  /** 使用者的决策 */
+  /** 使用者行动 */
   decision: string
 }
 
