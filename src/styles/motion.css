@@ -225,6 +225,7 @@
   width: auto;
   min-height: 0;
   padding: var(--space-4) var(--space-5);
+  margin-inline: auto;
 }
 /* 动作章节的待显影按钮：一行文字 */
 .gesture__locked {

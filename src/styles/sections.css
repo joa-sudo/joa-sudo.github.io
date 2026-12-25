@@ -54,8 +54,11 @@
 
 /* ── 结构解剖 ────────────────────────────────────────────────────── */
 .anatomy__tabs { margin-bottom: var(--space-5); }
-/* 系统主图：单栏后放宽到七百像素左右 */
-.anatomy__figures > .figure { max-width: 720px; }
+/* 系统主图：缩到当前尺寸的三分之一并居中 */
+.anatomy__figures > .figure {
+  max-width: 240px;
+  margin-inline: auto;
+}
 .anatomy__body {
   display: grid;
   grid-template-columns: minmax(0,1fr);
