@@ -63,9 +63,9 @@ export function GestureSection(): JSX.Element {
                 <FigureReveal
                   key={gesture.id}
                   figure={gesture.illustration}
-                  tag={`图3-${gesture.index}`}
                   revealed
                   ghost={gesture.name}
+                  creditOnly
                 />
               ) : (
                 <button

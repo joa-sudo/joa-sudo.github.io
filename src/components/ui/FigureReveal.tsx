@@ -16,6 +16,8 @@ interface Props {
   ghost?: string
   /** 只保留署名，不显示图号与图注正文 */
   bare?: boolean
+  /** 只显示署名行：去掉来源热点、图号与图注正文 */
+  creditOnly?: boolean
   className?: string
 }
 
@@ -52,6 +54,7 @@ export function FigureReveal({
   hint = '点击显示照片',
   ghost,
   bare = false,
+  creditOnly = false,
   className = '',
 }: Props) {
   const [sourceOpen, setSourceOpen] = useState(false)
@@ -95,6 +98,11 @@ export function FigureReveal({
         )}
       </div>
 
+      {creditOnly ? (
+        figure.credit ? (
+          <p className="figure__credit figure__credit--line">{figure.credit}</p>
+        ) : null
+      ) : (
       <SourceHotspot
         className="figure__source"
         open={sourceOpen}
@@ -108,6 +116,7 @@ export function FigureReveal({
           )}
         </figcaption>
       </SourceHotspot>
+      )}
     </figure>
   )
 }

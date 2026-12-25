@@ -277,6 +277,10 @@ li { margin-bottom: var(--space-2); }
   color: var(--silver);
   opacity: .85;
 }
+.figure__credit--line {
+  margin-top: var(--space-3);
+  line-height: 1.7;
+}
 .section--paper .figure__credit { color: var(--brown); }
 
 /* ── 标签 ────────────────────────────────────────────────────────── */
