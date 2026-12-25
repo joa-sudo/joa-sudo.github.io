@@ -131,7 +131,6 @@ export function ExperienceSection(): JSX.Element {
           title: f.title,
           rows: [{ label: f.kind, text: f.body }],
         }))}
-        emptyLabel="/机械反馈/"
         emptyHint="点击左侧任一圆形节点，展开机器用什么方式告诉使用者自己处于什么状态。"
         hubKey="3"
         hubSub="反馈途径"
@@ -148,7 +147,6 @@ export function ExperienceSection(): JSX.Element {
             { label: '可能产生的使用影响', text: t.impact },
           ],
         }))}
-        emptyLabel="/五体验方式/"
         emptyHint="点击左侧任一圆形节点，展开该体验方式背后的设计特点与使用影响。"
         hubKey="MX"
         hubSub="手动机械单反"
