@@ -450,17 +450,18 @@
 }
 
 /* ── 体验章节：环形交互图（控制方式 / 机械反馈 / 使用特点） ────── */
+/* 环形图在上、文字在下：正文横跨整页宽度，一句话一行不折断 */
 .dial {
   display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  gap: var(--space-7);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
   margin-top: var(--space-5);
+  margin-bottom: var(--space-7);
 }
 .dial__dial {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   margin: 0 auto;
   aspect-ratio: 1 / 1;
 }
@@ -579,11 +580,12 @@
 }
 .dial__detail-body {
   margin: 0;
-  max-width: 38ch;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.85;
   color: var(--brown);
 }
+/* 一句话一行，行内不折断 */
+.dial__detail-line { display: block; }
 /* 正文按阅读顺序逐字点亮 */
 .dial__glyph {
   color: #C6BBA6;
@@ -617,7 +619,6 @@
 }
 .dial__empty-title {
   margin: 0;
-  max-width: 30ch;
   font-family: var(--font-serif);
   font-size: 25px;
   font-weight: 400;
@@ -630,13 +631,19 @@
 .dial__empty-name { display: inline-block; }
 .dial__empty-text {
   margin: 0;
-  max-width: 34ch;
   font-size: 13.5px;
   line-height: 1.9;
   color: var(--brown);
 }
+/* 桌面宽度下，标题、提示语与每一行正文都保持整行不折 */
+@media (min-width: 1024px) {
+  .dial__empty-title,
+  .dial__empty-text,
+  .dial__detail-title,
+  .dial__detail-line { white-space: nowrap; }
+}
 @media (max-width: 1023px) {
-  .dial { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .dial { gap: var(--space-5); }
   .dial__dial { max-width: 360px; }
 }
 @media (max-width: 520px) {
