@@ -84,12 +84,7 @@ export default function App() {
         onNavigate={navigate}
       />
 
-      <a className="skip-link" href="#main">
-        跳到主要内容
-      </a>
-
       <div className="page">
-        <main id="main">
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="hero" id="intro" ref={heroRef}>
           <div className="hero__head">
@@ -159,7 +154,6 @@ export default function App() {
         </section>
 
         <div className="sprocket" aria-hidden="true" />
-        </main>
 
                 <footer className="footer">
           <div className="footer__inner">

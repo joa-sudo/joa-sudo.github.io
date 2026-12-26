@@ -61,27 +61,3 @@ li { margin-bottom: var(--space-2); }
     transition-duration: .001ms !important;
   }
 }
-
-/* ── 键盘跳转链接（仅在聚焦时出现） ───────────────────────────── */
-.skip-link {
-  position: fixed;
-  top: -120px;
-  left: var(--space-4);
-  z-index: 200;
-  padding: var(--space-3) var(--space-4);
-  background: var(--gold);
-  color: var(--charcoal-2);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-decoration: none;
-  transition: top var(--dur-2) var(--ease);
-}
-.skip-link:focus {
-  top: var(--space-4);
-}
-
-/* ── 标题避免孤字行 ─────────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
-}
