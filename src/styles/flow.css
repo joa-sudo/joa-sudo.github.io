@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════════════════════
+   操作逻辑流程：十步流程的分层显影
+   ─────────────────────────────────────────────────────────────────
+   四格按阅读顺序依次显影：标签先亮出，标题下的金线随后画出，
+   正文按句一行行上滑。切换步骤时整块重挂，动画重放。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 流程块获得焦点时给一圈金色描边，提示可用左右方向键翻步 */
+.flow:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+/* ── 顶栏：步数与标题随步骤切换做遮罩上滑 ─────────────────────── */
+.flow__count,
+.flow__title {
+  display: inline-block;
+  animation: flow-swap-in .42s var(--ease) both;
+}
+@keyframes flow-swap-in {
+  from { opacity: 0; transform: translateY(-.42em); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── 步骤条：当前步的金色方块轻微起伏 ────────────────────────── */
+.flow__pip {
+  position: relative;
+  overflow: hidden;
+}
+.flow__pip--active {
+  animation: flow-pip-pulse 2.2s var(--ease) infinite;
+}
+@keyframes flow-pip-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(204,158,76,0); }
+  50% { box-shadow: 0 0 0 3px rgba(204,158,76,.18); }
+}
+
+/* ── 四格：按阅读顺序依次落位 ─────────────────────────────────── */
+.flow__cell {
+  animation: flow-cell-in .5s var(--ease) both;
+  animation-delay: calc(var(--ci) * 110ms);
+}
+@keyframes flow-cell-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 标签：先亮相，金线随后从左向右画出 */
+.flow__cell-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  animation: flow-label-in .4s var(--ease) both;
+  animation-delay: calc(var(--ci) * 110ms + 60ms);
+}
+@keyframes flow-label-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+/* 标签下的金线：横向画出 */
+.flow__cell-rule {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(204,158,76,0));
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: flow-rule-draw .5s var(--ease) both;
+  animation-delay: calc(var(--ci) * 110ms + 140ms);
+}
+@keyframes flow-rule-draw {
+  to { transform: scaleX(1); }
+}
+
+/* ── 正文：一句一行，自遮罩内上滑 ─────────────────────────────── */
+.flow__line {
+  display: block;
+  overflow: hidden;
+  padding: .1em 0 .12em;
+  margin: -.1em 0 -.12em;
+}
+.flow__line-in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(112%);
+  animation: flow-line-in .52s var(--ease) both;
+  animation-delay: calc(var(--ci) * 110ms + var(--i) * 70ms + 200ms);
+}
+@keyframes flow-line-in {
+  from { opacity: 0; transform: translateY(112%); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 减少动效偏好：内容直接落位 */
+@media (prefers-reduced-motion: reduce) {
+  .flow__count,
+  .flow__title,
+  .flow__cell,
+  .flow__cell-label,
+  .flow__line-in { animation: none; opacity: 1; transform: none; }
+  .flow__cell-rule { transform: scaleX(1); animation: none; }
+  .flow__pip--active { animation: none; }
+}
+
+/* 四格等高：正文长短不一时，格子底边保持齐平 */
+.flow__grid--4 { align-items: stretch; }
+.flow__grid--4 .flow__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}

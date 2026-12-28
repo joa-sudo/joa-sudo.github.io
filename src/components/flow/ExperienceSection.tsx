@@ -1,22 +1,13 @@
-import { useState } from 'react'
-import { controlModes, feedbackKinds, flowSteps } from '../../content/flow'
+import { controlModes, feedbackKinds } from '../../content/flow'
 import { traits } from '../../content/traits'
 import { IndexBoard } from './IndexBoard'
+import { FlowSteps } from './FlowSteps'
 import { SectionHead } from '../ui/SectionHead'
 import { SourceNote } from '../ui/SourceNote'
-import { Reveal } from '../ui/Reveal'
 import { ProseSpot } from '../ui/ProseSpot'
 
 /** 第四部分：机械反馈与使用体验 */
-const TOTAL = flowSteps.length
-
 export function ExperienceSection(): JSX.Element {
-  const [stepIndex, setStepIndex] = useState(0)
-  const step = flowSteps[stepIndex]
-
-  const prev = () => setStepIndex((i) => Math.max(0, i - 1))
-  const next = () => setStepIndex((i) => Math.min(TOTAL - 1, i + 1))
-
   return (
     <>
       <SectionHead
@@ -25,82 +16,7 @@ export function ExperienceSection(): JSX.Element {
       />
 
       {/* ── 操作逻辑：一次拍摄的十步流程 ── */}
-      <div className="flow">
-        <div className="flow__bar">
-          <span className="flow__count">
-            {step.index} / {TOTAL}
-          </span>
-          <span className="flow__title">{step.title}</span>
-          <span className="flow__spacer" />
-          <button
-            type="button"
-            className="flow__btn"
-            onClick={prev}
-            disabled={stepIndex === 0}
-            aria-label="上一步"
-          >
-            上一步
-          </button>
-          <button
-            type="button"
-            className="flow__btn flow__btn--primary"
-            onClick={next}
-            disabled={stepIndex === TOTAL - 1}
-            aria-label="下一步"
-          >
-            下一步
-          </button>
-          <label className="flow__jump">
-            <span className="flow__jump-label">跳步</span>
-            <select
-              className="flow__select"
-              value={stepIndex}
-              onChange={(e) => setStepIndex(Number(e.target.value))}
-              aria-label="跳转到指定步骤"
-            >
-              {flowSteps.map((s, i) => (
-                <option key={s.index} value={i}>
-                  {s.index}　{s.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="flow__steps">
-          {flowSteps.map((s, i) => (
-            <button
-              key={s.index}
-              type="button"
-              className={`flow__pip${i === stepIndex ? ' flow__pip--active' : i < stepIndex ? ' flow__pip--done' : ''}`}
-              onClick={() => setStepIndex(i)}
-              aria-label={`第 ${s.index} 步：${s.title}`}
-              aria-current={i === stepIndex}
-            />
-          ))}
-        </div>
-
-        <Reveal>
-          <div className="flow__grid flow__grid--4" aria-live="polite" key={step.index}>
-            <div className="flow__cell">
-              <span className="flow__cell-label">人的动作</span>
-              <div className="flow__cell-body">{step.human}</div>
-            </div>
-            <div className="flow__cell">
-              <span className="flow__cell-label">相机状态</span>
-              <div className="flow__cell-body">{step.state}</div>
-            </div>
-            <div className="flow__cell">
-              <span className="flow__cell-label">内部发生了什么</span>
-              <div className="flow__cell-body">{step.internal}</div>
-            </div>
-            <div className="flow__cell">
-              <span className="flow__cell-label">状态反馈</span>
-              <div className="flow__cell-body">{step.feedback}</div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
+      <FlowSteps />
 
       {/* ── 控制方式：五个操作部件 ── */}
       <h3 className="anatomy__panel-title">控制方式：使用者参与摄影方式</h3>
