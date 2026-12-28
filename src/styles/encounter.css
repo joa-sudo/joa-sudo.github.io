@@ -439,16 +439,24 @@
   color: var(--silver);
   margin-bottom: 8px;
 }
-/* 三句收束：进入视口后逐行自下方遮罩内上滑，行内不再折断 */
+/* 三句收束：进入视口后逐行自下方遮罩内上滑，行内不再折断。
+   手法参考 showreel.design 的 word-led colour cuts：
+   句子落位时先亮成金色，再冷却回银色，每句一拍。 */
 .cmp__line { overflow: hidden; }
 .cmp__line-in {
   display: inline-block;
   opacity: 0;
   transform: translateY(112%);
-  transition: transform .72s var(--ease), opacity .5s var(--ease);
-  transition-delay: calc(var(--i) * 120ms);
 }
-.cmp--in .cmp__line-in { opacity: 1; transform: none; }
+.cmp--in .cmp__line-in {
+  animation: cmp-line-in .85s var(--ease) both;
+  animation-delay: calc(var(--i) * 130ms);
+}
+@keyframes cmp-line-in {
+  0%   { opacity: 0; transform: translateY(112%); color: var(--gold-soft); }
+  26%  { opacity: 1; }
+  100% { opacity: 1; transform: none; color: var(--silver); }
+}
 .enc__handoff {
   margin-top: var(--space-5);
   font-family: var(--font-serif);

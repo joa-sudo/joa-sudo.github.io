@@ -10,6 +10,16 @@ const PROSE = [
   '所以，机械既可能对人的行为形成限制，也可能提供新的操作可能性。人并不是被动服从机械，而是在理解、适应和使用机械的过程中，与它形成互动关系。',
 ]
 
+/**
+ * 底纹词：取自正文本身的关键词，铺成一片淡淡的词墙。
+ * 手法参考 showreel.design 的 Poster wall / Repeat-fill type：
+ * 重复的字先成为底纹，真正要读的那几行才是亮着的那一层。
+ */
+const FIELD = [
+  '机械', '使用者', '拍摄', '胶片', '对焦', '曝光',
+  '过程', '关系', '手动', '判断', '参与', '限制',
+]
+
 export function ProseSpot(): JSX.Element {
   const [open, setOpen] = useState(false)
   /** 面板是否在场：收起时留出退场时间 */
@@ -46,23 +56,30 @@ export function ProseSpot(): JSX.Element {
           className={`prose prose-spot__text${shown ? ' is-shown' : ''}${open ? ' is-open' : ''}`}
           aria-hidden={!shown}
         >
-          {PROSE.map((para, pi) => (
-            <div className="prose__para" key={pi}>
-              {splitSentences(para).map((sentence) => {
-                const i = index++
-                return (
-                  <span className="prose-line" key={i}>
-                    <span
-                      className="prose-line__in"
-                      style={{ '--i': i } as CSSProperties}
-                    >
-                      {sentence}
+          <div className="prose-field" aria-hidden="true">
+            {Array.from({ length: 220 }).map((_, i) => (
+              <span key={i}>{FIELD[i % FIELD.length]}</span>
+            ))}
+          </div>
+          <div className="prose-body">
+            {PROSE.map((para, pi) => (
+              <div className="prose__para" key={pi}>
+                {splitSentences(para).map((sentence) => {
+                  const i = index++
+                  return (
+                    <span className="prose-line" key={i}>
+                      <span
+                        className="prose-line__in"
+                        style={{ '--i': i } as CSSProperties}
+                      >
+                        {sentence}
+                      </span>
                     </span>
-                  </span>
-                )
-              })}
-            </div>
-          ))}
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </Reveal>

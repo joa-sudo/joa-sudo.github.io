@@ -95,6 +95,7 @@ export default function App() {
               <KineticChars text="都需要亲手" offset={6} />
               <KineticChars text="“上弦”" className="hero__quote" offset={11} />
             </h1>
+            <span className="hero__rule" aria-hidden="true" />
             <p className="hero__sub">
               人扳动过片杆的那一刻，相机内部发生了什么？——
               Pentax MX 胶片相机的结构与操作研究

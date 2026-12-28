@@ -448,6 +448,28 @@
   transition: opacity .3s var(--ease), visibility 0s linear 0s;
 }
 .prose__para + .prose__para { margin-top: .95em; }
+/* 底纹词墙：参考 Poster wall / Repeat-fill type，
+   重复的词先铺成底纹，真正要读的句子是亮着的那一层 */
+.prose-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 1.38;
+  color: rgba(139,158,165,.11);
+  pointer-events: none;
+  user-select: none;
+}
+.prose-field span { white-space: nowrap; }
+.prose-body { position: relative; z-index: 1; }
 /* 一句一行：每句自下方遮罩内上滑落位，退场时快速下落 */
 .prose-line {
   display: block;
@@ -459,7 +481,7 @@
   display: inline-block;
   opacity: 0;
   transform: translateY(116%);
-  transition: transform .58s var(--ease), opacity .42s var(--ease);
+  transition: transform .56s var(--ease), opacity .16s var(--ease);
   transition-delay: calc(var(--i) * 22ms);
 }
 .prose-spot__text.is-open .prose-line__in {

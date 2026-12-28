@@ -377,16 +377,34 @@
 
 /* ── 逐字进场：首屏标题按阅读顺序落位 ──────────────────────────
    手法参考 showreel.design 的 letter-by-letter title builds：
-   每个字从下方微升并淡入，错开落位后保持静止，留出阅读时间。 */
+   字先亮相、再从上方落进位置（stencil letter snap 的做法），
+   整词落定后画一条金色细线收束，给眼睛一个停住的地方。 */
 .kinetic__ch {
   display: inline-block;
   opacity: 0;
-  transform: translateY(.32em);
-  animation: kinetic-ch-in .72s var(--ease) both;
-  animation-delay: calc(var(--i) * 42ms + .2s);
+  transform: translateY(-.34em);
+  animation: kinetic-ch-in .5s var(--ease) both;
+  animation-delay: calc(var(--i) * 42ms + .18s);
 }
 @keyframes kinetic-ch-in {
-  to { opacity: 1; transform: none; }
+  0%   { opacity: 0; transform: translateY(-.34em); }
+  38%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+/* 整词锁定后的收束线 */
+.hero__rule {
+  display: block;
+  width: min(300px, 56%);
+  height: 1px;
+  margin: 0 auto var(--space-4);
+  background: linear-gradient(90deg, transparent, rgba(204,158,76,.8), transparent);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  animation: hero-rule-in .8s var(--ease) both;
+  animation-delay: 1.28s;
+}
+@keyframes hero-rule-in {
+  to { transform: scaleX(1); }
 }
 
 /* 减少动效偏好：全部动效停用 */
@@ -401,6 +419,7 @@
   .dial__flash { animation: none; opacity: 0; }
   .dial__detail { animation: none; }
   .kinetic__ch { animation: none; opacity: 1; transform: none; }
+  .hero__rule { animation: none; transform: scaleX(1); }
   .prose-line__in,
   .cmp__line-in { opacity: 1; transform: none; transition: none; }
 }
