@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════════════
+   机构动作示意图：十步流程中每一步的机械动作
+   ─────────────────────────────────────────────────────────────────
+   左为机身俯视示意（顶盖控件与胶片路径），
+   右为片门侧向剖面（反光镜与前后帘）。
+   ═══════════════════════════════════════════════════════════════════ */
+
+.mech {
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  background: #E9DCC0;
+  border: 1px solid rgba(107, 39, 23, .18);
+  box-shadow: 0 14px 30px rgba(58, 40, 27, .07);
+}
+.mech__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── 机身轮廓 ─────────────────────────────────────────────────── */
+.mech__shell {
+  fill: rgba(107, 39, 23, .045);
+  stroke: rgba(107, 39, 23, .34);
+  stroke-width: 1.5;
+}
+
+/* ── 控件 ─────────────────────────────────────────────────────── */
+.mech__knob,
+.mech__dial,
+.mech__shutter {
+  fill: #DBCAAC;
+  stroke: rgba(107, 39, 23, .45);
+  stroke-width: 1.4;
+}
+.mech__dial--sm { fill: #E3D4B7; }
+.mech__dial-core,
+.mech__shutter-core {
+  fill: rgba(107, 39, 23, .3);
+}
+.mech__dial-mark {
+  fill: var(--gold-deep);
+}
+.mech__dial-mark--sm { fill: var(--brown); }
+.mech__crank,
+.mech__lever {
+  fill: #A9A79C;
+  stroke: rgba(107, 39, 23, .45);
+  stroke-width: 1.2;
+}
+.mech__knob-dot {
+  fill: var(--gold-deep);
+}
+.mech__finder {
+  fill: rgba(28, 18, 12, .82);
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.2;
+}
+.mech__split {
+  fill: rgba(224, 208, 182, .8);
+}
+.mech__led {
+  fill: #B4553A;
+}
+
+/* ── 片路 ─────────────────────────────────────────────────────── */
+.mech__cassette {
+  fill: #8E3320;
+  stroke: rgba(107, 39, 23, .5);
+  stroke-width: 1.4;
+}
+.mech__cassette-core {
+  fill: #B4553A;
+  stroke: rgba(107, 39, 23, .5);
+  stroke-width: 1.2;
+}
+.mech__cassette-hole {
+  fill: rgba(28, 18, 12, .8);
+}
+.mech__door {
+  fill: #A9A79C;
+  stroke: rgba(107, 39, 23, .45);
+  stroke-width: 1.2;
+}
+.mech__film {
+  fill: #6B2717;
+}
+.mech__frame {
+  fill: rgba(224, 208, 182, .28);
+}
+.mech__frame.is-exposed {
+  fill: rgba(204, 158, 76, .62);
+}
+.mech__perf {
+  fill: rgba(28, 18, 12, .55);
+}
+.mech__gear {
+  fill: #8E3320;
+  stroke: rgba(107, 39, 23, .5);
+  stroke-width: 1.2;
+}
+.mech__tooth {
+  fill: rgba(107, 39, 23, .55);
+}
+.mech__spool {
+  fill: #B4553A;
+  stroke: rgba(107, 39, 23, .5);
+  stroke-width: 1.4;
+}
+.mech__spool-core {
+  fill: rgba(28, 18, 12, .75);
+}
+.mech__spoke {
+  fill: rgba(28, 18, 12, .4);
+}
+.mech__lens {
+  fill: rgba(107, 39, 23, .1);
+  stroke: rgba(107, 39, 23, .42);
+  stroke-width: 1.5;
+}
+.mech__lens-inner {
+  fill: rgba(28, 18, 12, .78);
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.2;
+}
+.mech__knurl {
+  fill: rgba(107, 39, 23, .5);
+}
+.mech__knurl--ap {
+  fill: rgba(107, 39, 23, .34);
+}
+.mech__glass {
+  fill: rgba(28, 18, 12, .8);
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.2;
+}
+.mech__gate {
+  fill: none;
+  stroke: var(--gold-deep);
+  stroke-width: 1.6;
+}
+
+/* ── 侧剖面 ───────────────────────────────────────────────────── */
+.mech__cut-frame {
+  fill: rgba(107, 39, 23, .045);
+  stroke: rgba(107, 39, 23, .3);
+  stroke-width: 1.4;
+}
+.mech__cut-title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: .2em;
+  fill: var(--gold-deep);
+}
+.mech__cut-body {
+  fill: rgba(107, 39, 23, .18);
+  stroke: rgba(107, 39, 23, .34);
+  stroke-width: 1.2;
+}
+.mech__cut-gate {
+  fill: none;
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.4;
+}
+.mech__cut-film {
+  fill: #6B2717;
+}
+.mech__curtain {
+  fill: rgba(107, 39, 23, .78);
+}
+.mech__curtain--rear {
+  fill: rgba(107, 39, 23, .56);
+}
+.mech__mirror {
+  fill: #A9A79C;
+  stroke: rgba(107, 39, 23, .5);
+  stroke-width: 1.2;
+}
+.mech__flash {
+  fill: var(--gold-soft);
+}
+
+/* ── 文字 ─────────────────────────────────────────────────────── */
+.mech__tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .12em;
+  fill: var(--silver-deep);
+}
+.mech__tag--left {
+  text-anchor: start;
+}
+.mech__cut-note {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .1em;
+  fill: var(--silver-deep);
+}
+
+/* 图下的一句说明 */
+.mech__caption {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(107, 39, 23, .16);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--brown);
+}
+
+.mech__cut-note--dim { fill: rgba(74, 87, 93, .7); }
+
+/* ── 片门正视：帘幕横越画幅 ─────────────────────────────────── */
+.mech__ray {
+  fill: none;
+  stroke: var(--gold-deep);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.mech__ray--reflect { stroke: rgba(107, 39, 23, .5); }
+
+/* 曝光框：胶片上被曝的那一格 */
+.mech__exposure {
+  fill: none;
+  stroke: var(--gold-deep);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+
+/* 片门正视里的胶片：半透明，露出下面的曝光框 */
+.mech__film-strip {
+  fill: rgba(107, 39, 23, .3);
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.2;
+}
+/* 帘幕：近黑，与胶片区分 */
+.mech__curtain { fill: #241811; }
+.mech__curtain--rear { fill: #3A2A1E; }
+.mech__lens-block {
+  fill: #A9A79C;
+  stroke: rgba(107, 39, 23, .45);
+  stroke-width: 1.2;
+}
+
+/* ── 曝光时序：时间轴与画幅开合 ─────────────────────────────── */
+.mech__axis {
+  fill: none;
+  stroke: rgba(107, 39, 23, .4);
+  stroke-width: 1.2;
+}
+.mech__axis-dot {
+  fill: var(--gold-deep);
+}
+.mech__aperture {
+  fill: rgba(204, 158, 76, .32);
+  stroke: var(--gold-deep);
+  stroke-width: 1.2;
+}
+.mech__aperture-base {
+  fill: none;
+  stroke: rgba(107, 39, 23, .34);
+  stroke-width: 1.2;
+}
+
+/* 窄屏：示意图保持可读尺寸，横向滚动查看 */
+@media (max-width: 767px) {
+  .mech {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mech__svg {
+    min-width: 720px;
+  }
+  .mech__caption {
+    position: sticky;
+    left: 0;
+  }
+}

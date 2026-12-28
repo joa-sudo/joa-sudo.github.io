@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { flowSteps } from '../../content/flow'
 import { splitSentences } from '../../lib/text'
+import { MechanismStage } from './MechanismStage'
 
 /**
  * 操作逻辑：一次拍摄的十步流程。
@@ -107,8 +108,12 @@ export function FlowSteps(): JSX.Element {
         ))}
       </div>
 
-      {/* key 随步骤变化，整块重挂，四格的显影动画因此每一步都会重放 */}
-      <div className="flow__grid flow__grid--4" aria-live="polite" key={step.index}>
+      {/* 上：机构动作示意图（状态跨步骤累积，不重挂）
+          下：四格解读（key 随步骤变化，显影动画每步重放） */}
+      <div className="flow__body">
+        <MechanismStage stepIndex={stepIndex} />
+
+        <div className="flow__grid flow__grid--4" aria-live="polite" key={step.index}>
         {LAYERS.map((layer, ci) => (
           <div
             className="flow__cell"
@@ -133,6 +138,7 @@ export function FlowSteps(): JSX.Element {
             </div>
           </div>
         ))}
+        </div>
       </div>
     </div>
   )
