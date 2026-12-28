@@ -420,7 +420,7 @@
 }
 .prose-spot__trigger:hover { border-color: var(--gold); }
 .prose-spot__trigger:hover .prose-spot__label { color: var(--gold-soft); }
-.prose-spot__trigger.is-open { opacity: .4; }
+.prose-spot__trigger.is-open { opacity: .4; animation-play-state: paused; }
 .prose-spot__text {
   font-family: var(--font-serif);
   font-size: 15px;
@@ -428,8 +428,8 @@
   line-height: 20px;
   color: var(--silver);
   width: 100%;
-  /* 略微放宽，使首句完整落在一行内 */
-  max-width: 720px;
+  /* 加宽到 900px：一句话占一行时不折行 */
+  max-width: 900px;
   margin: 0 auto;
   /* 正文压在漂移的暗盒贴图之上，并垫一层半透明衬底，保证文字始终可读 */
   position: relative;
@@ -440,13 +440,32 @@
   backdrop-filter: blur(3px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .55s var(--ease), visibility .55s var(--ease);
+  transition: opacity .3s var(--ease), visibility 0s linear .3s;
 }
-.prose-spot__text.is-open { opacity: 1; visibility: visible; }
-/* 首句不换行 */
-.prose-spot__text p:first-child { white-space: nowrap; }
-@media (max-width: 900px) {
-  .prose-spot__text p:first-child { white-space: normal; }
+.prose-spot__text.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .3s var(--ease), visibility 0s linear 0s;
+}
+.prose__para + .prose__para { margin-top: .95em; }
+/* 一句一行：每句自下方遮罩内上滑落位，退场时快速下落 */
+.prose-line {
+  display: block;
+  overflow: hidden;
+  padding: .1em 0 .12em;
+  margin: -.1em 0 -.12em;
+}
+.prose-line__in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(116%);
+  transition: transform .58s var(--ease), opacity .42s var(--ease);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.prose-spot__text.is-open .prose-line__in {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 92ms);
 }
 
 /* ── 体验章节：环形交互图（控制方式 / 机械反馈 / 使用特点） ────── */

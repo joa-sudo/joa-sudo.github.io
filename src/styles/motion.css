@@ -375,6 +375,20 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ── 逐字进场：首屏标题按阅读顺序落位 ──────────────────────────
+   手法参考 showreel.design 的 letter-by-letter title builds：
+   每个字从下方微升并淡入，错开落位后保持静止，留出阅读时间。 */
+.kinetic__ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.32em);
+  animation: kinetic-ch-in .72s var(--ease) both;
+  animation-delay: calc(var(--i) * 42ms + .2s);
+}
+@keyframes kinetic-ch-in {
+  to { opacity: 1; transform: none; }
+}
+
 /* 减少动效偏好：全部动效停用 */
 @media (prefers-reduced-motion: reduce) {
   .section-head__index,
@@ -386,4 +400,7 @@
   .source-hotspot__panel { transition: none; }
   .dial__flash { animation: none; opacity: 0; }
   .dial__detail { animation: none; }
+  .kinetic__ch { animation: none; opacity: 1; transform: none; }
+  .prose-line__in,
+  .cmp__line-in { opacity: 1; transform: none; transition: none; }
 }

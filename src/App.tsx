@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NavRail } from './components/layout/NavRail'
 import { GrainOverlay } from './components/ui/GrainOverlay'
 import { CameraCursor } from './components/ui/CameraCursor'
+import { KineticChars } from './components/ui/KineticChars'
 
 import {
   EncounterSection,
@@ -89,9 +90,10 @@ export default function App() {
         <section className="hero" id="intro" ref={heroRef}>
           <div className="hero__head">
             <h1 className="hero__title">
-              当每一次快门
+              <KineticChars text="当每一次快门" />
               <br />
-              都需要亲手<span className="hero__quote">“上弦”</span>
+              <KineticChars text="都需要亲手" offset={6} />
+              <KineticChars text="“上弦”" className="hero__quote" offset={11} />
             </h1>
             <p className="hero__sub">
               人扳动过片杆的那一刻，相机内部发生了什么？——

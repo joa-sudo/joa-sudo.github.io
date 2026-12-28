@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import type { CSSProperties } from 'react'
+import { splitSentences } from '../../lib/text'
 
 /**
  * 通用环形交互图：若干节点绕中心均分，节点可点击、可键盘聚焦。
@@ -82,25 +83,6 @@ function labelLines(name: string, max: number): string[] {
 }
 
 /**
- * 正文按句拆行：一句话占一行，行内不再折断。
- * 句末标点跟随上一句，句中的顿号与逗号不作为断点。
- */
-function splitLines(text: string): string[] {
-  const lines: string[] = []
-  let buf = ''
-  for (const ch of text) {
-    buf += ch
-    if ('。！？；'.includes(ch)) {
-      lines.push(buf.trim())
-      buf = ''
-    }
-  }
-  const tail = buf.trim()
-  if (tail) lines.push(tail)
-  return lines.length ? lines : [text]
-}
-
-/**
  * 正文按阅读顺序逐字点亮：
  * 每个字先以暗色出现，再按顺序转为正文色。
  */
@@ -108,7 +90,7 @@ function RevealText({ text }: { text: string }): JSX.Element {
   let index = 0
   return (
     <p className="dial__detail-body">
-      {splitLines(text).map((line, li) => (
+      {splitSentences(text).map((line, li) => (
         <span className="dial__detail-line" key={li}>
           {Array.from(line).map((ch) => (
             <span
