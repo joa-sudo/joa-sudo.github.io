@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════
+   编号索引板：体验章的三个内容板块
+   ─────────────────────────────────────────────────────────────────
+   不用图形仪表，改用「编号 + 名称 + 细线」的索引行，
+   选中行在原位下方展开，金色标记沿列表逐行移动。
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ix {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+/* ── 板顶：左侧小标签，右侧条目数 ───────────────────────────── */
+.ix__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(107, 39, 23, .28);
+}
+.ix__kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--gold-deep);
+}
+.ix__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--silver-deep);
+}
+
+/* ── 板面 ────────────────────────────────────────────────────── */
+.ix__board {
+  background: #E9DCC0;
+  border: 1px solid rgba(107, 39, 23, .18);
+  box-shadow: 0 14px 30px rgba(58, 40, 27, .07);
+}
+.ix__list {
+  position: relative;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+/* 金色标记：贴着选中行左侧滑动 */
+.ix__marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.ix__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ix__item { margin: 0; }
+
+/* ── 索引行 ──────────────────────────────────────────────────── */
+.ix__trigger {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  width: 100%;
+  padding: 13px 0 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(107, 39, 23, .16);
+  transition: color var(--dur-1) var(--ease);
+}
+.ix__trigger:hover .ix__name { color: var(--brown); }
+.ix__trigger:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+.ix__no {
+  flex: none;
+  width: 2.4em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--silver-deep);
+  transition: color var(--dur-2) var(--ease);
+}
+.ix__name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color var(--dur-2) var(--ease);
+}
+.ix__meta {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--silver-deep);
+}
+
+.ix__item.is-open .ix__no { color: var(--gold-deep); }
+.ix__item.is-open .ix__name { color: var(--brown); }
+
+/* ── 展开区 ──────────────────────────────────────────────────── */
+.ix__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-3) var(--ease);
+}
+.ix__item.is-open .ix__panel { grid-template-rows: 1fr; }
+.ix__panel-inner { overflow: hidden; min-height: 0; }
+
+/* 展开后的内容：左侧一道金色竖线引出，文字按句一行行上滑 */
+.ix__card {
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-5);
+  background: #E0D0B6;
+  border-left: 2px solid rgba(204, 158, 76, .6);
+}
+.ix__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.ix__row + .ix__row {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(107, 39, 23, .13);
+}
+.ix__label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--gold-deep);
+}
+.ix__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--brown);
+}
+/* 一句一行，行内不折断 */
+.ix__line { display: block; }
+.ix__line-in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%);
+  animation: ix-line-in .5s var(--ease) both;
+  animation-delay: calc(var(--i) * 26ms + .06s);
+}
+@keyframes ix-line-in {
+  from { opacity: 0; transform: translateY(115%); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1024px) {
+  .ix__name,
+  .ix__title,
+  .ix__line { white-space: nowrap; }
+}
+@media (max-width: 1023px) {
+  .ix__list { padding: var(--space-4) var(--space-4) var(--space-5); }
+  .ix__name { font-size: 17px; }
+  .ix__card { padding: var(--space-4); }
+}
+@media (max-width: 520px) {
+  .ix__trigger { gap: var(--space-3); padding: 11px 0 10px; }
+  .ix__meta { display: none; }
+}
+
+/* 减少动效偏好：内容直接落位 */
+@media (prefers-reduced-motion: reduce) {
+  .ix__panel { transition: none; }
+  .ix__line-in { animation: none; opacity: 1; transform: none; }
+  .ix__marker { transition: none; }
+}

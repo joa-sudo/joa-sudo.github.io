@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { controlModes, feedbackKinds, flowSteps } from '../../content/flow'
 import { traits } from '../../content/traits'
-import { Dial } from './Dial'
+import { IndexBoard } from './IndexBoard'
 import { SectionHead } from '../ui/SectionHead'
 import { SourceNote } from '../ui/SourceNote'
 import { Reveal } from '../ui/Reveal'
@@ -102,44 +102,38 @@ export function ExperienceSection(): JSX.Element {
         </Reveal>
       </div>
 
-      {/* ── 控制方式：五个操作部件，环形节点点击展开 ── */}
+      {/* ── 控制方式：五个操作部件 ── */}
       <h3 className="anatomy__panel-title">控制方式：使用者参与摄影方式</h3>
-      <Dial
-        nodes={controlModes.map((c) => ({
+      <IndexBoard
+        kicker="操作部件"
+        items={controlModes.map((c) => ({
           id: c.id,
           name: c.name,
+          meta: c.motion,
           rows: [
-            { label: '旋转或按压', text: c.motion },
             { label: '对应功能', text: c.function },
             { label: '使用者行动', text: c.decision },
           ],
         }))}
-        emptyHint="点击左侧任一圆形节点，展开该部件如何工作，以及它把什么决定交给使用者。"
-        hubKey="5"
-        hubSub="操作部件"
-        labelChars={5}
-        nodeR={38}
-        className="dial--wide"
       />
 
-      {/* ── 机械反馈：三条反馈途径，环形节点点击展开 ── */}
+      {/* ── 机械反馈：三条反馈途径 ── */}
       <h3 className="anatomy__panel-title">机械反馈：机器如何告诉使用者自己处于什么状态</h3>
-      <Dial
-        nodes={feedbackKinds.map((f) => ({
+      <IndexBoard
+        kicker="反馈途径"
+        items={feedbackKinds.map((f) => ({
           id: f.id,
           name: f.kind,
           title: f.title,
-          rows: [{ label: f.kind, text: f.body }],
+          rows: [{ label: '反馈方式', text: f.body }],
         }))}
-        emptyHint="点击左侧任一圆形节点，展开机器用什么方式告诉使用者自己处于什么状态。"
-        hubKey="3"
-        hubSub="反馈途径"
       />
 
-      {/* ── 使用特点：五个体验方式，环形节点点击展开 ── */}
+      {/* ── 使用特点：五个体验方式 ── */}
       <h3 className="anatomy__panel-title">使用特点：机械结构带来的五个体验方式</h3>
-      <Dial
-        nodes={traits.map((t) => ({
+      <IndexBoard
+        kicker="手动机械单反"
+        items={traits.map((t) => ({
           id: t.id,
           name: t.name,
           rows: [
@@ -147,9 +141,6 @@ export function ExperienceSection(): JSX.Element {
             { label: '可能产生的使用影响', text: t.impact },
           ],
         }))}
-        emptyHint="点击左侧任一圆形节点，展开该体验方式背后的设计特点与使用影响。"
-        hubKey="MX"
-        hubSub="手动机械单反"
       />
 
       <SourceNote>

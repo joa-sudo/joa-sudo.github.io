@@ -363,18 +363,6 @@
 
 /* ── 时间轴节点：悬停时的小幅位移 ───────────────────────────── */
 
-/* ── 体验章节：环形节点的闪光与文字展开 ─────────────────────── */
-@keyframes dial-flash {
-  0% { transform: scale(.86); opacity: 0; }
-  16% { transform: scale(1); opacity: .95; }
-  100% { transform: scale(2.35); opacity: 0; }
-}
-.dial__flash { animation: dial-flash .8s cubic-bezier(.16, .7, .3, 1) forwards; }
-@keyframes dial-detail-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
 /* ── 逐字进场：首屏标题按阅读顺序落位 ──────────────────────────
    手法参考 showreel.design 的 letter-by-letter title builds：
    字先亮相、再从上方落进位置（stencil letter snap 的做法），
@@ -416,8 +404,6 @@
   .prose-spot__trigger { animation: none; }
   .figure__shot { opacity: 1; transform: none; transition: none; }
   .source-hotspot__panel { transition: none; }
-  .dial__flash { animation: none; opacity: 0; }
-  .dial__detail { animation: none; }
   .kinetic__ch { animation: none; opacity: 1; transform: none; }
   .hero__rule { animation: none; transform: scaleX(1); }
   .prose-line__in,
